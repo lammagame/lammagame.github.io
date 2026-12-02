@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E0C0B">
+<title>لمّة · الجواب الصح</title>
+<link rel="icon" href="/icon-192.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cairo:wght@600;700;800;900&family=Lalezar&display=swap">
+<style>
+:root{--night:#0E0C0B;--surface:#1A1715;--raised:#2E2824;--hair:#3A332E;--ink:#fff;--muted:#CDC4BB;--orange:#FF6A13;--on-orange:#120F0D;--red:#E5232D;--ok:#2BB673;color-scheme:dark}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--night);color:var(--ink);font-family:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif}
+body{padding:max(12px,env(safe-area-inset-top)) 14px calc(20px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;min-height:100dvh}
+button,input{font:inherit;color:inherit}
+.top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:8px}
+.logo{font-family:"Lalezar","Cairo",sans-serif;font-size:28px;color:var(--orange);line-height:1}
+.tag{background:var(--surface);border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px;color:var(--muted)}
+.net{font-size:13px;font-weight:700;color:var(--muted);text-align:center;margin:4px 0 10px}
+.net.ok{color:var(--ok)}.net.bad{color:#FF5A61}
+.who{text-align:center;font-weight:900;font-size:18px;line-height:1.5;margin:6px 0}
+.who b{color:var(--orange)}
+h1{font-size:22px;line-height:1.45;font-weight:900;text-align:center;margin:8px 0 12px;text-wrap:balance;background:var(--surface);border-radius:18px;padding:14px}
+.real{background:rgb(43 182 115 / .12);border:2px solid var(--ok);border-radius:16px;padding:10px 14px;text-align:center;font-weight:800;margin-bottom:12px}
+.real b{display:block;font-size:24px;font-weight:900}
+.real small{display:block;color:var(--muted);font-size:12px;font-weight:700}
+.hint{color:var(--muted);text-align:center;font-weight:700;line-height:1.7;font-size:14px;margin:0 0 10px}
+.in{display:flex;flex-direction:column;gap:10px}
+.in input{width:100%;background:var(--surface);border:2px solid var(--hair);border-radius:14px;padding:14px;font-size:18px;font-weight:800}
+.in input:focus{outline:none;border-color:var(--orange)}
+.go{display:block;width:100%;border:0;border-radius:18px;background:var(--orange);color:var(--on-orange);font-size:22px;font-weight:900;padding:16px;margin-top:14px}
+.go:disabled{opacity:.4}
+.err{color:#FF5A61;font-weight:800;text-align:center;margin:8px 0 0;font-size:14px}
+.done{text-align:center;margin-top:30px}
+.done .big{font-size:56px}
+.done p{font-weight:900;font-size:20px;margin:8px 0}
+.done small{display:block;color:var(--muted);font-weight:700;font-size:14px;line-height:1.7}
+.edit{border:2px solid var(--hair);background:transparent;border-radius:14px;padding:10px 18px;font-weight:800;margin-top:14px}
+.msg{text-align:center;color:var(--muted);font-weight:700;line-height:1.8;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="top"><span class="logo">لمّة</span><span class="tag">الجواب الصح</span></div>
+<div id="app"></div>
+<script>
+const AKEY="AIzaSyDmAV2cTx-pQosmU0DggTjbDEUloxGPX0g",APROJ="lamma-dca65";
+const app=document.getElementById("app");
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm=x=>String(x||"").trim().replace(/[ً-ْ]/g,"").replace(/[أإآ]/g,"ا").replace(/ة/g,"ه").replace(/ى/g,"ي").replace(/^ال/,"").replace(/\s+/g," ").toLowerCase();
+const blfToks=x=>norm(x).replace(/[^\p{L}\p{N} ]/gu," ").split(" ").map(w=>w.replace(/^ال(?=..)/,"")).filter(Boolean);
+const blfLev=(a,b)=>{const d=Array.from({length:b.length+1},(_,i)=>i);for(let i=1;i<=a.length;i++){let p=d[0];d[0]=i;for(let j=1;j<=b.length;j++){const t=d[j];d[j]=Math.min(d[j]+1,d[j-1]+1,p+(a[i-1]===b[j-1]?0:1));p=t}}return d[b.length]};
+const blfNear=(x,y)=>x===y||(Math.min(x.length,y.length)>=4&&blfLev(x,y)<=1);
+/* جواب «قريب» = كل كلمات الجواب الأقصر موجودة (أو تقريباً نفسها) بالجواب الأطول: الحبار ≈ الحبار العملاق ≈ حبار عملاق */
+const blfSim=(a,b)=>{const A=blfToks(a),B=blfToks(b);if(!A.length||!B.length)return norm(a)===norm(b);const[s,l]=A.length<=B.length?[A,B]:[B,A];return s.every(t=>l.some(u=>blfNear(t,u)))};
+let SID="",P=null,ONLINE=false,LOADED=false,SENT=null,EDIT=false,BUSY=false,ERR="";
+function parseHash(){const h=decodeURIComponent(location.hash.slice(1)),k=h.indexOf(".");if(k<0)return false;SID=h.slice(0,k);
+  try{let b=h.slice(k+1).replace(/-/g,"+").replace(/_/g,"/");while(b.length%4)b+="=";const bin=atob(b),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);
+    P=JSON.parse(new TextDecoder().decode(u));return !!(P&&P.q&&P.a)}catch(e){return false}}
+let TOK=null,EXP=0;
+async function token(){if(TOK&&Date.now()<EXP)return TOK;let rt=null;try{rt=localStorage.getItem("lamma-art")}catch(e){}
+  let j=null;try{if(rt){const r=await fetch(`https://securetoken.googleapis.com/v1/token?key=${AKEY}`,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(rt)});
+      if(r.ok){const x=await r.json();j={idToken:x.id_token,refreshToken:x.refresh_token,expiresIn:x.expires_in}}}
+    if(!j){const r=await fetch(`https://identitytoolkit.googleapis.com/v1/accounts:signUp?key=${AKEY}`,{method:"POST",headers:{"Content-Type":"application/json"},body:'{"returnSecureToken":true}'});if(!r.ok)return null;j=await r.json()}
+    TOK=j.idToken;EXP=Date.now()+((+j.expiresIn||3600)-120)*1000;try{localStorage.setItem("lamma-art",j.refreshToken)}catch(e){}return TOK}catch(e){return null}}
+const DOC=()=>`https://firestore.googleapis.com/v1/projects/${APROJ}/databases/(default)/documents/rt/${SID}`;
+async function get(tok){const r=await fetch(DOC(),{headers:{Authorization:"Bearer "+tok},cache:"no-store"});if(!r.ok)throw r.status;const j=await r.json();
+  let log=[];try{log=JSON.parse(j.fields&&j.fields.log?j.fields.log.stringValue:"[]")}catch(e){}return {log:Array.isArray(log)?log:[],ut:j.updateTime}}
+async function push(fn){const tok=await token();if(!tok)throw 0;
+  for(let i=0;i<6;i++){const d=await get(tok);fn(d.log);
+    const r=await fetch(DOC()+"?updateMask.fieldPaths=log&currentDocument.updateTime="+encodeURIComponent(d.ut),{method:"PATCH",headers:{"Content-Type":"application/json",Authorization:"Bearer "+tok},body:JSON.stringify({fields:{log:{stringValue:JSON.stringify(d.log)}}})});
+    if(r.ok)return d.log;if(r.status===401||r.status===403)throw r.status}throw 1}
+async function check(){try{const tok=await token();if(!tok)throw 0;const d=await get(tok);ONLINE=true;
+    let f=null;for(const a of d.log)if(a&&a[0]==="f")f=a[1];if(f&&!SENT)SENT=f}catch(e){ONLINE=false}LOADED=true;render()}
+function render(){
+  if(!P){app.innerHTML=`<p class="msg">الرابط ناقص.<br>امسحوا الكود من شاشة اللعبة مرة ثانية.</p>`;return}
+  const [W,C]=P.t||["فريقكم","الفريق الثاني"];
+  const net=!LOADED?`<p class="net">جاري الاتصال…</p>`:ONLINE?`<p class="net ok">● متصل بشاشة اللعبة</p>`:`<p class="net bad">ما فيه اتصال. اكتبوا الأجوبة على شاشة اللعبة (زر «نكتب على الشاشة»).</p>`;
+  if(SENT&&!EDIT){app.innerHTML=`${net}<div class="done"><div class="big">✓</div><p>وصلت أجوبتكم!</p><small>ارجعوا للشاشة، و${esc(C)} لازم يلگون الجواب الصح بين:<br><b style="color:var(--ink)">${[P.a,...SENT].map(esc).join(" · ")}</b></small><button class="edit" id="edit" type="button">تعديل الأجوبة</button></div>`;
+    document.getElementById("edit").onclick=()=>{EDIT=true;render()};return}
+  const prev=SENT||[];
+  app.innerHTML=`${net}<p class="who">يا <b>${esc(W)}</b>، اخدعوا <b>${esc(C)}</b>!</p>
+    <h1>${esc(P.q)}</h1>
+    <div class="real"><small>الجواب الصح (لا تخلونهم يشوفونه)</small><b>${esc(P.a)}</b></div>
+    <p class="hint">اكتبوا 3 أجوبة غلط بس تبين صحيحة، حتى ينخدعون ويختارونها.</p>
+    <div class="in">${[0,1,2].map(i=>`<input type="text" maxlength="60" id="f${i}" placeholder="جواب غلط ${i+1}" value="${esc(prev[i]||"")}" autocomplete="off">`).join("")}</div>
+    ${ERR?`<p class="err">${esc(ERR)}</p>`:""}
+    <button class="go" id="send" type="button" ${ONLINE&&!BUSY?"":"disabled"}>${BUSY?"جاري الإرسال…":"أرسلوا الأجوبة"}</button>`;
+  document.getElementById("send").onclick=async()=>{const f=[0,1,2].map(i=>document.getElementById("f"+i).value.trim());
+    if(f.some(x=>!x)){ERR="اكتبوا الأجوبة الثلاثة";render();return}
+    {const k=f.findIndex(x=>blfSim(x,P.a));if(k>-1){ERR=`الجواب ${k+1} «${f[k]}» قريب من الجواب الصح، اكتبوا شي مختلف`;render();return}}
+    if(blfSim(f[0],f[1])||blfSim(f[0],f[2])||blfSim(f[1],f[2])){ERR="الأجوبة لازم تكون مختلفة عن بعض";render();return}
+    ERR="";BUSY=true;render();
+    try{await push(l=>l.push(["f",f]));SENT=f;EDIT=false;try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}}catch(e){ERR="ما وصلت، جربوا مرة ثانية"}
+    BUSY=false;render()};
+}
+if(parseHash()){render();check();setInterval(()=>{if(!ONLINE&&!BUSY)check()},3000)}else render();
+addEventListener("hashchange",()=>location.reload());
+</script>
+</body>
+</html>
