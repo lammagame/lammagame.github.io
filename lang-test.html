@@ -1,0 +1,33 @@
+<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Lamma language test</title></head><body style="margin:0;background:#181828"><div id="app"></div><script>const app=document.getElementById("app");function render(){app.innerHTML=`<p style="color:#F0E8E8;font:700 20px system-ui;text-align:center;margin-top:40vh">${document.documentElement.lang==="en"?"English version selected ✓":"تم اختيار النسخة العربية ✓"}<br><button onclick="location.reload()" style="margin-top:16px;padding:10px 20px">↺</button></p>`}
+/* اختيار اللغة: أول مرة بس. شاشة مقسومة: فوك إنكليزي، تحت عربي، وكل نصف فيه مربع + تأكيد */
+function langApply(l){
+  
+  const h=document.documentElement;h.lang=l;h.dir=l==="en"?"ltr":"rtl";
+  app.setAttribute("dir",h.dir);app.setAttribute("lang",l);
+}
+function langPick(){
+  let cur=null;try{cur=localStorage.getItem("lamma-lang")}catch(e){}
+  if(cur){langApply(cur);return}
+  const T={
+    en:{q:"Do you want to play the English version?",opt:"English",ok:"Confirm",sure:"Are you sure you want to play the English version?",yes:"Confirm",no:"Cancel"},
+    ar:{q:"هل تريد اللعب بالنسخة العربية؟",opt:"العربية",ok:"تأكيد",sure:"هل أنت متأكد من أنك تريد اللعب بالنسخة العربية؟",yes:"تأكيد",no:"إلغاء"}
+  };
+  const css=`position:fixed;inset:0;z-index:60;background:#181828;color:#F0E8E8;font-family:system-ui,sans-serif;display:flex;flex-direction:column;`;
+  const box=document.createElement("div");box.id="langpick";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.style.cssText=css;
+  const half=(l,dir)=>`<section data-half="${l}" dir="${dir}" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;padding:20px;border-bottom:1px solid #303040"><h2 style="margin:0;font-size:22px;text-align:center">${T[l].q}</h2><label style="display:flex;align-items:center;gap:10px;font-size:20px;cursor:pointer"><input type="checkbox" data-pick="${l}" style="width:22px;height:22px;accent-color:#FD7602"> ${T[l].opt}</label></section>`;
+  box.innerHTML=`<div style="flex:1;display:flex;flex-direction:column">${half("en","ltr")}${half("ar","rtl")}</div><div style="padding:16px"><button type="button" id="lpok" disabled style="width:100%;padding:14px 0;border:0;border-radius:16px;background:#FD7602;color:#181828;font:800 20px system-ui,sans-serif;opacity:.4">${T.en.ok} / ${T.ar.ok}</button></div>`;
+  const boxes=[...box.querySelectorAll("input[data-pick]")];
+  const okBtn=box.querySelector("#lpok");
+  const selectOne=ev=>{boxes.forEach(b=>{if(b!==ev.target)b.checked=false});const on=boxes.find(b=>b.checked);okBtn.disabled=!on;okBtn.style.opacity=on?"1":".4";};
+  boxes.forEach(b=>b.addEventListener("change",selectOne));
+  const confirmBox=l=>{
+    const d=document.createElement("div");d.setAttribute("role","alertdialog");d.setAttribute("dir",l==="ar"?"rtl":"ltr");
+    d.style.cssText="position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px";
+    d.innerHTML=`<div style="background:#303040;color:#F0E8E8;border-radius:18px;padding:22px;max-width:360px;width:100%;font-family:system-ui,sans-serif;text-align:center"><p style="margin:0 0 18px;font-size:18px;line-height:1.5">${T[l].sure}</p><div style="display:flex;gap:10px"><button type="button" data-a="no" style="flex:1;padding:12px 0;border:1px solid #383848;border-radius:12px;background:transparent;color:#F0E8E8;font:700 16px system-ui,sans-serif">${T[l].no}</button><button type="button" data-a="yes" style="flex:1;padding:12px 0;border:0;border-radius:12px;background:#FD7602;color:#181828;font:800 16px system-ui,sans-serif">${T[l].yes}</button></div></div>`;
+    d.addEventListener("click",e=>{const a=e.target.closest("button[data-a]");if(!a)return;if(a.dataset.a==="yes"){langApply(l);d.remove();box.remove();try{render()}catch(err){}}else{d.remove()}});
+    document.body.appendChild(d);
+  };
+  okBtn.addEventListener("click",()=>{const on=boxes.find(b=>b.checked);if(on)confirmBox(on.dataset.pick)});
+  document.body.appendChild(box);
+}
+langPick();</script></body></html>
