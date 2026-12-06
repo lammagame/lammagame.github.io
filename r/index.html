@@ -60,6 +60,15 @@ h1{font-size:22px;line-height:1.45;font-weight:900;text-align:center;margin:6px 
 .sheet .cancel{border:2px solid var(--hair);background:transparent;border-radius:16px;font-weight:800;padding:10px}
 .msg{text-align:center;color:var(--muted);font-weight:700;line-height:1.8;margin-top:40px}
 </style>
+<script>/* الإنكليزي: /r/?en */
+(function(){if(!/(^|[?&])en\b/.test(location.search.slice(1)))return;var D={"لمّة · الحكم": "Lamma · Referee", "صفحة الحكم · توب 10": "Referee · Top 10", "نقطتين": "points", "نقطة": "point", "نقاط": "points", "أي فريق جاوب؟": "Which team answered?", "الفريق الثاني": "Team 2", "الفريق الأول": "Team 1", "إلغاء": "Cancel", "الرابط ناقص.": "The link is incomplete.", "امسح الكود من شاشة اللعبة مرة ثانية.": "Scan the code on the game screen again.", "متصل بشاشة اللعبة": "Connected to the game screen", "جاري الإرسال…": "Sending…", "ما فيه اتصال بشاشة اللعبة. الأجوبة قدامك، واستخدموا الأزرار على شاشة اللعبة.": "No connection to the game screen. The answers are in front of you; use the buttons on the game screen.", "جاري الاتصال…": "Connecting…", "جاهز للعب": "Ready to play", "الأجوبة تظهر بعد ما تضغط الزر.": "The answers appear after you tap the button.", "خلّ الشاشة بعيدة عن عيون اللاعبين.": "Keep the screen away from the players.", "ملاحظة للحكم:": "Note for the referee:", "انتهت الجولة": "Round over", "تعادل، كل فريق يأخذ 300": "Tie, each team gets 300", "ولا فريق جمع نقاط": "No team scored", "يأخذ 600": "gets 600", "انتهى دوره": "Turn over", "خطأ": "Error", "زيادة نقطة": "Add a point", "نقص نقطة": "Remove a point", "تمت الإجابة": "Answered", "تراجع": "Undo", "كشف الكل": "Reveal all", "اضغط مرة ثانية للتأكيد": "Tap again to confirm", "لمّة": "Lamma"};
+var K=Object.keys(D).sort(function(a,b){return b.length-a.length}),AR=/[؀-ۿ]/;
+function tr(s){if(!AR.test(s))return s;var t=s.trim();if(D[t]!=null)return s.replace(t,D[t]);for(var i=0;i<K.length;i++)if(s.indexOf(K[i])>-1)s=s.split(K[i]).join(D[K[i]]);return s}
+function walk(n){if(n.nodeType===3){var v=n.nodeValue;if(AR.test(v)){var t=tr(v);if(t!==v)n.nodeValue=t}return}
+ if(n.nodeType!==1||n.nodeName==="SCRIPT"||n.nodeName==="STYLE")return;for(var c=n.firstChild;c;c=c.nextSibling)walk(c)}
+var h=document.documentElement;h.lang="en";h.dir="ltr";document.title=D["لمّة · الحكم"];
+function go(){walk(document.body);new MutationObserver(function(ms){ms.forEach(function(m){if(m.type==="characterData")walk(m.target);else m.addedNodes.forEach(walk)})}).observe(document.body,{childList:true,subtree:true,characterData:true})}
+if(document.body)go();else document.addEventListener("DOMContentLoaded",go)})();</script>
 </head>
 <body>
 <div class="top"><span class="logo">لمّة</span><span class="tag">صفحة الحكم · توب 10</span></div>
