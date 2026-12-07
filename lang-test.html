@@ -1,44 +1,41 @@
-<!DOCTYPE html><html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Lamma</title><style>@font-face{font-family:"Cairo";font-weight:700;font-display:swap;src:url(/fonts/cairo-arabic-700-normal.woff2) format("woff2")}@font-face{font-family:"Cairo";font-weight:700;font-display:swap;src:url(/fonts/cairo-latin-700-normal.woff2) format("woff2")}@font-face{font-family:"Cairo";font-weight:800;font-display:swap;src:url(/fonts/cairo-arabic-800-normal.woff2) format("woff2")}@font-face{font-family:"Cairo";font-weight:800;font-display:swap;src:url(/fonts/cairo-latin-800-normal.woff2) format("woff2")}@font-face{font-family:"Lalezar";font-weight:400;font-display:swap;src:url(/fonts/lalezar-arabic-400-normal.woff2) format("woff2")}@font-face{font-family:"Lalezar";font-weight:400;font-display:swap;src:url(/fonts/lalezar-latin-400-normal.woff2) format("woff2")}:root{
-  --night:#0E0C0B; --surface:#1A1715; --surface-raised:#2E2824; --hairline:#3A332E;
-  --ink:#FFFFFF; --ink-muted:#CDC4BB;
-  --orange:#FF6A13; --orange-text:#FF7A2E; --on-orange:#120F0D;
-  --red:#E5232D; --red-text:#FF5A61; --on-red:#FFFFFF; --correct:#2BB673;
-  --font-display:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;
-  --font-logo:"Lalezar","Cairo",system-ui,sans-serif;
-  --font-sans:"Cairo","Segoe UI",Tahoma,system-ui,sans-serif;
-  --r-sm:8px; --r-md:14px; --r-lg:24px;
-  --gap:clamp(8px,1.4vmin,16px);
-  color-scheme:dark;
-}body{margin:0;background:var(--night)}</style></head><body><div id="app"></div><script>const app=document.getElementById("app");function render(){app.innerHTML=`<p style="color:#fff;font:700 20px Cairo;text-align:center;margin-top:40vh">${document.documentElement.lang==="en"?"English ✓":"العربية ✓"}<br><button onclick="location.reload()">↺</button></p>`}
-/* اختيار اللغة: أول مرة بس. شاشة مقسومة: فوك إنكليزي، تحت عربي، وكل نصف فيه مربع + تأكيد */
-function langApply(l){
-  
-  const h=document.documentElement;h.lang=l;h.dir=l==="en"?"ltr":"rtl";
-  app.setAttribute("dir",h.dir);app.setAttribute("lang",l);
-}
-function langPick(){
-  let cur=null;try{cur=localStorage.getItem("lamma-lang")}catch(e){}
-  if(cur){langApply(cur);return}
-  const T={
-    en:{q:"Do you want to play the English version?",opt:"English",ok:"Confirm",sure:"Are you sure you want to play the English version?",yes:"Confirm",no:"Cancel"},
-    ar:{q:"هل تريد اللعب بالنسخة العربية؟",opt:"العربية",ok:"تأكيد",sure:"هل أنت متأكد من أنك تريد اللعب بالنسخة العربية؟",yes:"تأكيد",no:"إلغاء"}
-  };
-  const css=`position:fixed;inset:0;z-index:60;background:var(--night);color:var(--ink);font-family:var(--font-sans);display:flex;flex-direction:column;padding:max(10px,env(safe-area-inset-top)) max(16px,env(safe-area-inset-right)) max(10px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));`;
-  const box=document.createElement("div");box.id="langpick";box.setAttribute("role","dialog");box.setAttribute("aria-modal","true");box.style.cssText=css;
-  const half=(l,dir)=>`<section data-half="${l}" dir="${dir}" style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,2vh,14px);padding:clamp(6px,2vh,16px);margin:clamp(4px,1vh,8px) 0;background:var(--surface);border-radius:var(--r-lg)"><h2 style="margin:0;font-family:var(--font-display);font-weight:800;font-size:clamp(16px,5vh,26px);text-align:center">${T[l].q}</h2><label style="display:flex;align-items:center;gap:10px;font-weight:700;font-size:clamp(15px,4.4vh,22px);cursor:pointer"><input type="checkbox" data-pick="${l}" style="width:22px;height:22px;accent-color:var(--orange)"> ${T[l].opt}</label></section>`;
-  box.innerHTML=`<h1 style="margin:0;text-align:center;font-family:var(--font-logo);font-weight:400;font-size:clamp(30px,10vh,60px);line-height:1.1">لمّ<span style="color:var(--orange)">ة</span> <span style="color:var(--ink-muted)">·</span> <span dir="ltr"><span style="color:var(--orange)">La</span>mma</span></h1><div style="flex:1;display:flex;flex-direction:column">${half("en","ltr")}${half("ar","rtl")}</div><div style="display:flex;justify-content:center;padding-top:clamp(4px,1vh,8px)"><button type="button" id="lpok" disabled style="min-width:min(320px,60vw);min-height:clamp(40px,11vh,56px);border:0;border-radius:var(--r-md);background:var(--orange);color:#fff;font-family:var(--font-sans);font-weight:800;font-size:clamp(14px,3.4vh,22px);opacity:.4">${T.en.ok} / ${T.ar.ok}</button></div>`;
-  const boxes=[...box.querySelectorAll("input[data-pick]")];
-  const okBtn=box.querySelector("#lpok");
-  const selectOne=ev=>{boxes.forEach(b=>{if(b!==ev.target)b.checked=false});const on=boxes.find(b=>b.checked);okBtn.disabled=!on;okBtn.style.opacity=on?"1":".4";};
-  boxes.forEach(b=>b.addEventListener("change",selectOne));
-  const confirmBox=l=>{
-    const d=document.createElement("div");d.setAttribute("role","alertdialog");d.setAttribute("dir",l==="ar"?"rtl":"ltr");
-    d.style.cssText="position:fixed;inset:0;z-index:70;background:rgba(0,0,0,.6);display:flex;align-items:center;justify-content:center;padding:24px";
-    d.innerHTML=`<div style="background:var(--surface);color:var(--ink);border-radius:var(--r-lg);padding:clamp(14px,4vh,24px);max-width:420px;width:100%;font-family:var(--font-sans);text-align:center"><p style="margin:0 0 clamp(10px,3vh,18px);font-weight:700;font-size:clamp(15px,4.4vh,20px);line-height:1.5">${T[l].sure}</p><div style="display:flex;gap:10px"><button type="button" data-a="no" style="flex:1;padding:12px 0;border:2px solid var(--ink-muted);border-radius:var(--r-md);background:transparent;color:var(--ink);font-family:var(--font-sans);font-weight:700;font-size:clamp(14px,3.4vh,18px)">${T[l].no}</button><button type="button" data-a="yes" style="flex:1;padding:12px 0;border:0;border-radius:var(--r-md);background:var(--orange);color:#fff;font-family:var(--font-sans);font-weight:800;font-size:clamp(14px,3.4vh,18px)">${T[l].yes}</button></div></div>`;
-    d.addEventListener("click",e=>{const a=e.target.closest("button[data-a]");if(!a)return;if(a.dataset.a==="yes"){langApply(l);d.remove();box.remove();try{render()}catch(err){}}else{d.remove()}});
-    document.body.appendChild(d);
-  };
-  okBtn.addEventListener("click",()=>{const on=boxes.find(b=>b.checked);if(on)confirmBox(on.dataset.pick)});
-  document.body.appendChild(box);
-}
-langPick();</script></body></html>
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0C0B">
+<title>لمّة · Lamma — Download</title>
+<meta name="description" content="حمّل لمّة مجاناً على آيفون وأندرويد · Download Lamma free on iPhone & Android">
+<meta property="og:title" content="لمّة · Lamma">
+<meta property="og:image" content="https://lamma-game.com/og.png">
+<link rel="icon" href="/icon-192.png">
+<script>
+(function(){var u=navigator.userAgent||"",IOS="https://apps.apple.com/app/id6838073936",AND="https://play.google.com/store/apps/details?id=com.lammagame.app";
+var ios=/iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1);
+if(/Android/i.test(u))location.replace(AND);else if(ios)location.replace(IOS);})();
+</script>
+<style>
+@font-face{font-family:L;src:url(/lalezar-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+FE70-FEFF}
+@font-face{font-family:L;src:url(/lalezar-latin-400-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:C;src:url(/cairo-arabic-700-normal.woff2);unicode-range:U+0600-06FF}
+@font-face{font-family:C;src:url(/cairo-latin-700-normal.woff2);unicode-range:U+0000-00FF}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#0E0C0B;color:#fff;font-family:C,system-ui,sans-serif}
+body{display:flex;align-items:center;justify-content:center;min-height:100vh;padding:24px;background:radial-gradient(ellipse at 50% 30%,rgba(255,106,19,.35),transparent 60%),#0E0C0B}
+.c{max-width:420px;width:100%;text-align:center}
+img{width:120px;height:120px;border-radius:28px;box-shadow:0 10px 40px rgba(255,106,19,.35)}
+h1{font-family:L;font-weight:400;font-size:54px;margin:18px 0 0;line-height:1.1}h1 span{color:#FF6A13}
+p{color:#C9BFB8;margin:8px 0 26px;font-size:17px;line-height:1.6}
+a.b{display:flex;align-items:center;justify-content:center;gap:10px;height:62px;border-radius:16px;margin:12px 0;text-decoration:none;font-size:19px;font-weight:700;color:#fff}
+.ap{background:#fff;color:#000!important}.gp{background:#FF6A13}
+svg{width:26px;height:26px}
+small{display:block;color:#7d736c;margin-top:22px}
+</style>
+</head>
+<body><div class="c">
+<img src="/icon-512.png" alt="لمّة">
+<h1>لمّة · <span>La</span>mma</h1>
+<p>اللعب صار بالتطبيق فقط — حمّله مجاناً<br><span dir="ltr">Now available as an app — download free</span></p>
+<a class="b ap" href="https://apps.apple.com/app/id6838073936"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M16.4 12.6c0-2.6 2.1-3.8 2.2-3.9-1.2-1.8-3.1-2-3.7-2-1.6-.2-3.1.9-3.9.9-.8 0-2-.9-3.4-.9-1.7 0-3.3 1-4.2 2.6-1.8 3.1-.5 7.7 1.3 10.2.9 1.2 1.9 2.6 3.2 2.6 1.3-.1 1.8-.8 3.3-.8 1.6 0 2 .8 3.4.8 1.4 0 2.3-1.3 3.1-2.5 1-1.4 1.4-2.8 1.4-2.9 0 0-2.7-1-2.7-4.1zM13.9 4.9c.7-.9 1.2-2 1.1-3.2-1 0-2.3.7-3 1.6-.7.8-1.3 2-1.1 3.1 1.1.1 2.3-.6 3-1.5z"/></svg>App Store</a>
+<a class="b gp" href="https://play.google.com/store/apps/details?id=com.lammagame.app"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M3.6 1.8 13.4 12l-9.8 10.2c-.4-.2-.6-.7-.6-1.2V3c0-.5.2-1 .6-1.2zm11 9-2.4-2.4L5 2.1l9.6 8.7zm0 2.4L5 21.9l7.2-6.3 2.4-2.4zm1.3-1.2 3.4-2c.9-.5.9-1.5 0-2l-3.4-2-2.6 3 2.6 3z" transform="translate(0 0)"/></svg>Google Play</a>
+<small>lamma-game.com</small>
+</div></body></html>
