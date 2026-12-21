@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0E0C0B">
+<meta name="robots" content="noindex">
+<title>أنشئ فقرتك · لمّة</title>
+<link rel="icon" href="/icon-192.png">
+<style>
+@font-face{font-family:L;src:url(/lalezar-arabic-400-normal.woff2);unicode-range:U+0600-06FF,U+FE70-FEFF}
+@font-face{font-family:C;font-weight:700;src:url(/cairo-arabic-700-normal.woff2);unicode-range:U+0600-06FF}
+@font-face{font-family:C;font-weight:700;src:url(/cairo-latin-700-normal.woff2);unicode-range:U+0000-00FF}
+@font-face{font-family:C;font-weight:900;src:url(/cairo-arabic-900-normal.woff2);unicode-range:U+0600-06FF}
+@font-face{font-family:C;font-weight:900;src:url(/cairo-latin-900-normal.woff2);unicode-range:U+0000-00FF}
+:root{color-scheme:dark;--bg:#0E0C0B;--s:#1A1715;--r:#2E2824;--l:#3A332E;--m:#CDC4BB;--o:#FF6A13;--red:#E5232D;--g:#2BB673}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:#fff;font:700 16px/1.6 C,system-ui,sans-serif;padding-bottom:calc(150px + env(safe-area-inset-bottom));-webkit-text-size-adjust:100%}
+main,.in{width:100%;max-width:720px;margin:auto;padding-inline:16px}
+header{padding:18px 0 4px}.logo{font:400 30px/1 L;color:#fff}.logo i{font-style:normal;color:var(--o)}
+h1{font-weight:900;font-size:30px;line-height:1.25;margin:14px 0 4px}h2{font-weight:900;margin:0 0 6px}p{margin:0 0 10px}.mu{color:var(--m);font-size:15px}
+label.f{display:block;margin:14px 0 6px}
+input[type=text],textarea{width:100%;font:inherit;font-size:17px;background:var(--r);color:#fff;border:2px solid transparent;border-radius:14px;padding:11px 14px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#A89E95}input:focus,textarea:focus{outline:0;border-color:var(--o)}.bad{border-color:var(--red)!important}
+button{font:inherit;cursor:pointer;border:0;color:#fff;background:none}:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.q{background:var(--s);border-radius:20px;padding:14px;margin:14px 0}
+.qh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.qh b{font-weight:900;font-size:19px}.del{color:#FF8087;min-height:44px;padding:0 10px}
+.lv{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}.lv button{min-height:50px;border-radius:14px;background:var(--r);line-height:1.2;color:var(--m)}.lv small{display:block;font-size:13px}.lv [aria-pressed=true]{background:var(--o);color:#1A0B00}
+.part+.part{margin-top:14px;padding-top:14px;border-top:1px solid var(--l)}.part>b{display:block;margin-bottom:6px;color:var(--m)}
+.add{display:flex;align-items:center;justify-content:center;min-height:48px;margin-top:8px;border:2px dashed #6B5F56;border-radius:14px;color:#FF9152;cursor:pointer;width:100%}.add:focus-within{border-color:#fff}
+.md{position:relative;margin-top:8px}.md img,.md video{display:block;width:100%;max-height:260px;object-fit:contain;background:#000;border-radius:14px}.md button{position:absolute;top:8px;inset-inline-end:8px;background:#000C;border-radius:12px;min-height:44px;padding:0 14px}
+.vh{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden}
+.big{display:block;width:100%;min-height:56px;border-radius:16px;font-weight:900;font-size:18px;background:var(--r);text-align:center;text-decoration:none;color:#fff;line-height:56px}.big.p{background:var(--o);color:#1A0B00}.big:disabled{opacity:.55}
+.ok{display:flex;gap:12px;align-items:flex-start;margin:18px 0;cursor:pointer}.ok input{flex:none;width:26px;height:26px;accent-color:var(--o);margin:0}
+footer{position:fixed;inset:auto 0 0;background:#0E0C0BF5;border-top:1px solid var(--l);padding:10px 0 calc(12px + env(safe-area-inset-bottom))}
+.st{display:flex;gap:14px;margin-bottom:8px;font-size:14px;color:var(--m)}.st span.y{color:#4AD18F}
+#msg{min-height:0;margin:0 0 8px;color:#FFB08A;font-size:15px}#msg:empty{display:none}
+progress{width:100%;height:10px;accent-color:var(--o);display:block;margin-bottom:10px}
+#done{padding-top:12vh;text-align:center}#done .big{margin-top:12px}
+</style>
+</head>
+<body>
+<main id="ed">
+  <header><div class="logo">لمّ<i>ة</i></div><h1>أنشئ فقرتك</h1><p class="mu">اكتب أسئلتك وأرسلها إلنا. ندققها، وإذا تمام ننشرها باللعبة لكل اللاعبين.</p></header>
+  <label class="f" for="nm">اسم الفقرة</label><input type="text" id="nm" maxlength="24" placeholder="مثلاً: مسلسلات تركية" autocomplete="off">
+  <label class="f" for="au">اسمك <span class="mu">(اختياري)</span></label><input type="text" id="au" maxlength="24" placeholder="حتى نعرف منو سوّاها" autocomplete="off">
+  <div id="qs"></div>
+  <button class="big" id="more" type="button">+ أضف سؤال</button>
+  <label class="ok"><input type="checkbox" id="ag"><span>المحتوى من عندي أو عندي حق أستخدمه، وما بيه إساءة لأي أحد ولا صور خاصة، وأوافق ينتشر باللعبة. <a href="/privacy.html" style="color:#FF9152">الخصوصية</a></span></label>
+</main>
+<footer id="ft"><div class="in"><div class="st" id="st"></div><p id="msg" role="status"></p><progress id="pr" max="1" value="0" hidden></progress><button class="big p" id="go" type="button">أرسل الفقرة للتدقيق</button></div></footer>
+<main id="done" hidden><div class="logo" style="font-size:54px">لمّ<i>ة</i></div><h1>وصلتنا فقرتك</h1><p id="dt" class="mu"></p><a class="big p" href="lamma://">ارجع للعبة</a><button class="big" id="again" type="button">سوّي فقرة ثانية</button></main>
+<script>
+{
+const $=i=>document.getElementById(i),P=[["200","سهل"],["400","وسط"],["600","صعب"]],MAXV=15,MAXQ=100;
+const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
+const nw=l=>({q:"",a:"",l,m:null,am:null});
+const fresh=()=>({name:"",author:"",items:[0,0,1,1,2,2].map(nw)});
+let D=fresh(),busy=false,urls=new Map();
+/* المسودة تنحفظ بالجهاز (نص وملفات) حتى ما تضيع إذا انسدت الصفحة */
+const db=new Promise(r=>{try{const o=indexedDB.open("lamma-create",1);o.onupgradeneeded=()=>o.result.createObjectStore("d");o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(e){r(null)}});
+const put=async v=>{const d=await db;if(d)try{d.transaction("d","readwrite").objectStore("d").put(v,"x")}catch(e){}};
+const get=async()=>{const d=await db;return d?new Promise(r=>{const q=d.transaction("d").objectStore("d").get("x");q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}):null};
+let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>put(D),400)};
+const url=b=>{if(!urls.has(b))urls.set(b,URL.createObjectURL(b));return urls.get(b)};
+const med=(x,i,k)=>x[k]?`<div class="md">${x[k].type.startsWith("video/")?`<video src="${url(x[k])}" controls muted playsinline preload="metadata"></video>`:`<img src="${url(x[k])}" alt="">`}<button type="button" data-rm="${i},${k}">إزالة</button></div>`:`<label class="add">+ صورة أو فيديو ${k==="m"?"للسؤال":"للجواب"}<input class="vh" type="file" data-f="${i},${k}" accept="image/*,video/*"></label>`;
+function draw(){
+  $("nm").value=D.name;$("au").value=D.author;
+  $("qs").innerHTML=D.items.map((x,i)=>`<section class="q"><div class="qh"><b>سؤال ${i+1}</b><button class="del" type="button" data-del="${i}" aria-label="حذف سؤال ${i+1}">حذف</button></div>
+  <div class="lv" role="group" aria-label="صعوبة السؤال">${P.map((p,l)=>`<button type="button" data-l="${i},${l}" aria-pressed="${x.l===l}">${p[0]}<small>${p[1]}</small></button>`).join("")}</div>
+  <div class="part"><b>السؤال</b><textarea rows="2" maxlength="160" data-t="${i},q" aria-label="نص السؤال ${i+1}" placeholder="اكتب السؤال">${esc(x.q)}</textarea>${med(x,i,"m")}</div>
+  <div class="part"><b>الجواب</b><input type="text" maxlength="80" data-t="${i},a" aria-label="جواب السؤال ${i+1}" placeholder="الجواب الصحيح" value="${esc(x.a)}">${med(x,i,"am")}</div></section>`).join("");
+  stat();
+}
+const cnt=()=>P.map((_,l)=>D.items.filter(x=>x.l===l&&x.q.trim()&&x.a.trim()).length);
+function stat(){$("st").innerHTML=cnt().map((n,l)=>`<span class="${n>1?"y":""}">${P[l][0]}: ${n}${n>1?" ✓":" من 2"}</span>`).join("")}
+const say=t=>$("msg").textContent=t||"";
+/* الصور تتحول JPEG ومصغّرة، والصورة اللي الجهاز ما يفتحها نگول عليها هسه مو بعد الإرسال */
+async function pic(f){const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/jpeg",.85))}catch(e){return null}finally{URL.revokeObjectURL(u)}}
+$("nm").oninput=e=>{D.name=e.target.value;e.target.classList.remove("bad");save()};
+$("au").oninput=e=>{D.author=e.target.value;save()};
+$("qs").addEventListener("input",e=>{const t=e.target.dataset.t;if(!t)return;const[i,k]=t.split(",");D.items[i][k]=e.target.value;e.target.classList.remove("bad");stat();save()});
+$("qs").addEventListener("change",async e=>{const t=e.target.dataset.f,f=e.target.files&&e.target.files[0];if(!t||!f||busy)return;const[i,k]=t.split(","),it=D.items[i];say("");
+  let b=null;
+  if(f.type.startsWith("video/")){if(f.size>MAXV*1048576){say(`الفيديو أكبر من ${MAXV} ميغا. قصّه أو اختار مقطع أقصر.`);e.target.value="";return}b=f}
+  else{say("جاري تجهيز الصورة…");b=await pic(f);say(b?"":"ما گدرنا نفتح هالصورة. جرّب صورة ثانية.")}
+  if(b){it[k]=b;draw();save()}});
+$("qs").addEventListener("click",e=>{const b=e.target.closest("button");if(!b||busy)return;const d=b.dataset;
+  if(d.l){const[i,l]=d.l.split(",");D.items[i].l=+l;b.parentNode.querySelectorAll("button").forEach(x=>x.setAttribute("aria-pressed",x===b));stat()}
+  else if(d.rm){const[i,k]=d.rm.split(",");D.items[i][k]=null;draw()}
+  else if(d.del){const x=D.items[d.del];if((x.q||x.a||x.m||x.am)&&!confirm("نحذف هذا السؤال؟"))return;D.items.splice(d.del,1);if(!D.items.length)D.items.push(nw(0));draw()}else return;save()});
+$("more").onclick=()=>{if(busy)return;if(D.items.length>=MAXQ){say(`الحد ${MAXQ} سؤال بالفقرة.`);return}const c=P.map((_,l)=>D.items.filter(x=>x.l===l).length);D.items.push(nw(c.indexOf(Math.min(...c))));draw();save();const q=$("qs").lastElementChild;q.scrollIntoView({block:"center"});q.querySelector("textarea").focus({preventScroll:true})};
+const today=()=>new Date().toLocaleDateString("en-CA");
+const sent=()=>{try{const x=JSON.parse(localStorage.getItem("lamma-sent")||"{}");return x.d===today()?x.n:0}catch(e){return 0}};
+$("go").onclick=async()=>{
+  if(busy)return;say("");const B=[];
+  if(!D.name.trim())B.push($("nm"));
+  const full=x=>x.q.trim()||x.a.trim()||x.m||x.am;
+  D.items.forEach((x,i)=>{if(full(x))["q","a"].forEach(k=>{if(!x[k].trim())B.push(document.querySelector(`[data-t="${i},${k}"]`))})});
+  document.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));
+  if(B.length){B.forEach(x=>x.classList.add("bad"));B[0].scrollIntoView({block:"center"});B[0].focus({preventScroll:true});say("باقي خانات فارغة، معلّمة بالأحمر.");return}
+  const c=cnt(),m=c.findIndex(n=>n<2);if(m>-1){say(`نحتاج سؤالين على الأقل من كل صعوبة. ناقص بالـ${P[m][0]}.`);return}
+  if(!$("ag").checked){say("وافق على الشرط الأخير حتى نستلم الفقرة.");$("ag").closest("label").scrollIntoView({block:"center"});return}
+  if(sent()>=3){say("وصلنا منك 3 فقرات اليوم، شكراً. أرسل الباقي باچر، والمسودة محفوظة.");return}
+  const C=window.LammaCloud;if(!C||!C.enabled||!navigator.onLine){say("ما اكو إنترنت. المسودة محفوظة، جرّب بعد شوية.");return}
+  busy=true;$("go").disabled=true;$("go").textContent="جاري الإرسال…";$("pr").hidden=false;$("pr").value=0;$("ed").inert=true;
+  try{
+    const items=D.items.filter(full).map(x=>({q:x.q.trim(),a:x.a.trim(),l:x.l,blob:x.m,ablob:x.am}));
+    const r=await C.publish({name:D.name.trim(),author:D.author.trim()||"لاعب",items},v=>{$("pr").value=v});
+    try{localStorage.setItem("lamma-sent",JSON.stringify({d:today(),n:sent()+1}))}catch(e){}
+    try{C.ev("make_sent");C.flush()}catch(e){}
+    $("dt").textContent=`«${D.name.trim()}» · عدد الأسئلة ${items.length}. ندققها، وإذا تمام تلگوها باللعبة.`+(r&&r.skipped?` ملاحظة: ${r.skipped} فيديو ما انرفع.`:"");
+    const a=D.author;D=fresh();D.author=a;await put(D);$("ag").checked=false;
+    $("ed").hidden=$("ft").hidden=true;$("done").hidden=false;scrollTo(0,0);
+  }catch(e){const t=String(e&&(e.code||e.message)||e);
+    say(t==="bad_words"?"بالفقرة كلمات غير مناسبة. عدّلها وأرسل مرة ثانية.":t==="offline"?"ما اكو إنترنت. المسودة محفوظة، جرّب بعد شوية.":"ما گدرنا نستلم الفقرة. المسودة محفوظة، جرّب بعد شوية. ["+t+"]")}
+  busy=false;$("go").disabled=false;$("go").textContent="أرسل الفقرة للتدقيق";$("pr").hidden=true;$("ed").inert=false;
+};
+$("again").onclick=()=>{$("done").hidden=true;$("ed").hidden=$("ft").hidden=false;draw();scrollTo(0,0)};
+get().then(v=>{if(v&&Array.isArray(v.items)&&v.items.length)D=v;draw()});
+}
+</script>
+<script src="/cloud.js" async></script>
+</body>
+</html>
