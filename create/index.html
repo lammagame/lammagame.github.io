@@ -41,7 +41,7 @@ progress{width:100%;height:10px;accent-color:var(--o);display:block;margin-botto
 </head>
 <body>
 <main id="ed">
-  <header><div class="logo">لمّ<i>ة</i></div><h1>أنشئ فقرتك</h1><p class="mu">اكتب أسئلتك وأرسلها إلنا. ندققها، وإذا تمام ننشرها باللعبة لكل اللاعبين.</p></header>
+  <header><div class="logo">لمّ<i>ة</i></div><h1>أنشئ فقرتك</h1><p class="mu">اكتب أسئلتك وأرسلها إلنا. ندققها، وإذا تمام ننشرها باللعبة لكل اللاعبين.</p><p class="mu"><b style="color:#FF9152">لازم 18 سؤال على الأقل (تكفي 3 لعبات):</b> 6 سهلة، و6 وسط، و6 صعبة.</p></header>
   <label class="f" for="nm">اسم الفقرة</label><input type="text" id="nm" maxlength="24" placeholder="مثلاً: مسلسلات تركية" autocomplete="off">
   <label class="f" for="au">اسمك <span class="mu">(اختياري)</span></label><input type="text" id="au" maxlength="24" placeholder="حتى نعرف منو سوّاها" autocomplete="off">
   <div id="qs"></div>
@@ -52,10 +52,12 @@ progress{width:100%;height:10px;accent-color:var(--o);display:block;margin-botto
 <main id="done" hidden><div class="logo" style="font-size:54px">لمّ<i>ة</i></div><h1>وصلتنا فقرتك</h1><p id="dt" class="mu"></p><a class="big p" href="lamma://">ارجع للعبة</a><button class="big" id="again" type="button">سوّي فقرة ثانية</button></main>
 <script>
 {
-const $=i=>document.getElementById(i),P=[["200","سهل"],["400","وسط"],["600","صعب"]],MAXV=15,MAXQ=100;
+const $=i=>document.getElementById(i),P=[["200","سهل"],["400","وسط"],["600","صعب"]],MAXV=15,MAXQ=100,MINL=6; /* 6 من كل صعوبة = 18 سؤال = 3 لعبات */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const nw=l=>({q:"",a:"",l,m:null,am:null});
-const fresh=()=>({name:"",author:"",items:[0,0,1,1,2,2].map(nw)});
+const fresh=()=>({name:"",author:"",items:P.flatMap((_,l)=>Array(MINL).fill(l)).map(nw)});
+/* المسودات القديمة (قبل حد الـ18) تتكمل بخانات فارغة */
+const pad=d=>{P.forEach((_,l)=>{for(let n=d.items.filter(x=>x.l===l).length;n<MINL&&d.items.length<MAXQ;n++)d.items.push(nw(l))});return d};
 let D=fresh(),busy=false,urls=new Map();
 /* المسودة تنحفظ بالجهاز (نص وملفات) حتى ما تضيع إذا انسدت الصفحة */
 const db=new Promise(r=>{try{const o=indexedDB.open("lamma-create",1);o.onupgradeneeded=()=>o.result.createObjectStore("d");o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(e){r(null)}});
@@ -73,7 +75,7 @@ function draw(){
   stat();
 }
 const cnt=()=>P.map((_,l)=>D.items.filter(x=>x.l===l&&x.q.trim()&&x.a.trim()).length);
-function stat(){$("st").innerHTML=cnt().map((n,l)=>`<span class="${n>1?"y":""}">${P[l][0]}: ${n}${n>1?" ✓":" من 2"}</span>`).join("")}
+function stat(){$("st").innerHTML=cnt().map((n,l)=>`<span class="${n>=MINL?"y":""}">${P[l][0]}: ${n}${n>=MINL?" ✓":" من "+MINL}</span>`).join("")}
 const say=t=>$("msg").textContent=t||"";
 /* الصور تتحول JPEG ومصغّرة، والصورة اللي الجهاز ما يفتحها نگول عليها هسه مو بعد الإرسال */
 async function pic(f){const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/jpeg",.85))}catch(e){return null}finally{URL.revokeObjectURL(u)}}
@@ -99,7 +101,7 @@ $("go").onclick=async()=>{
   D.items.forEach((x,i)=>{if(full(x))["q","a"].forEach(k=>{if(!x[k].trim())B.push(document.querySelector(`[data-t="${i},${k}"]`))})});
   document.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));
   if(B.length){B.forEach(x=>x.classList.add("bad"));B[0].scrollIntoView({block:"center"});B[0].focus({preventScroll:true});say("باقي خانات فارغة، معلّمة بالأحمر.");return}
-  const c=cnt(),m=c.findIndex(n=>n<2);if(m>-1){say(`نحتاج سؤالين على الأقل من كل صعوبة. ناقص بالـ${P[m][0]}.`);return}
+  const c=cnt(),m=P.map((p,l)=>c[l]<MINL?`${p[0]} ناقصها ${MINL-c[l]}`:"").filter(Boolean);if(m.length){say(`الفقرة لازم بيها ${MINL*3} سؤال على الأقل، ${MINL} من كل صعوبة. ${m.join("، ")}.`);return}
   if(!$("ag").checked){say("وافق على الشرط الأخير حتى نستلم الفقرة.");$("ag").closest("label").scrollIntoView({block:"center"});return}
   if(sent()>=3){say("وصلنا منك 3 فقرات اليوم، شكراً. أرسل الباقي باچر، والمسودة محفوظة.");return}
   const C=window.LammaCloud;if(!C||!C.enabled||!navigator.onLine){say("ما اكو إنترنت. المسودة محفوظة، جرّب بعد شوية.");return}
@@ -117,7 +119,7 @@ $("go").onclick=async()=>{
   busy=false;$("go").disabled=false;$("go").textContent="أرسل الفقرة للتدقيق";$("pr").hidden=true;$("ed").inert=false;
 };
 $("again").onclick=()=>{$("done").hidden=true;$("ed").hidden=$("ft").hidden=false;draw();scrollTo(0,0)};
-get().then(v=>{if(v&&Array.isArray(v.items)&&v.items.length)D=v;draw()});
+get().then(v=>{if(v&&Array.isArray(v.items)&&v.items.length)D=pad(v);draw()});
 }
 </script>
 <script src="/cloud.js" async></script>
