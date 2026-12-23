@@ -20,8 +20,8 @@ main,.in{width:100%;max-width:720px;margin:auto;padding-inline:16px}
 header{padding:18px 0 4px}.logo{font:400 30px/1 L;color:#fff}.logo i{font-style:normal;color:var(--o)}
 h1{font-weight:900;font-size:30px;line-height:1.25;margin:14px 0 4px}h2{font-weight:900;margin:0 0 6px}p{margin:0 0 10px}.mu{color:var(--m);font-size:15px}
 label.f{display:block;margin:14px 0 6px}
-input[type=text],textarea{width:100%;font:inherit;font-size:17px;background:var(--r);color:#fff;border:2px solid transparent;border-radius:14px;padding:11px 14px;resize:vertical}
-input::placeholder,textarea::placeholder{color:#A89E95}input:focus,textarea:focus{outline:0;border-color:var(--o)}.bad{border-color:var(--red)!important}
+input[type=text],textarea,select{width:100%;font:inherit;font-size:17px;background:var(--r);color:#fff;border:2px solid transparent;border-radius:14px;padding:11px 14px;resize:vertical}
+input::placeholder,textarea::placeholder{color:#A89E95}select{min-height:52px;appearance:none;-webkit-appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23FF9152' stroke-width='3' stroke-linecap='round'%3E%3Cpath d='M6 9l6 6 6-6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:left 14px center;background-size:20px;padding-left:44px}select option,select optgroup{background:#1A1715;color:#fff}.win{background:var(--s);border:2px solid #FFC83D;border-radius:16px;padding:12px 14px;margin:0 0 10px}.win b{color:#FFC83D}.pick{display:block;width:100%;text-align:start;background:var(--s);border:2px solid var(--l);border-radius:18px;padding:16px;margin:12px 0;font-size:16px;color:var(--m)}.pick b{display:block;font-weight:900;font-size:20px;color:#fff}.pick:active{border-color:var(--o)}.sw{color:#FF9152;min-height:44px;padding:0;text-decoration:underline}select:focus,input:focus,textarea:focus{outline:0;border-color:var(--o)}.bad{border-color:var(--red)!important}
 button{font:inherit;cursor:pointer;border:0;color:#fff;background:none}:focus-visible{outline:3px solid #fff;outline-offset:2px}
 .q{background:var(--s);border-radius:20px;padding:14px;margin:14px 0}
 .qh{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.qh b{font-weight:900;font-size:19px}.del{color:#FF8087;min-height:44px;padding:0 10px}
@@ -40,34 +40,44 @@ progress{width:100%;height:10px;accent-color:var(--o);display:block;margin-botto
 </style>
 </head>
 <body>
-<main id="ed">
-  <header><div class="logo">لمّ<i>ة</i></div><h1>أنشئ فقرتك</h1><p class="mu">اكتب أسئلتك وأرسلها إلنا. ندققها، وإذا تمام ننشرها باللعبة لكل اللاعبين.</p><p class="mu"><b style="color:#FF9152">لازم 18 سؤال على الأقل (تكفي 3 لعبات):</b> 6 سهلة، و6 وسط، و6 صعبة.</p></header>
-  <label class="f" for="nm">اسم الفقرة</label><input type="text" id="nm" maxlength="24" placeholder="مثلاً: مسلسلات تركية" autocomplete="off">
+<main id="ch" hidden><header><div class="logo">لمّ<i>ة</i></div><h1>شنو تريد تسوي؟</h1></header>
+  <button class="pick" type="button" data-m="new"><b>إنشاء فقرة جديدة</b>فقرة من فكرتك، تكفي 4 ألعاب على الأقل</button>
+  <button class="pick" type="button" data-m="add"><b>إضافة أسئلة لفقرة موجودة</b>اختار فقرة من اللعبة وزيد أسئلتها</button></main>
+<main id="ed" hidden>
+  <header><div class="logo">لمّ<i>ة</i></div><h1 id="h1">أنشئ فقرتك</h1><p class="win" id="win" hidden></p><p class="mu" id="how"></p><p class="mu"><b style="color:#FF9152">لازم 24 سؤال على الأقل (تكفي 4 ألعاب):</b> 8 سهلة، و8 وسط، و8 صعبة.</p><button class="sw" id="sw" type="button"></button></header>
+  <div id="fn"><label class="f" for="nm">اسم الفقرة</label><input type="text" id="nm" maxlength="24" placeholder="مثلاً: مسلسلات تركية" autocomplete="off"></div>
+  <div id="ft2" hidden><label class="f" for="tg">الفقرة اللي تزيد أسئلتها</label><select id="tg"><option value="">اختار الفقرة</option></select></div>
   <label class="f" for="au">اسمك <span class="mu">(اختياري)</span></label><input type="text" id="au" maxlength="24" placeholder="حتى نعرف منو سوّاها" autocomplete="off">
   <div id="qs"></div>
   <button class="big" id="more" type="button">+ أضف سؤال</button>
   <label class="ok"><input type="checkbox" id="ag"><span>المحتوى من عندي أو عندي حق أستخدمه، وما بيه إساءة لأي أحد ولا صور خاصة، وأوافق ينتشر باللعبة. <a href="/privacy.html" style="color:#FF9152">الخصوصية</a></span></label>
 </main>
-<footer id="ft"><div class="in"><div class="st" id="st"></div><p id="msg" role="status"></p><progress id="pr" max="1" value="0" hidden></progress><button class="big p" id="go" type="button">أرسل الفقرة للتدقيق</button></div></footer>
-<main id="done" hidden><div class="logo" style="font-size:54px">لمّ<i>ة</i></div><h1>وصلتنا فقرتك</h1><p id="dt" class="mu"></p><a class="big p" href="lamma://">ارجع للعبة</a><button class="big" id="again" type="button">سوّي فقرة ثانية</button></main>
+<footer id="ft" hidden><div class="in"><div class="st" id="st"></div><p id="msg" role="status"></p><progress id="pr" max="1" value="0" hidden></progress><button class="big p" id="go" type="button">أرسل الفقرة للتدقيق</button></div></footer>
+<main id="done" hidden><div class="logo" style="font-size:54px">لمّ<i>ة</i></div><h1 id="dh">وصلتنا فقرتك</h1><p id="dt" class="mu"></p><a class="big p" href="lamma://">ارجع للعبة</a><button class="big" id="again" type="button">أرسل غيرها</button></main>
 <script>
 {
-const $=i=>document.getElementById(i),P=[["200","سهل"],["400","وسط"],["600","صعب"]],MAXV=15,MAXQ=100,MINL=6; /* 6 من كل صعوبة = 18 سؤال = 3 لعبات */
+const $=i=>document.getElementById(i),P=[["200","سهل"],["400","وسط"],["600","صعب"]],MAXV=15,MAXQ=100,MINL=8; /* 8 من كل صعوبة = 24 سؤال = 4 لعبات */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const nw=l=>({q:"",a:"",l,m:null,am:null});
 const fresh=()=>({name:"",author:"",items:P.flatMap((_,l)=>Array(MINL).fill(l)).map(nw)});
-/* المسودات القديمة (قبل حد الـ18) تتكمل بخانات فارغة */
+/* المسودات القديمة (حد 18) تتكمل بخانات فارغة */
 const pad=d=>{P.forEach((_,l)=>{for(let n=d.items.filter(x=>x.l===l).length;n<MINL&&d.items.length<MAXQ;n++)d.items.push(nw(l))});return d};
 let D=fresh(),busy=false,urls=new Map();
+/* من التطبيق: #m=new|add&k=<رمز الجهاز للمكافأة>. بدون رمز ماكو مكافأة */
+const HP=new URLSearchParams(location.hash.slice(1)),UU=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
+let M=["new","add"].includes(HP.get("m"))?HP.get("m"):"",K=UU.test(HP.get("k")||"")?HP.get("k"):"",GN={};
+/* تسجيل المكافأة بالسيرفر. إذا وكع النت ينحفظ ويتكرر */
+const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
+async function reg(){const q=ls("lamma-reg")||[],left=[];for(const b of q){let ok=false;for(let i=0;i<3&&!ok;i++){try{const r=await fetch("https://glszkrahkprxbwidhvxo.supabase.co/rest/v1/rpc/crowd_submit",{method:"POST",headers:{apikey:"sb_publishable_dUPcx8kxPk9n9rC_1sPDeA_LjTdlfRW","Content-Type":"application/json"},body:JSON.stringify(b)});ok=r.ok||r.status===400;}catch(e){}if(!ok)await new Promise(r=>setTimeout(r,1500))}if(!ok)left.push(b)}ls("lamma-reg",left);return!left.length}
 /* المسودة تنحفظ بالجهاز (نص وملفات) حتى ما تضيع إذا انسدت الصفحة */
 const db=new Promise(r=>{try{const o=indexedDB.open("lamma-create",1);o.onupgradeneeded=()=>o.result.createObjectStore("d");o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(e){r(null)}});
-const put=async v=>{const d=await db;if(d)try{d.transaction("d","readwrite").objectStore("d").put(v,"x")}catch(e){}};
-const get=async()=>{const d=await db;return d?new Promise(r=>{const q=d.transaction("d").objectStore("d").get("x");q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}):null};
-let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>put(D),400)};
+const put=async v=>{const d=await db;if(d)try{d.transaction("d","readwrite").objectStore("d").put(v,M==="add"?"add":"x")}catch(e){}};
+const get=async()=>{const d=await db;return d?new Promise(r=>{const q=d.transaction("d").objectStore("d").get(M==="add"?"add":"x");q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}):null};
+let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{tm=0;put(D)},400)};
 const url=b=>{if(!urls.has(b))urls.set(b,URL.createObjectURL(b));return urls.get(b)};
 const med=(x,i,k)=>x[k]?`<div class="md">${x[k].type.startsWith("video/")?`<video src="${url(x[k])}" controls muted playsinline preload="metadata"></video>`:`<img src="${url(x[k])}" alt="">`}<button type="button" data-rm="${i},${k}">إزالة</button></div>`:`<label class="add">+ صورة أو فيديو ${k==="m"?"للسؤال":"للجواب"}<input class="vh" type="file" data-f="${i},${k}" accept="image/*,video/*"></label>`;
 function draw(){
-  $("nm").value=D.name;$("au").value=D.author;
+  $("nm").value=D.name;$("tg").value=D.tg||"";$("au").value=D.author;
   $("qs").innerHTML=D.items.map((x,i)=>`<section class="q"><div class="qh"><b>سؤال ${i+1}</b><button class="del" type="button" data-del="${i}" aria-label="حذف سؤال ${i+1}">حذف</button></div>
   <div class="lv" role="group" aria-label="صعوبة السؤال">${P.map((p,l)=>`<button type="button" data-l="${i},${l}" aria-pressed="${x.l===l}">${p[0]}<small>${p[1]}</small></button>`).join("")}</div>
   <div class="part"><b>السؤال</b><textarea rows="2" maxlength="160" data-t="${i},q" aria-label="نص السؤال ${i+1}" placeholder="اكتب السؤال">${esc(x.q)}</textarea>${med(x,i,"m")}</div>
@@ -80,6 +90,7 @@ const say=t=>$("msg").textContent=t||"";
 /* الصور تتحول JPEG ومصغّرة، والصورة اللي الجهاز ما يفتحها نگول عليها هسه مو بعد الإرسال */
 async function pic(f){const u=URL.createObjectURL(f);try{const im=new Image();im.src=u;await im.decode();const k=Math.min(1,1400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*k);c.height=Math.round(im.height*k);const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(im,0,0,c.width,c.height);return await new Promise(r=>c.toBlob(r,"image/jpeg",.85))}catch(e){return null}finally{URL.revokeObjectURL(u)}}
 $("nm").oninput=e=>{D.name=e.target.value;e.target.classList.remove("bad");save()};
+$("tg").onchange=e=>{D.tg=e.target.value;e.target.classList.remove("bad");save()};
 $("au").oninput=e=>{D.author=e.target.value;save()};
 $("qs").addEventListener("input",e=>{const t=e.target.dataset.t;if(!t)return;const[i,k]=t.split(",");D.items[i][k]=e.target.value;e.target.classList.remove("bad");stat();save()});
 $("qs").addEventListener("change",async e=>{const t=e.target.dataset.f,f=e.target.files&&e.target.files[0];if(!t||!f||busy)return;const[i,k]=t.split(","),it=D.items[i];say("");
@@ -96,30 +107,45 @@ const today=()=>new Date().toLocaleDateString("en-CA");
 const sent=()=>{try{const x=JSON.parse(localStorage.getItem("lamma-sent")||"{}");return x.d===today()?x.n:0}catch(e){return 0}};
 $("go").onclick=async()=>{
   if(busy)return;say("");const B=[];
-  if(!D.name.trim())B.push($("nm"));
+  if(M==="add"?!GN[D.tg]:!D.name.trim())B.push($(M==="add"?"tg":"nm"));
   const full=x=>x.q.trim()||x.a.trim()||x.m||x.am;
   D.items.forEach((x,i)=>{if(full(x))["q","a"].forEach(k=>{if(!x[k].trim())B.push(document.querySelector(`[data-t="${i},${k}"]`))})});
   document.querySelectorAll(".bad").forEach(x=>x.classList.remove("bad"));
   if(B.length){B.forEach(x=>x.classList.add("bad"));B[0].scrollIntoView({block:"center"});B[0].focus({preventScroll:true});say("باقي خانات فارغة، معلّمة بالأحمر.");return}
-  const c=cnt(),m=P.map((p,l)=>c[l]<MINL?`${p[0]} ناقصها ${MINL-c[l]}`:"").filter(Boolean);if(m.length){say(`الفقرة لازم بيها ${MINL*3} سؤال على الأقل، ${MINL} من كل صعوبة. ${m.join("، ")}.`);return}
+  const c=cnt(),m=P.map((p,l)=>c[l]<MINL?`${p[0]} ناقصها ${MINL-c[l]}`:"").filter(Boolean);if(m.length){say(`لازم ${MINL*3} سؤال على الأقل، ${MINL} من كل صعوبة. ${m.join("، ")}.`);return}
   if(!$("ag").checked){say("وافق على الشرط الأخير حتى نستلم الفقرة.");$("ag").closest("label").scrollIntoView({block:"center"});return}
-  if(sent()>=3){say("وصلنا منك 3 فقرات اليوم، شكراً. أرسل الباقي باچر، والمسودة محفوظة.");return}
+  if(sent()>=3){say("أرسلت 3 مرات اليوم، شكراً. أرسل الباقي باچر، والمسودة محفوظة.");return}
   const C=window.LammaCloud;if(!C||!C.enabled||!navigator.onLine){say("ما اكو إنترنت. المسودة محفوظة، جرّب بعد شوية.");return}
   busy=true;$("go").disabled=true;$("go").textContent="جاري الإرسال…";$("pr").hidden=false;$("pr").value=0;$("ed").inert=true;
   try{
     const items=D.items.filter(full).map(x=>({q:x.q.trim(),a:x.a.trim(),l:x.l,blob:x.m,ablob:x.am}));
-    const r=await C.publish({name:D.name.trim(),author:D.author.trim()||"لاعب",items},v=>{$("pr").value=v});
+    const add=M==="add",nm=add?GN[D.tg]:D.name.trim();
+    const r=await C.publish({name:add?"إضافة: "+nm:nm,author:D.author.trim()||"لاعب",items},v=>{$("pr").value=v});
     try{localStorage.setItem("lamma-sent",JSON.stringify({d:today(),n:sent()+1}))}catch(e){}
-    try{C.ev("make_sent");C.flush()}catch(e){}
-    $("dt").textContent=`«${D.name.trim()}» · عدد الأسئلة ${items.length}. ندققها، وإذا تمام تلگوها باللعبة.`+(r&&r.skipped?` ملاحظة: ${r.skipped} فيديو ما انرفع.`:"");
+    let rg=true;if(K&&r&&r.id){ls("lamma-reg",(ls("lamma-reg")||[]).concat({p_cat:r.id,p_k:K,p_kind:M,p_target:add?D.tg:null,p_n:items.length}));rg=await reg()}
+    try{C.ev("make_sent");C.ev("make_sent_"+M);C.flush()}catch(e){}
+    $("dh").textContent=add?"وصلتنا أسئلتك":"وصلتنا فقرتك";$("dt").textContent=`«${nm}» · عدد الأسئلة ${items.length}. `+(K?"ندققها، وإذا وافقنا عليها يوصلك 100 دينار من تفتح اللعبة بنفس هذا الموبايل.":"ندققها، وإذا تمام تلگوها باللعبة.")+(rg?"":" خلي النت شغال وافتح هاي الصفحة مرة ثانية حتى تتسجل مكافأتك.")+(r&&r.skipped?` ملاحظة: ${r.skipped} فيديو ما انرفع.`:"");
     const a=D.author;D=fresh();D.author=a;await put(D);$("ag").checked=false;
     $("ed").hidden=$("ft").hidden=true;$("done").hidden=false;scrollTo(0,0);
   }catch(e){const t=String(e&&(e.code||e.message)||e);
     say(t==="bad_words"?"بالفقرة كلمات غير مناسبة. عدّلها وأرسل مرة ثانية.":t==="offline"?"ما اكو إنترنت. المسودة محفوظة، جرّب بعد شوية.":"ما گدرنا نستلم الفقرة. المسودة محفوظة، جرّب بعد شوية. ["+t+"]")}
-  busy=false;$("go").disabled=false;$("go").textContent="أرسل الفقرة للتدقيق";$("pr").hidden=true;$("ed").inert=false;
+  busy=false;$("go").disabled=false;$("go").textContent=M==="add"?"أرسل الأسئلة للتدقيق":"أرسل الفقرة للتدقيق";$("pr").hidden=true;$("ed").inert=false;
 };
-$("again").onclick=()=>{$("done").hidden=true;$("ed").hidden=$("ft").hidden=false;draw();scrollTo(0,0)};
-get().then(v=>{if(v&&Array.isArray(v.items)&&v.items.length)D=pad(v);draw()});
+async function open_(m){clearTimeout(tm);if(M&&tm)await put(D);tm=0;M=m;const add=m==="add";
+  $("ch").hidden=$("done").hidden=true;$("ed").hidden=$("ft").hidden=false;$("fn").hidden=add;$("ft2").hidden=!add;say("");
+  $("h1").textContent=add?"زيد أسئلة لفقرة موجودة":"أنشئ فقرتك";$("go").textContent=add?"أرسل الأسئلة للتدقيق":"أرسل الفقرة للتدقيق";
+  $("how").textContent=add?"اختار الفقرة واكتب أسئلة جديدة مو موجودة بيها. ندققها، وإذا تمام نضيفها باللعبة لكل اللاعبين.":"اكتب أسئلتك وأرسلها إلنا. ندققها، وإذا تمام ننشرها باللعبة لكل اللاعبين.";
+  $("sw").textContent=add?"أريد أنشئ فقرة جديدة":"أريد أضيف أسئلة لفقرة موجودة";
+  $("win").hidden=false;$("win").innerHTML=K?"إذا وافقنا عليها يوصلك <b>100 دينار</b> داخل اللعبة. وكل ما ترسل أكثر تحصل أكثر.":"حتى تاخذ <b>100 دينار</b> داخل اللعبة، افتح هاي الصفحة من التطبيق: الفقرات، وبعدها مربع «أنشئ فقرة».";
+  const v=await get();if(M!==m)return;D=v&&Array.isArray(v.items)&&v.items.length?pad(v):fresh();draw();scrollTo(0,0)}
+$("sw").onclick=()=>{if(!busy)open_(M==="add"?"new":"add")};
+document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>open_(b.dataset.m));
+$("again").onclick=()=>open_(M);
+/* قائمة الفقرات من ملفات اللعبة. الفقرات الخاصة (تمثيل، توب 10، ترتيب…) أسئلتها بشكل ثاني فما تنعرض */
+(async()=>{try{const[q,n]=await Promise.all(["/qb2.json","/cat-names.json"].map(u=>fetch(u).then(r=>r.json()))),kd=Object.fromEntries(q.cats.map(c=>[c.id,c.k])),seen=new Set(),s=$("tg");
+  (q.sec||[]).slice(2).concat(q.sec.slice(0,2)).forEach(g=>{const o=document.createElement("optgroup");o.label=g.t;g.ids.map(x=>x.id||x).forEach(id=>{if(kd[id]!==""||!n[id]||seen.has(id))return;seen.add(id);GN[id]=n[id];o.append(new Option(n[id],id))});if(o.children.length)s.append(o)});s.value=D.tg||""}catch(e){$("tg").options[0].textContent="ما گدرنا نجيب الفقرات. حدّث الصفحة"}})();
+if((ls("lamma-reg")||[]).length)reg();
+if(M)open_(M);else $("ch").hidden=false;
 }
 </script>
 <script src="/cloud.js" async></script>
