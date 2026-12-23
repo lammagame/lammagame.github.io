@@ -38,7 +38,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
   <p class="meta">تاريخ السريان وآخر تحديث: 23 ديسمبر 2026 · <a href="#en">English version</a></p>
 
   <div class="box">
-    <p><b>باختصار:</b> لمّة لا يطلب حساباً ولا اسماً ولا بريداً، ولا يصل لجهات اتصالك أو موقعك الدقيق، ولا لصورك إلا الصورة التي تختارها بنفسك لسؤال. كل بيانات اللعب تبقى على جهازك، إلا الفقرة اللي تختار تنشرها للجمهور فتصير عامة. النسخة المجانية تعرض إعلانات من Google AdMob، وهي تجمع بيانات تقنية محدودة لعرض الإعلانات. ومن يشتري «بدون إعلانات» لا تُشغَّل عنده خدمة الإعلانات أصلاً. ونجمع إحصائيات استخدام مجهولة (أي الفقرات تُلعب أكثر) عبر Firebase. الدفع يتم عن طريق آبل أو جوجل فقط، ولا نرى بيانات بطاقتك.</p>
+    <p><b>باختصار:</b> لمّة لا يطلب حساباً ولا اسماً ولا بريداً، ولا يصل لجهات اتصالك أو موقعك الدقيق، ولا لصورك إلا الصورة التي تختارها بنفسك لسؤال. كل بيانات اللعب تبقى على جهازك، إلا الفقرة اللي تختار تنشرها للجمهور فتصير عامة. تعرض اللعبة إعلانات اختيارية بمكافأة من Google AdMob، تظهر فقط إذا ضغطت لمشاهدتها، وهي تجمع بيانات تقنية محدودة لعرض الإعلانات. ومن يشتري «بدون إعلانات» لا تُشغَّل عنده خدمة الإعلانات أصلاً. ونجمع إحصائيات استخدام مجهولة (أي الفقرات تُلعب أكثر) عبر Firebase. الدفع يتم عن طريق آبل أو جوجل فقط، ولا نرى بيانات بطاقتك.</p>
   </div>
 
   <nav aria-label="محتويات الصفحة"><ol>
@@ -72,6 +72,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
       <tr><td>التفاعل مع الإعلانات (مشاهدة، ضغط)، وبيانات أداء تقنية</td><td>Google AdMob</td><td>قياس الإعلانات وتحسين أداء الخدمة</td><td>يتوقف بشراء «بدون إعلانات»</td></tr>
       <tr><td>سجل الشراء، ومعرّف مستخدم مجهول، ونوع الجهاز ونسخة النظام</td><td>RevenueCat، ومتجر آبل أو جوجل</td><td>التحقق من شرائك واستعادته</td><td>تُجمع فقط إذا اشتريت</td></tr>
       <tr><td>الفقرات التي تُلعب، وعدد الألعاب، ونوع الجهاز ونسخة النظام والتطبيق، والبلد التقريبي، ومعرّف تثبيت مجهول</td><td>Google Firebase Analytics</td><td>معرفة الفقرات الأكثر لعباً لتحسين الأسئلة وإصلاح المشاكل</td><td>مجهولة، ولا تتضمن معرّف الإعلانات أو أسماء فقرات الجمهور</td></tr>
+      <tr><td>سبب عدم ظهور الإعلان: رمز الخطأ من AdMob، والبلد التقريبي من المنطقة الزمنية للجهاز، ونوع الجهاز</td><td>Google Firebase، وعيّنة صغيرة منها إلى Sentry</td><td>معرفة سبب عدم ظهور الإعلان وتصليحه</td><td>أعداد مجهولة، بدون اسم أو معرّف إعلانات</td></tr>
       <tr><td>تقارير الأخطاء: نوع الخطأ ومكانه بالكود، واسم الشاشة، ونوع الجهاز ونسخة النظام واللعبة</td><td>Sentry</td><td>معرفة الأخطاء وتصليحها</td><td>تُرسل فقط عند حدوث خطأ، بدون اسم أو معرّف جهاز، ولا نحفظ عنوان IP</td></tr>
     </tbody>
   </table></div>
@@ -93,7 +94,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
   <p>في هذه الفقرة يظهر باركود يمسحه أحد اللاعبين بكاميرا هاتفه، فيفتح بحث Google على هاتفه وفيه الكلمة السرية. لا يرسل التطبيق أي بيانات، لكن البحث يتم عن طريق Google ويخضع <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">لسياسة خصوصية Google</a>.</p>
 
   <h2 id="ads">5. الإعلانات (Google AdMob)</h2>
-  <p>النسخة المجانية تعرض إعلانات عن طريق Google AdMob، التابعة لشركة Google. تظهر الإعلانات في شاشة البداية وشاشة اختيار الفقرات، وبين الأسئلة كل عدة أسئلة، ولا تظهر أثناء المؤقت.</p>
+  <p>تعرض اللعبة إعلانات بمكافأة عن طريق Google AdMob، التابعة لشركة Google. لا يظهر أي إعلان إلا إذا ضغطت بنفسك لمشاهدته مقابل «دنانير» داخل اللعبة، ولا تظهر إعلانات أثناء اللعب. الدنانير للعب بلمّة فقط، وليست لها قيمة مالية، ورصيدها يُحفظ على جهازك.</p>
   <h3>ما تجمعه Google</h3>
   <ul>
     <li>عنوان IP، الذي قد يُستنتج منه موقع تقريبي.</li>
@@ -123,6 +124,8 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
   <p><b>الاستعادة والاسترداد:</b> إذا غيّرت جهازك اضغط «★ إزالة الإعلانات» ← «استعادة المشتريات» بنفس حساب آبل أو جوجل. طلبات استرداد المبلغ تتم عبر آبل أو جوجل حسب سياساتهما.</p>
   <p><b>إحصائيات الاستخدام:</b> نستخدم <b>Google Firebase Analytics</b> لنعرف أي الفقرات تُلعب أكثر وعدد الألعاب، حتى نضيف أسئلة للفقرات المحبوبة. تُرسل أسماء الفقرات الجاهزة فقط، أما «فقرات الجمهور» فتُحسب بدون اسمها أو محتواها. لا نربط هذه الإحصائيات بهويتك ولا بمعرّف الإعلانات. التفاصيل في <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية Google</a>.</p>
   <p><b>تقارير الأخطاء:</b> عند حدوث خطأ في اللعبة نرسل تقريراً تقنياً إلى خدمة <b>Sentry</b> (التخزين في الاتحاد الأوروبي) لنصلّحه. يحتوي على نوع الخطأ ومكانه بالكود، واسم الشاشة، ونوع الجهاز ونسخة النظام، ولغة اللعبة. لا نضيف له أسماء الفرق ولا الأسئلة، ولا نحفظ عنوان IP. التفاصيل في <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">سياسة خصوصية Sentry</a>.</p>
+
+  <p><b>إذا لم يظهر الإعلان:</b> نحسب عدد المرات وسببها (مثل عدم توفر إعلان أو ضعف الإنترنت) مع البلد التقريبي من المنطقة الزمنية للجهاز، عبر Google Firebase، ونرسل عيّنة صغيرة من هذه الأسباب إلى Sentry تتضمن أيضاً نوع الجهاز واسم الشاشة. نستخدمها لتصليح المشكلة فقط، ولا نربطها بهويتك.</p>
 
   <h2 id="basis">7. الأساس القانوني للمعالجة</h2>
   <p>لمن يخضع للائحة الأوروبية لحماية البيانات (GDPR) أو القوانين المشابهة:</p>
@@ -170,7 +173,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
   <section class="en" dir="ltr" lang="en" id="en">
     <h1>Lamma Privacy Policy</h1>
     <p class="meta">Effective and last updated: December 23, 2026</p>
-    <div class="box"><p><b>In short:</b> Lamma needs no account, name or email, and never accesses your contacts or precise location, or any photo except one you pick yourself for a question. All game data stays on your device, except a category you choose to publish, which becomes public. The free version shows ads from Google AdMob, which collects limited technical data to serve ads. After buying “No Ads” the ads service is not started at all. We collect anonymous usage statistics (which categories are played) via Firebase. Payments go through Apple or Google only; we never see your card details.</p></div>
+    <div class="box"><p><b>In short:</b> Lamma needs no account, name or email, and never accesses your contacts or precise location, or any photo except one you pick yourself for a question. All game data stays on your device, except a category you choose to publish, which becomes public. The game offers optional rewarded ads from Google AdMob, shown only when you tap to watch one; AdMob collects limited technical data to serve ads. After buying “No Ads” the ads service is not started at all. We collect anonymous usage statistics (which categories are played) via Firebase. Payments go through Apple or Google only; we never see your card details.</p></div>
 
     <h2>1. Who we are</h2>
     <p>Lamma is developed and published by the Lamma team, the data controller for this app. Privacy questions and requests: <b>lammagame.app@gmail.com</b>. We reply within 30 days.</p>
@@ -184,7 +187,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
     <p><b>Charades category:</b> a QR code opens a Google search for the secret word on the acting player’s phone. The app sends no data; the search is handled by Google under its own privacy policy.</p>
 
     <h2>4. Advertising (Google AdMob)</h2>
-    <p>The free version shows ads via Google AdMob. Google automatically collects: IP address (which may indicate approximate location); device identifiers (advertising ID, Android App Set ID); app and ad interactions (app launches, ad views and taps); and diagnostic and performance data. It is used for ad delivery, measurement, analytics and fraud prevention, and is encrypted in transit. See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from partner apps</a>.</p>
+    <p>The game offers rewarded ads via Google AdMob. An ad appears only when you tap to watch it in exchange for in-game “dinars”, and never during play. Dinars can only be used to play Lamma, have no cash value, and the balance is stored on your device. Google automatically collects: IP address (which may indicate approximate location); device identifiers (advertising ID, Android App Set ID); app and ad interactions (app launches, ad views and taps); and diagnostic and performance data. It is used for ad delivery, measurement, analytics and fraud prevention, and is encrypted in transit. See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from partner apps</a>.</p>
     <p><b>Your choices:</b> on iOS you are asked before any tracking (ATT) and the app works fully if you decline. In the EEA, UK and Switzerland a consent form appears before personalized ads. The in-game “Ad and privacy choices” button on the start screen reopens that form at any time. On Android you can reset or delete your advertising ID in device settings. Subscribers get no ads, and the ads SDK is not started.</p>
 
     <p><b>Published crowd categories:</b> if you choose to publish one of your categories, the game sends to Google Firebase the category name, the publisher name you type, its questions and answers, attached photos (resized), with videos uploaded to Supabase storage, and an anonymous device ID created by Firebase (no name, email or phone number). <b>All of this becomes public to every player.</b> Do not publish personal information or images of people without their permission. We also store reports (reason and anonymous device ID) to moderate content. Objectionable content is prohibited: a category with 3 reports is hidden automatically, and we review reports, remove violating content and ban the device that posted it. To request removal of any category, email lammagame.app@gmail.com.</p>
@@ -195,6 +198,8 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
     <p><b>Restore and refunds:</b> on a new device tap “★ Remove ads” → “Restore purchases” with the same Apple or Google account. Refunds are handled by Apple or Google under their policies.</p>
     <p><b>Usage statistics:</b> we use <b>Google Firebase Analytics</b> to learn which categories are played most and how many games are played, so we can add questions where players want them. Only built-in category names are sent; player-made categories are counted without their name or content. These statistics are not linked to your identity or advertising ID.</p>
     <p><b>Error reports:</b> when the game hits an error, we send a technical report to <b>Sentry</b> (stored in the EU) so we can fix it. It contains the error type and its place in the code, the screen name, device type, OS version and game language. We do not add team names or questions, and we do not store the IP address. See <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry’s privacy policy</a>.</p>
+
+    <p><b>When an ad does not appear:</b> we count how often this happens and why (for example, no ad available or a weak connection), with the approximate country from the device time zone, via Google Firebase. A small sample of these reasons is sent to Sentry with the device type and screen name. We use this only to fix the problem and do not link it to your identity.</p>
 
     <h2>6. Legal bases (GDPR)</h2>
     <p>Consent for personalized ads and access to the advertising ID (withdrawable at any time); performance of a contract for purchases; legitimate interests for non-personalized ads that fund the free version, fraud prevention, security and anonymous usage statistics.</p>
