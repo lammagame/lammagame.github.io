@@ -35,7 +35,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
 
 <main dir="rtl" lang="ar">
   <h1>سياسة الخصوصية لتطبيق <span>لمّة</span></h1>
-  <p class="meta">تاريخ السريان وآخر تحديث: 12 نوفمبر 2026 · <a href="#en">English version</a></p>
+  <p class="meta">تاريخ السريان وآخر تحديث: 23 ديسمبر 2026 · <a href="#en">English version</a></p>
 
   <div class="box">
     <p><b>باختصار:</b> لمّة لا يطلب حساباً ولا اسماً ولا بريداً، ولا يصل لجهات اتصالك أو موقعك الدقيق، ولا لصورك إلا الصورة التي تختارها بنفسك لسؤال. كل بيانات اللعب تبقى على جهازك، إلا الفقرة اللي تختار تنشرها للجمهور فتصير عامة. النسخة المجانية تعرض إعلانات من Google AdMob، وهي تجمع بيانات تقنية محدودة لعرض الإعلانات. ومن يشتري «بدون إعلانات» لا تُشغَّل عنده خدمة الإعلانات أصلاً. ونجمع إحصائيات استخدام مجهولة (أي الفقرات تُلعب أكثر) عبر Firebase. الدفع يتم عن طريق آبل أو جوجل فقط، ولا نرى بيانات بطاقتك.</p>
@@ -72,6 +72,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
       <tr><td>التفاعل مع الإعلانات (مشاهدة، ضغط)، وبيانات أداء تقنية</td><td>Google AdMob</td><td>قياس الإعلانات وتحسين أداء الخدمة</td><td>يتوقف بشراء «بدون إعلانات»</td></tr>
       <tr><td>سجل الشراء، ومعرّف مستخدم مجهول، ونوع الجهاز ونسخة النظام</td><td>RevenueCat، ومتجر آبل أو جوجل</td><td>التحقق من شرائك واستعادته</td><td>تُجمع فقط إذا اشتريت</td></tr>
       <tr><td>الفقرات التي تُلعب، وعدد الألعاب، ونوع الجهاز ونسخة النظام والتطبيق، والبلد التقريبي، ومعرّف تثبيت مجهول</td><td>Google Firebase Analytics</td><td>معرفة الفقرات الأكثر لعباً لتحسين الأسئلة وإصلاح المشاكل</td><td>مجهولة، ولا تتضمن معرّف الإعلانات أو أسماء فقرات الجمهور</td></tr>
+      <tr><td>تقارير الأخطاء: نوع الخطأ ومكانه بالكود، واسم الشاشة، ونوع الجهاز ونسخة النظام واللعبة</td><td>Sentry</td><td>معرفة الأخطاء وتصليحها</td><td>تُرسل فقط عند حدوث خطأ، بدون اسم أو معرّف جهاز، ولا نحفظ عنوان IP</td></tr>
     </tbody>
   </table></div>
 
@@ -121,6 +122,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
   <p>نستخدم خدمة <b>RevenueCat</b> للتحقق من حالة الشراء وتفعيل الميزات واستعادة المشتريات. تحصل RevenueCat على: معرّف مستخدم مجهول ينشئه التطبيق تلقائياً، وسجل المشتريات، ونوع الجهاز ونسخة النظام والتطبيق، والبلد المستنتج من المتجر. المعرّف المجهول غير مرتبط باسمك أو بريدك، ولا يُستخدم للإعلانات أو للتتبع. التفاصيل في <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">سياسة خصوصية RevenueCat</a>.</p>
   <p><b>الاستعادة والاسترداد:</b> إذا غيّرت جهازك اضغط «★ إزالة الإعلانات» ← «استعادة المشتريات» بنفس حساب آبل أو جوجل. طلبات استرداد المبلغ تتم عبر آبل أو جوجل حسب سياساتهما.</p>
   <p><b>إحصائيات الاستخدام:</b> نستخدم <b>Google Firebase Analytics</b> لنعرف أي الفقرات تُلعب أكثر وعدد الألعاب، حتى نضيف أسئلة للفقرات المحبوبة. تُرسل أسماء الفقرات الجاهزة فقط، أما «فقرات الجمهور» فتُحسب بدون اسمها أو محتواها. لا نربط هذه الإحصائيات بهويتك ولا بمعرّف الإعلانات. التفاصيل في <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية Google</a>.</p>
+  <p><b>تقارير الأخطاء:</b> عند حدوث خطأ في اللعبة نرسل تقريراً تقنياً إلى خدمة <b>Sentry</b> (التخزين في الاتحاد الأوروبي) لنصلّحه. يحتوي على نوع الخطأ ومكانه بالكود، واسم الشاشة، ونوع الجهاز ونسخة النظام، ولغة اللعبة. لا نضيف له أسماء الفرق ولا الأسئلة، ولا نحفظ عنوان IP. التفاصيل في <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">سياسة خصوصية Sentry</a>.</p>
 
   <h2 id="basis">7. الأساس القانوني للمعالجة</h2>
   <p>لمن يخضع للائحة الأوروبية لحماية البيانات (GDPR) أو القوانين المشابهة:</p>
@@ -131,7 +133,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
   </ul>
 
   <h2 id="share">8. مع من نشارك البيانات</h2>
-  <p>لا نبيع بياناتك، ولا نشاركها إلا مع مقدمي الخدمات المذكورين: Google (الإعلانات والإحصائيات)، وRevenueCat (المشتريات)، وآبل أو جوجل (الدفع). كل جهة منهم ملزمة بحماية البيانات بمستوى لا يقل عن المذكور هنا. قد نكشف بيانات إذا ألزمنا القانون بذلك.</p>
+  <p>لا نبيع بياناتك، ولا نشاركها إلا مع مقدمي الخدمات المذكورين: Google (الإعلانات والإحصائيات)، وRevenueCat (المشتريات)، وSentry (تقارير الأخطاء)، وآبل أو جوجل (الدفع). كل جهة منهم ملزمة بحماية البيانات بمستوى لا يقل عن المذكور هنا. قد نكشف بيانات إذا ألزمنا القانون بذلك.</p>
   <p><b>لسكان كاليفورنيا (CCPA/CPRA):</b> لا نبيع البيانات الشخصية مقابل مال. لكن عرض إعلانات مخصصة عبر Google قد يُعتبر «مشاركة» للإعلان السلوكي. تقدر تمنعه بتعطيل التتبع أو حذف معرّف الإعلانات من إعدادات جهازك، أو بشراء «بدون إعلانات».</p>
 
   <h2 id="retention">9. مدة الاحتفاظ</h2>
@@ -152,7 +154,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
   <p>التطبيق لا ينشئ حسابات، لذلك لا يوجد حساب لحذفه.</p>
 
   <h2 id="security">11. حماية البيانات</h2>
-  <p>كل البيانات التي تُرسل من التطبيق إلى Google أو RevenueCat مشفّرة أثناء النقل (TLS). لا نخزّن أي بيانات على خوادم خاصة بنا. لا توجد طريقة نقل أو تخزين آمنة بنسبة 100%، لكننا نختار مقدمي خدمات معروفين بمعايير أمان عالية.</p>
+  <p>كل البيانات التي تُرسل من التطبيق إلى Google أو RevenueCat أو Sentry مشفّرة أثناء النقل (TLS). لا نخزّن أي بيانات على خوادم خاصة بنا. لا توجد طريقة نقل أو تخزين آمنة بنسبة 100%، لكننا نختار مقدمي خدمات معروفين بمعايير أمان عالية.</p>
 
   <h2 id="transfer">12. نقل البيانات خارج بلدك</h2>
   <p>Google وRevenueCat قد تعالجان البيانات في الولايات المتحدة ودول أخرى. نقل البيانات من أوروبا يتم بضمانات قانونية مثل البنود التعاقدية القياسية المعتمدة من المفوضية الأوروبية.</p>
@@ -167,7 +169,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
 
   <section class="en" dir="ltr" lang="en" id="en">
     <h1>Lamma Privacy Policy</h1>
-    <p class="meta">Effective and last updated: November 12, 2026</p>
+    <p class="meta">Effective and last updated: December 23, 2026</p>
     <div class="box"><p><b>In short:</b> Lamma needs no account, name or email, and never accesses your contacts or precise location, or any photo except one you pick yourself for a question. All game data stays on your device, except a category you choose to publish, which becomes public. The free version shows ads from Google AdMob, which collects limited technical data to serve ads. After buying “No Ads” the ads service is not started at all. We collect anonymous usage statistics (which categories are played) via Firebase. Payments go through Apple or Google only; we never see your card details.</p></div>
 
     <h2>1. Who we are</h2>
@@ -192,12 +194,13 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
     <p>“Lamma No Ads” is a one-time purchase that removes ads forever, with no subscription or auto-renewal. It is billed entirely by the App Store or Google Play; we never receive card details. We use <b>RevenueCat</b> to verify, unlock and restore the purchase. RevenueCat receives an anonymous app-generated user ID, purchase history, device model, OS and app version, and store country. This ID is not linked to your identity and is not used for advertising or tracking. See the <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a>.</p>
     <p><b>Restore and refunds:</b> on a new device tap “★ Remove ads” → “Restore purchases” with the same Apple or Google account. Refunds are handled by Apple or Google under their policies.</p>
     <p><b>Usage statistics:</b> we use <b>Google Firebase Analytics</b> to learn which categories are played most and how many games are played, so we can add questions where players want them. Only built-in category names are sent; player-made categories are counted without their name or content. These statistics are not linked to your identity or advertising ID.</p>
+    <p><b>Error reports:</b> when the game hits an error, we send a technical report to <b>Sentry</b> (stored in the EU) so we can fix it. It contains the error type and its place in the code, the screen name, device type, OS version and game language. We do not add team names or questions, and we do not store the IP address. See <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry’s privacy policy</a>.</p>
 
     <h2>6. Legal bases (GDPR)</h2>
     <p>Consent for personalized ads and access to the advertising ID (withdrawable at any time); performance of a contract for purchases; legitimate interests for non-personalized ads that fund the free version, fraud prevention, security and anonymous usage statistics.</p>
 
     <h2>7. Sharing</h2>
-    <p>We do not sell personal data. We share data only with the service providers above: Google (ads and analytics), RevenueCat (purchases) and Apple or Google (payments), each bound to protect it at least as described here, or where required by law. <b>California residents:</b> personalized advertising via Google may be considered “sharing” for cross-context behavioral advertising; you can opt out by disabling tracking or deleting your advertising ID, or by buying “No Ads”.</p>
+    <p>We do not sell personal data. We share data only with the service providers above: Google (ads and analytics), RevenueCat (purchases), Sentry (error reports) and Apple or Google (payments), each bound to protect it at least as described here, or where required by law. <b>California residents:</b> personalized advertising via Google may be considered “sharing” for cross-context behavioral advertising; you can opt out by disabling tracking or deleting your advertising ID, or by buying “No Ads”.</p>
 
     <h2>8. Retention</h2>
     <p>On-device data: until you delete the app. Advertising data: per <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener">Google’s retention policy</a>. Firebase statistics: up to 14 months, then deleted automatically. Purchase records at RevenueCat: while the purchase is active and as required for accounting and legal obligations, or until you ask us to delete them.</p>
@@ -206,7 +209,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
     <p>You may access, correct, delete, object to processing, withdraw consent, port your data, and complain to your data protection authority. Delete game data by deleting the app. Manage ad data in device settings or via the in-game privacy choices. To delete your purchase record, email <b>lammagame.app@gmail.com</b> with the order ID from your Apple or Google receipt; we delete it from RevenueCat within 30 days. Deleting the record may prevent restoring the purchase on a new device. The app creates no accounts, so there is no account to delete.</p>
 
     <h2>10. Security</h2>
-    <p>All data sent from the app to Google or RevenueCat is encrypted in transit (TLS). We store no data on servers of our own. No method of transmission or storage is 100% secure, but we use reputable providers with strong security standards.</p>
+    <p>All data sent from the app to Google, RevenueCat or Sentry is encrypted in transit (TLS). We store no data on servers of our own. No method of transmission or storage is 100% secure, but we use reputable providers with strong security standards.</p>
 
     <h2>11. International transfers</h2>
     <p>Google and RevenueCat may process data in the United States and other countries. Transfers from the EEA rely on safeguards such as the European Commission’s Standard Contractual Clauses.</p>
