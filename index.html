@@ -111,6 +111,25 @@ footer .logo{font-size:30px}
 }
 @media (prefers-reduced-motion:reduce){.soon i{animation:none}html{scroll-behavior:auto}}
 </style>
+<style id="lmx-site">
+/* حركة الموقع (23 ديسمبر 2026) — نفس حركة التطبيق: القطع تلتمّ */
+.hero{position:relative;overflow:hidden;background:radial-gradient(70% 80% at 72% 30%,#2A1509 0,transparent 70%)}
+.hero .wrap{position:relative;z-index:1}
+.lx-bg{position:absolute;inset:0;pointer-events:none}
+.lx-bg i{position:absolute;width:var(--s);aspect-ratio:1.4;border-radius:22%;background:var(--k);opacity:.13;animation:lxf var(--t) ease-in-out infinite alternate}
+@keyframes lxf{from{transform:translateY(-22px) rotate(-12deg)}to{transform:translateY(26px) rotate(16deg)}}
+.lx-play{position:relative;display:grid;gap:14px;justify-items:center}
+.lx-play img{transition:transform .25s ease-out;will-change:transform}
+.appstore,.btn-p{position:relative;overflow:hidden}
+.appstore::after,.btn-p::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 40%,rgb(255 255 255/.45) 50%,transparent 60%);transform:translateX(-110%);animation:lxs 5s ease-in-out infinite}
+.appstore::after{background:linear-gradient(105deg,transparent 40%,rgb(255 106 19/.28) 50%,transparent 60%)}
+@keyframes lxs{0%,65%{transform:translateX(-110%)}90%,100%{transform:translateX(110%)}}
+.btn,.appstore,.badge{transition:transform .16s cubic-bezier(.3,1.6,.5,1),filter .16s}
+.btn:active,.appstore:active,.badge:active{transform:scale(.95)}
+.step,.feat,.stat,.shots figure{transition:transform .22s cubic-bezier(.2,.9,.3,1.2)}
+@media (hover:hover){.step:hover,.feat:hover,.stat:hover,.shots figure:hover{transform:translateY(-6px)}.cats span{transition:transform .15s,background-color .15s,color .15s}.cats span:hover{transform:scale(1.08) rotate(-2deg);background:var(--orange);color:var(--on-orange)}}
+@media (prefers-reduced-motion:reduce){.lx-bg i,.appstore::after,.btn-p::after{animation:none}.appstore::after,.btn-p::after{display:none}}
+</style>
 <body>
 <header class="nav"><div class="wrap">
   <a href="/" class="logo" style="text-decoration:none;color:var(--ink)" aria-label="لمّة">لمّ<span>ة</span></a>
@@ -207,5 +226,33 @@ footer .logo{font-size:30px}
   </nav>
   <span>© 2026 لمّة</span>
 </div></footer>
+<script id="lmx-site-js">
+(function(){try{
+var RM=matchMedia("(prefers-reduced-motion:reduce)").matches,hero=document.querySelector(".hero");if(!hero)return;
+var K=["#FF6A13","#E5232D","#8A7A6E"],bg=document.createElement("div");bg.className="lx-bg";bg.setAttribute("aria-hidden","true");
+[[4,12,46],[16,78,64],[33,6,34],[47,88,50],[61,14,40],[74,82,70],[88,10,54],[95,60,38]].forEach(function(p,i){var e=document.createElement("i");e.style.cssText="left:"+p[0]+"%;top:"+p[1]+"%;--s:"+p[2]+"px;--k:"+K[i%3]+";--t:"+(4+i%4)+"s;animation-delay:-"+i+"s";bg.appendChild(e)});hero.prepend(bg);
+if(RM||!Element.prototype.animate)return;
+function an(e,k,o){if(!e)return;o.fill="backwards";o.easing=o.easing||"cubic-bezier(.16,.9,.3,1)";return e.animate(k,o)}
+function up(y,s){return[{opacity:0,transform:"translateY("+y+"px) scale("+(s||1)+")"},{opacity:1,transform:"none"}]}
+/* الواجهة: 18 قطعة تطير وتلتم مكان الشعار، وبعدها الشعار ينفجر */
+var logo=hero.querySelector("h1.logo"),box=document.createElement("div"),r=logo.getBoundingClientRect(),h=hero.getBoundingClientRect(),u=Math.min(r.height/3.4,46),cx=r.right-h.left-u*4.2,cy=r.top-h.top+r.height*.55;
+box.setAttribute("aria-hidden","true");box.style.cssText="position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden";hero.appendChild(box);
+for(var i=0;i<18;i++){var c=i%6,w=(i/6)|0,e=document.createElement("i"),x=cx+(c-2.5)*u*1.12-u/2,y=cy+(w-1)*u*.8-u*.35,a=Math.random()*6.28;
+ e.style.cssText="position:absolute;left:0;top:0;width:"+u+"px;height:"+u*.7+"px;border-radius:"+u*.13+"px;background:"+["#3A332E","#FF6A13","#E5232D"][(i*7+w)%3];box.appendChild(e);
+ var A="translate("+(x+Math.cos(a)*900)+"px,"+(y+Math.sin(a)*600)+"px) rotate("+(a*90-260)+"deg) scale(1.5)",B="translate("+x+"px,"+y+"px)",C="translate("+(cx-u/2)+"px,"+(cy-u*.35)+"px) scale(.05)";
+ e.animate([{transform:A,opacity:0},{transform:B,opacity:1,offset:.55,easing:"linear"},{transform:B,opacity:1,offset:.78,easing:"cubic-bezier(.6,-.2,.9,.4)"},{transform:C,opacity:0}],{duration:1150,delay:i*14,fill:"both",easing:"cubic-bezier(.2,.9,.3,1)"})}
+setTimeout(function(){box.remove()},1500);
+an(logo,[{opacity:0,transform:"scale(.1) rotate(-8deg)"},{opacity:1,transform:"scale(1.14) rotate(2deg)",offset:.45},{transform:"scale(.96)",offset:.7},{opacity:1,transform:"none"}],{duration:720,delay:1120});
+[".tag",".lines",".appstore",".appstore+.appstore",".cta"].forEach(function(s,i){an(hero.querySelector(s),up(28,.96),{duration:480,delay:1420+i*90})});
+var img=hero.querySelector("img");an(img,[{opacity:0,transform:"perspective(900px) rotateY(-35deg) translateX(-60px) scale(.88)"},{opacity:1,transform:"none"}],{duration:900,delay:900});
+if(matchMedia("(hover:hover)").matches)hero.addEventListener("pointermove",function(e){var b=hero.getBoundingClientRect();img.style.transform="perspective(900px) rotateY("+((e.clientX-b.left)/b.width-.5)*10+"deg) rotateX("+(.5-(e.clientY-b.top)/b.height)*8+"deg)"});
+/* الأقسام تدخل من توصلها */
+if(!window.IntersectionObserver)return;
+var n=0,last=0,io=new IntersectionObserver(function(es){es.forEach(function(x){if(!x.isIntersecting)return;io.unobserve(x.target);var t=performance.now();n=t-last<40?n+1:0;last=t;var e=x.target,d=Math.min(n,8)*70;
+ an(e,e.matches(".cats span")?[{opacity:0,transform:"scale(.4)"},{opacity:1,transform:"none"}]:up(46,.94),{duration:e.matches(".cats span")?320:560,delay:e.matches(".cats span")?Math.min(n,30)*22:d,easing:"cubic-bezier(.2,1.15,.35,1)"});
+ var b=e.matches(".stat")&&e.querySelector("b"),m=b&&b.textContent.match(/^(\d+)(\+?)$/);if(m){var T=+m[1],s=0;(function f(q){s=s||q;var p=Math.min(1,Math.max(0,(q-s-d)/1200)),v=1-Math.pow(1-p,3);b.textContent=p<1?Math.round(T*v):T+m[2];if(p<1)requestAnimationFrame(f)})(performance.now())}})},{rootMargin:"0px 0px -4% 0px"});
+document.querySelectorAll(".stat,.sec-head,.step,.shots figure,.feat,.cats span,.apps").forEach(function(e){if(e.getBoundingClientRect().top>innerHeight*.9)io.observe(e)});
+}catch(e){}})();
+</script>
 </body>
 </html>
