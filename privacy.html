@@ -38,22 +38,27 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
   <p class="meta">تاريخ السريان وآخر تحديث: 23 ديسمبر 2026 · <a href="#en">English version</a></p>
 
   <div class="box">
-    <p><b>باختصار:</b> لمّة لا يطلب حساباً ولا اسماً ولا بريداً، ولا يصل لجهات اتصالك أو موقعك الدقيق، ولا لصورك إلا الصورة التي تختارها بنفسك لسؤال. كل بيانات اللعب تبقى على جهازك، إلا الفقرة اللي تختار تنشرها للجمهور فتصير عامة. تعرض اللعبة إعلانات اختيارية بمكافأة من Google AdMob، تظهر فقط إذا ضغطت لمشاهدتها، وهي تجمع بيانات تقنية محدودة لعرض الإعلانات. ومن يشتري «بدون إعلانات» لا تُشغَّل عنده خدمة الإعلانات أصلاً. ونجمع إحصائيات استخدام مجهولة (أي الفقرات تُلعب أكثر) عبر Firebase. الدفع يتم عن طريق آبل أو جوجل فقط، ولا نرى بيانات بطاقتك.</p>
+    <p><b>باختصار:</b> لمّة لا تطلب منك بريداً ولا رقم هاتف ولا كلمة مرور. عند فتح التطبيق ينشأ لك حساب لعب مجهول تلقائياً، والاسم والصورة والنبذة اختيارية. ما تكتبه في المحادثة العامة، وملفك، والفقرات التي تنشرها، يراها لاعبون آخرون. صوتك في الغرف يصل للاعبين معك مباشرة ولا نسجّله. الإعلانات اختيارية بمكافأة من Google AdMob، ولا تظهر إلا إذا ضغطت لمشاهدتها. لا نبيع بياناتك، وتقدر تحذف حسابك من داخل التطبيق.</p>
+  </div>
+  <div class="box">
+    <p><b>ما الذي تغيّر في هذا التحديث؟</b> أوضحنا تفاصيل الحساب واللعب أونلاين والأصدقاء والمحادثة العامة والميكروفون والإشعارات، وحدّثنا قسم الإعلانات بعد أن صارت بمكافأة فقط.</p>
   </div>
 
   <nav aria-label="محتويات الصفحة"><ol>
     <li><a href="#who">من نحن وكيف تتواصل معنا</a></li>
     <li><a href="#summary">ملخص البيانات</a></li>
-    <li><a href="#not">بيانات لا نجمعها أبداً</a></li>
+    <li><a href="#not">بيانات لا نجمعها</a></li>
     <li><a href="#device">بيانات تبقى على جهازك</a></li>
+    <li><a href="#account">الحساب واللعب أونلاين</a></li>
+    <li><a href="#mic">الميكروفون والصوت</a></li>
+    <li><a href="#crowd">فقرات الجمهور المنشورة</a></li>
     <li><a href="#ads">الإعلانات (Google AdMob)</a></li>
-    <li><a href="#subs">الشراء وإحصائيات الاستخدام</a></li>
+    <li><a href="#stats">الإحصائيات والإشعارات والأخطاء</a></li>
     <li><a href="#basis">الأساس القانوني للمعالجة</a></li>
     <li><a href="#share">مع من نشارك البيانات</a></li>
     <li><a href="#retention">مدة الاحتفاظ</a></li>
-    <li><a href="#rights">حقوقك وكيف تحذف بياناتك</a></li>
-    <li><a href="#security">حماية البيانات</a></li>
-    <li><a href="#transfer">نقل البيانات خارج بلدك</a></li>
+    <li><a href="#rights">حقوقك وكيف تحذف حسابك وبياناتك</a></li>
+    <li><a href="#security">حماية البيانات ونقلها</a></li>
     <li><a href="#kids">الأطفال</a></li>
     <li><a href="#changes">تغييرات هذه السياسة</a></li>
   </ol></nav>
@@ -64,37 +69,59 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
 
   <h2 id="summary">2. ملخص البيانات</h2>
   <div class="tbl"><table>
-    <thead><tr><th>البيانات</th><th>من يجمعها</th><th>لماذا</th><th>هل تقدر ترفض؟</th></tr></thead>
+    <thead><tr><th>البيانات</th><th>أين تُعالج</th><th>لماذا</th><th>اختيارك</th></tr></thead>
     <tbody>
-      <tr><td>أسماء الفرق، النقاط، تقدّم اللعبة، الإعدادات</td><td>لا أحد، تبقى على جهازك</td><td>تشغيل اللعبة وحفظ تقدّمك</td><td>تُحذف بحذف التطبيق</td></tr>
-      <tr><td>معرّف الإعلانات (IDFA في آيفون، AAID في أندرويد)</td><td>Google AdMob</td><td>عرض الإعلانات وقياسها ومنع الاحتيال</td><td>نعم، من إذن التتبع أو إعدادات الجهاز</td></tr>
-      <tr><td>عنوان IP، والموقع التقريبي المستنتج منه (المدينة أو البلد)</td><td>Google AdMob</td><td>عرض إعلانات مناسبة لبلدك، ومنع الاحتيال</td><td>لا يمكن إيقافه داخل النسخة المجانية، ويتوقف بشراء «بدون إعلانات»</td></tr>
-      <tr><td>التفاعل مع الإعلانات (مشاهدة، ضغط)، وبيانات أداء تقنية</td><td>Google AdMob</td><td>قياس الإعلانات وتحسين أداء الخدمة</td><td>يتوقف بشراء «بدون إعلانات»</td></tr>
-      <tr><td>سجل الشراء، ومعرّف مستخدم مجهول، ونوع الجهاز ونسخة النظام</td><td>RevenueCat، ومتجر آبل أو جوجل</td><td>التحقق من شرائك واستعادته</td><td>تُجمع فقط إذا اشتريت</td></tr>
-      <tr><td>الفقرات التي تُلعب، وعدد الألعاب، ونوع الجهاز ونسخة النظام والتطبيق، والبلد التقريبي، ومعرّف تثبيت مجهول</td><td>Google Firebase Analytics</td><td>معرفة الفقرات الأكثر لعباً لتحسين الأسئلة وإصلاح المشاكل</td><td>مجهولة، ولا تتضمن معرّف الإعلانات أو أسماء فقرات الجمهور</td></tr>
-      <tr><td>سبب عدم ظهور الإعلان: رمز الخطأ من AdMob، والبلد التقريبي من المنطقة الزمنية للجهاز، ونوع الجهاز</td><td>Google Firebase، وعيّنة صغيرة منها إلى Sentry</td><td>معرفة سبب عدم ظهور الإعلان وتصليحه</td><td>أعداد مجهولة، بدون اسم أو معرّف إعلانات</td></tr>
-      <tr><td>تقارير الأخطاء: نوع الخطأ ومكانه بالكود، واسم الشاشة، ونوع الجهاز ونسخة النظام واللعبة</td><td>Sentry</td><td>معرفة الأخطاء وتصليحها</td><td>تُرسل فقط عند حدوث خطأ، بدون اسم أو معرّف جهاز، ولا نحفظ عنوان IP</td></tr>
+      <tr><td>تقدّم اللعبة، الإعدادات، رصيد الدنانير، وفقراتك غير المنشورة</td><td>على جهازك</td><td>تشغيل اللعبة وحفظ تقدّمك</td><td>تُحذف بحذف التطبيق</td></tr>
+      <tr><td>حساب اللعب: معرّف مجهول، ورقم ID، ولغة اللعبة، والمنطقة الزمنية، وآخر ظهور، والمستوى وعدد الألعاب والفوز، وأكواد الهدايا المستعملة</td><td>Supabase</td><td>تشغيل الحساب واللعب أونلاين</td><td>ينشأ تلقائياً عند الاتصال، وتقدر تحذفه</td></tr>
+      <tr><td>اليوزرنيم والصورة والنبذة</td><td>Supabase</td><td>ليعرفك أصدقاؤك واللاعبون</td><td>اختيارية، وتظهر للاعبين الآخرين</td></tr>
+      <tr><td>رسائل المحادثة العامة، والأصدقاء، والدعوات، والحظر، والبلاغات</td><td>Supabase</td><td>التواصل بين اللاعبين وحمايتهم</td><td>فقط إذا استعملتها</td></tr>
+      <tr><td>الصوت من الميكروفون</td><td>أجهزة اللاعبين معك، أو خدمة التعرف على الكلام في جهازك</td><td>التحدث داخل الغرفة، أو الإجابة بالصوت</td><td>بإذنك فقط، ولا نسجّله</td></tr>
+      <tr><td>الفقرات التي تنشرها، واسم الناشر، وصورها وفيديوهاتها</td><td>Google Firebase وSupabase</td><td>عرضها لكل اللاعبين</td><td>فقط إذا نشرتها</td></tr>
+      <tr><td>معرّف الإعلانات، وعنوان IP والموقع التقريبي منه، والتفاعل مع الإعلانات، وبيانات أداء</td><td>Google AdMob</td><td>عرض الإعلانات وقياسها ومنع الاحتيال</td><td>تتحكم بها من إذن التتبع وإعدادات الجهاز</td></tr>
+      <tr><td>إحصائيات اللعب، ونوع الجهاز ونسخة النظام والتطبيق، والبلد التقريبي، ومعرّف تثبيت مجهول</td><td>Google Firebase</td><td>معرفة الفقرات الأكثر لعباً وتحسين اللعبة</td><td>غير مرتبطة باسمك</td></tr>
+      <tr><td>سبب عدم ظهور الإعلان، والبلد التقريبي من المنطقة الزمنية</td><td>Google Firebase، وعيّنة صغيرة إلى Sentry</td><td>معرفة المشكلة وتصليحها</td><td>غير مرتبط باسمك</td></tr>
+      <tr><td>رمز الإشعارات</td><td>Google Firebase، وApple في الآيفون</td><td>إرسال الإشعارات</td><td>بإذنك، وتوقفها من إعدادات الجهاز</td></tr>
+      <tr><td>التقييم والملاحظات والبلاغات عن الأسئلة التي ترسلها</td><td>Google Firebase</td><td>تحسين اللعبة وتصحيح الأسئلة</td><td>فقط إذا أرسلتها</td></tr>
+      <tr><td>تقارير الأخطاء: نوع الخطأ ومكانه بالكود، واسم الشاشة، ونوع الجهاز ونسخة النظام</td><td>Sentry</td><td>معرفة الأخطاء وتصليحها</td><td>عند حدوث خطأ فقط، ولا نحفظ عنوان IP</td></tr>
     </tbody>
   </table></div>
 
-  <h2 id="not">3. بيانات لا نجمعها أبداً</h2>
+  <h2 id="not">3. بيانات لا نجمعها</h2>
   <ul>
-    <li>الاسم الحقيقي، البريد، رقم الهاتف، أو أي حساب.</li>
-    <li>جهات الاتصال أو ملفاتك. الصور والكاميرا والميكروفون لا يستخدمها التطبيق إلا إذا اخترت بنفسك إضافة صورة أو فيديو لسؤال في «فقرات الجمهور»، وما تختاره يبقى على جهازك، إلا إذا اخترت نشر الفقرة للجمهور (التفاصيل تحت).</li>
-    <li>الموقع الدقيق (GPS).</li>
-    <li>بيانات البطاقة البنكية. الدفع يتم بالكامل داخل App Store أو Google Play.</li>
-    <li>محتوى الإجابات أو أي تسجيل لما يقوله اللاعبون.</li>
+    <li>لا نطلب البريد أو رقم الهاتف أو الاسم الحقيقي أو كلمة مرور.</li>
+    <li>جهات الاتصال، والموقع الدقيق (GPS).</li>
+    <li>باقي صورك وملفاتك. لا نستخدم إلا الصورة أو الفيديو الذي تختاره بنفسك.</li>
+    <li>بيانات البطاقة البنكية. لا يوجد شراء داخل التطبيق حالياً.</li>
+    <li>تسجيلات لصوتك أو لكلام اللاعبين.</li>
   </ul>
-  <p>ولا نملك خوادم خاصة بنا تستقبل أي بيانات من التطبيق.</p>
 
   <h2 id="device">4. بيانات تبقى على جهازك</h2>
-  <p>أسماء الفرق التي تكتبها، والنقاط، والفقرات المختارة، و<b>«فقرات الجمهور» التي تكتبونها بأسئلتها وأجوبتها وصورها وفيديوهاتها</b>، وإعدادات المؤقت، وحالة شراء «بدون إعلانات»، كلها تُحفظ داخل التطبيق على جهازك فقط ولا تُرسل إلى أي جهة ولا يراها غيركم، ما عدا الفقرات اللي تختارون نشرها للجمهور. تُحذف تلقائياً عند حذف التطبيق، وتقدرون تحذفون أي فقرة من زر التعديل.</p>
-
+  <p>تقدّم اللعبة، والإعدادات، ورصيد الدنانير، والعقوبات التي تكتبونها، و<b>«فقرات الجمهور» التي لم تنشروها</b> بأسئلتها وصورها وفيديوهاتها، تُحفظ داخل التطبيق على جهازك فقط. تُحذف عند حذف التطبيق، وتقدرون تحذفون أي فقرة من زر التعديل.</p>
+  <p>أسماء الفرق والنقاط تبقى على جهازك أيضاً عند اللعب على جهاز واحد. أما في غرفة أونلاين، فتُرسل شاشة اللعبة وما فيها إلى اللاعبين الموجودين في الغرفة.</p>
   <h3>فقرة «ولا كلمة»</h3>
-  <p>في هذه الفقرة يظهر باركود يمسحه أحد اللاعبين بكاميرا هاتفه، فيفتح بحث Google على هاتفه وفيه الكلمة السرية. لا يرسل التطبيق أي بيانات، لكن البحث يتم عن طريق Google ويخضع <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">لسياسة خصوصية Google</a>.</p>
+  <p>يظهر باركود يمسحه أحد اللاعبين بكاميرا هاتفه، فتفتح صفحة فيها الكلمة السرية. لا يرسل التطبيق أي بيانات عنك بهذه الخطوة. إذا فتحت الكلمة في بحث Google، يخضع البحث <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">لسياسة خصوصية Google</a>.</p>
 
-  <h2 id="ads">5. الإعلانات (Google AdMob)</h2>
+  <h2 id="account">5. الحساب واللعب أونلاين</h2>
+  <p><b>الحساب:</b> عند فتح التطبيق مع وجود إنترنت، ينشأ حساب لعب مجهول على خدمة <b>Supabase</b> بدون بريد أو كلمة مرور. نحفظ فيه رقم ID، ولغة اللعبة، والمنطقة الزمنية، وآخر ظهور، والمستوى وعدد الألعاب والفوز، وأكواد الهدايا التي استعملتها.</p>
+  <p><b>الملف الشخصي (اختياري):</b> اليوزرنيم والصورة والنبذة. <b>تظهر للاعبين الآخرين</b> في الغرف والأصدقاء والمحادثة العامة، فلا تضع فيها معلومات خاصة. تُصغّر الصورة قبل رفعها.</p>
+  <p><b>الأصدقاء والغرف:</b> نحفظ قائمة أصدقائك والدعوات ومن حظرته، ويرى أصدقاؤك إذا كنت متصلاً أو آخر ظهور لك. يرى اللاعبون في الغرفة ملفك وشاشة اللعبة.</p>
+  <p><b>المحادثة العامة:</b> <b>كل رسالة تكتبها هناك يراها كل اللاعبين</b> مع يوزرنيمك وصورتك ورقم ID. لا تكتب فيها معلومات شخصية. الروابط وأرقام الهواتف والكلام المسيء ممنوعة، وتقدر تبلّغ عن أي لاعب أو رسالة أو تحظره. نراجع البلاغات، ونخفي المحتوى المخالف، ونوقف الحسابات المخالفة.</p>
+
+  <h2 id="mic">6. الميكروفون والصوت</h2>
+  <p>لا يعمل الميكروفون إلا بعد إذنك من نظام الجهاز، وعندما تشغّله بنفسك:</p>
+  <ul>
+    <li><b>في الغرف:</b> يُرسل صوتك مشفّراً من جهازك إلى أجهزة اللاعبين معك في الغرفة مباشرة. لا يمر على خوادم تسجيل، ولا نسجّله أو نحفظه. ولأن الاتصال مباشر، قد تُكشف عناوين IP تقنياً لأجهزة اللاعبين معك، وتُستخدم خوادم من Google لإنشاء الاتصال.</li>
+    <li><b>الإجابة بالصوت في «تحدي كرة القدم»:</b> تحوّل خدمة التعرف على الكلام في جهازك (من Apple أو Google) صوتك إلى نص، وقد ترسله إلى خوادمها حسب إعدادات جهازك وسياستها. نستخدم النص للحكم على الإجابة فقط، ولا نحفظ الصوت. وتقدر تكتب الإجابة بدل الصوت.</li>
+  </ul>
+  <p>تقدر تسحب إذن الميكروفون في أي وقت من إعدادات الجهاز.</p>
+
+  <h2 id="crowd">7. فقرات الجمهور المنشورة</h2>
+  <p>إذا اخترتم <b>نشر</b> فقرة من «فقراتي»، ترسل اللعبة إلى خوادم <b>Google Firebase</b>: اسم الفقرة، والاسم الذي تكتبونه كناشر، والأسئلة والأجوبة، والصور المرفقة بها (مصغّرة)، وتُرفع الفيديوهات إلى <b>Supabase</b>، مع معرّف مجهول للجهاز. <b>كل هذا يصبح عاماً يراه كل اللاعبين.</b> لا تنشروا معلومات شخصية أو صوراً لأشخاص بدون إذنهم.</p>
+  <p>نحفظ أيضاً البلاغات (سبب البلاغ ومعرّف الجهاز المجهول) لمراجعة المحتوى. الفقرة تبقى منشورة حتى تحذفونها من اللعبة أو نحذفها نحن لمخالفتها الشروط. المحتوى المسيء ممنوع: الفقرة التي تصلها 3 بلاغات تختفي تلقائياً، ونراجع البلاغات ونحذف المخالف ونحظر الجهاز الذي نشره. لطلب حذف أي فقرة راسلونا على <b dir="ltr">lammagame.app@gmail.com</b>.</p>
+
+  <h2 id="ads">8. الإعلانات (Google AdMob)</h2>
   <p>تعرض اللعبة إعلانات بمكافأة عن طريق Google AdMob، التابعة لشركة Google. لا يظهر أي إعلان إلا إذا ضغطت بنفسك لمشاهدته مقابل «دنانير» داخل اللعبة، ولا تظهر إعلانات أثناء اللعب. الدنانير للعب بلمّة فقط، وليست لها قيمة مالية، ورصيدها يُحفظ على جهازك.</p>
+  <p>تبدأ خدمة الإعلانات بالعمل عند فتح التطبيق، حتى إذا لم تشاهد إعلاناً.</p>
   <h3>ما تجمعه Google</h3>
   <ul>
     <li>عنوان IP، الذي قد يُستنتج منه موقع تقريبي.</li>
@@ -106,124 +133,131 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
   <h3>اختياراتك</h3>
   <ul>
     <li><b>آيفون:</b> يسألك التطبيق قبل أي تتبع (App Tracking Transparency). إذا رفضت، لا تحصل Google على معرّف الإعلانات، ويشتغل التطبيق بشكل كامل. تقدر تغيّر اختيارك من الإعدادات ← الخصوصية والأمان ← التتبع.</li>
-    <li><b>أوروبا والمملكة المتحدة وسويسرا:</b> يظهر لك نموذج موافقة قبل الإعلانات المخصصة، وتقدر ترفضها وتبقى الإعلانات غير مخصصة.</li>
-    <li><b>من داخل اللعبة:</b> زر «خيارات الإعلانات والخصوصية» في شاشة البداية يعيد فتح نموذج الموافقة لتغيير اختيارك متى شئت.</li>
+    <li><b>أوروبا والمملكة المتحدة وسويسرا:</b> يظهر لك نموذج موافقة قبل الإعلانات المخصصة، وتقدر ترفضها.</li>
+    <li><b>من داخل اللعبة:</b> حسابي ← الإعدادات واللغة ← «خيارات الإعلانات والخصوصية».</li>
     <li><b>أندرويد:</b> تقدر تحذف معرّف الإعلانات أو تعيد ضبطه من الإعدادات ← الخصوصية ← الإعلانات.</li>
-    <li><b>بدون إعلانات نهائياً:</b> بعد شراء «بدون إعلانات» لا تُشغَّل خدمة الإعلانات في التطبيق.</li>
   </ul>
+  <p><b>إذا لم يظهر الإعلان:</b> نحسب عدد المرات وسببها (مثل عدم توفر إعلان أو ضعف الإنترنت) مع البلد التقريبي من المنطقة الزمنية للجهاز، عبر Google Firebase، ونرسل عيّنة صغيرة من هذه الأسباب إلى Sentry تتضمن أيضاً نوع الجهاز واسم الشاشة. نستخدمها لتصليح المشكلة فقط.</p>
 
-  <h3>فقرات الجمهور المنشورة</h3>
-  <p>إذا اخترتم <b>نشر</b> فقرة من «فقراتي»، ترسل اللعبة إلى خوادم <b>Google Firebase</b>: اسم الفقرة، والاسم الذي تكتبونه كناشر، والأسئلة والأجوبة، والصور المرفقة بها (مصغّرة)، وتُرفع الفيديوهات إلى خدمة التخزين <b>Supabase</b>، ومعرّفاً مجهولاً للجهاز ينشئه Firebase (بدون اسم أو بريد أو رقم). <b>كل هذا يصبح عاماً يراه كل اللاعبين.</b> لا تنشروا معلومات شخصية أو صوراً لأشخاص بدون إذنهم. نحفظ أيضاً البلاغات (سبب البلاغ ومعرّف الجهاز المجهول) لمراجعة المحتوى. الفقرة تبقى منشورة حتى تحذفونها من اللعبة أو نحذفها نحن لمخالفتها الشروط. المحتوى المسيء ممنوع: الفقرة التي تصلها 3 بلاغات تختفي تلقائياً، ونراجع البلاغات ونحذف المخالف ونحظر الجهاز الذي نشره. لطلب حذف أي فقرة راسلونا على <b dir="ltr">lammagame.app@gmail.com</b>.</p>
-
-  <h3>الموقع (lamma-game.com)</h3>
-  <p>نسخة الويب من اللعبة على lamma-game.com تعرض إعلانات من <b>Google AdSense</b> بين الأسئلة. تستخدم Google وشركاؤها ملفات تعريف الارتباط (Cookies) ومعرّفات مشابهة لعرض الإعلانات وقياسها، وقد تكون مخصصة حسب زياراتك لهذا الموقع ومواقع أخرى. لسكان أوروبا والمملكة المتحدة وسويسرا تظهر رسالة موافقة قبل الإعلانات المخصصة. تقدر تتحكم بالإعلانات المخصصة من <a href="https://adssettings.google.com" target="_blank" rel="noopener">إعدادات إعلانات Google</a>، وتعرف أكثر من <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">كيف تستخدم Google البيانات</a>. الموقع لا يطلب حساباً، وتقدمكم باللعبة وفقراتكم غير المنشورة تبقى في متصفحكم فقط.</p>
-
-  <h2 id="subs">6. الشراء وإحصائيات الاستخدام</h2>
-  <p>«لمّة بدون إعلانات» شراء لمرة واحدة يزيل الإعلانات فقط وللأبد، بدون اشتراك ولا تجديد تلقائي. يتم الدفع بالكامل عن طريق App Store أو Google Play، وهما يعالجان الدفع حسب سياساتهما ولا نرى بيانات بطاقتك.</p>
-  <p>نستخدم خدمة <b>RevenueCat</b> للتحقق من حالة الشراء وتفعيل الميزات واستعادة المشتريات. تحصل RevenueCat على: معرّف مستخدم مجهول ينشئه التطبيق تلقائياً، وسجل المشتريات، ونوع الجهاز ونسخة النظام والتطبيق، والبلد المستنتج من المتجر. المعرّف المجهول غير مرتبط باسمك أو بريدك، ولا يُستخدم للإعلانات أو للتتبع. التفاصيل في <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">سياسة خصوصية RevenueCat</a>.</p>
-  <p><b>الاستعادة والاسترداد:</b> إذا غيّرت جهازك اضغط «★ إزالة الإعلانات» ← «استعادة المشتريات» بنفس حساب آبل أو جوجل. طلبات استرداد المبلغ تتم عبر آبل أو جوجل حسب سياساتهما.</p>
-  <p><b>إحصائيات الاستخدام:</b> نستخدم <b>Google Firebase Analytics</b> لنعرف أي الفقرات تُلعب أكثر وعدد الألعاب، حتى نضيف أسئلة للفقرات المحبوبة. تُرسل أسماء الفقرات الجاهزة فقط، أما «فقرات الجمهور» فتُحسب بدون اسمها أو محتواها. لا نربط هذه الإحصائيات بهويتك ولا بمعرّف الإعلانات. التفاصيل في <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية Google</a>.</p>
+  <h2 id="stats">9. الإحصائيات والإشعارات والأخطاء</h2>
+  <p><b>إحصائيات الاستخدام:</b> نستخدم <b>Google Firebase</b> لنعرف أي الفقرات تُلعب أكثر وعدد الألعاب، حتى نضيف أسئلة للفقرات المحبوبة. تُرسل أسماء الفقرات الجاهزة فقط، أما «فقرات الجمهور» فتُحسب بدون اسمها أو محتواها. لا نربط هذه الإحصائيات باسمك أو بمعرّف الإعلانات. التفاصيل في <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">سياسة خصوصية Google</a>.</p>
+  <p><b>الملاحظات:</b> إذا أرسلت تقييماً أو اقتراحاً أو بلّغت عن سؤال، نحفظ ما كتبته مع نوع النظام ونسخة اللعبة.</p>
+  <p><b>الإشعارات:</b> إذا وافقت عليها، ينشأ رمز للجهاز في Google Firebase لإرسالها. توقفها من إعدادات الجهاز في أي وقت.</p>
   <p><b>تقارير الأخطاء:</b> عند حدوث خطأ في اللعبة نرسل تقريراً تقنياً إلى خدمة <b>Sentry</b> (التخزين في الاتحاد الأوروبي) لنصلّحه. يحتوي على نوع الخطأ ومكانه بالكود، واسم الشاشة، ونوع الجهاز ونسخة النظام، ولغة اللعبة. لا نضيف له أسماء الفرق ولا الأسئلة، ولا نحفظ عنوان IP. التفاصيل في <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">سياسة خصوصية Sentry</a>.</p>
+  <p><b>الشراء:</b> لا يوجد شراء داخل التطبيق حالياً. إذا أضفناه، سيتم الدفع عن طريق آبل أو جوجل، وسنحدّث هذه السياسة قبل ذلك.</p>
 
-  <p><b>إذا لم يظهر الإعلان:</b> نحسب عدد المرات وسببها (مثل عدم توفر إعلان أو ضعف الإنترنت) مع البلد التقريبي من المنطقة الزمنية للجهاز، عبر Google Firebase، ونرسل عيّنة صغيرة من هذه الأسباب إلى Sentry تتضمن أيضاً نوع الجهاز واسم الشاشة. نستخدمها لتصليح المشكلة فقط، ولا نربطها بهويتك.</p>
-
-  <h2 id="basis">7. الأساس القانوني للمعالجة</h2>
+  <h2 id="basis">10. الأساس القانوني للمعالجة</h2>
   <p>لمن يخضع للائحة الأوروبية لحماية البيانات (GDPR) أو القوانين المشابهة:</p>
   <ul>
-    <li><b>الموافقة:</b> للإعلانات المخصصة والوصول لمعرّف الإعلانات. تقدر تسحب موافقتك بأي وقت.</li>
-    <li><b>تنفيذ العقد:</b> لمعالجة الشراء وتفعيله واستعادته.</li>
-    <li><b>المصلحة المشروعة:</b> لعرض إعلانات غير مخصصة تموّل النسخة المجانية، ولمنع الاحتيال وحماية الخدمة، ولإحصائيات استخدام مجهولة نحسّن بها المحتوى.</li>
+    <li><b>الموافقة:</b> للإعلانات المخصصة ومعرّف الإعلانات، والميكروفون، والإشعارات. تقدر تسحبها بأي وقت.</li>
+    <li><b>تقديم الخدمة التي طلبتها:</b> للحساب واللعب أونلاين والأصدقاء والمحادثة ونشر الفقرات.</li>
+    <li><b>المصلحة المشروعة:</b> لعرض إعلانات غير مخصصة تموّل اللعبة، ومنع الاحتيال والإساءة، وتصليح الأخطاء، وإحصائيات الاستخدام.</li>
   </ul>
 
-  <h2 id="share">8. مع من نشارك البيانات</h2>
-  <p>لا نبيع بياناتك، ولا نشاركها إلا مع مقدمي الخدمات المذكورين: Google (الإعلانات والإحصائيات)، وRevenueCat (المشتريات)، وSentry (تقارير الأخطاء)، وآبل أو جوجل (الدفع). كل جهة منهم ملزمة بحماية البيانات بمستوى لا يقل عن المذكور هنا. قد نكشف بيانات إذا ألزمنا القانون بذلك.</p>
-  <p><b>لسكان كاليفورنيا (CCPA/CPRA):</b> لا نبيع البيانات الشخصية مقابل مال. لكن عرض إعلانات مخصصة عبر Google قد يُعتبر «مشاركة» للإعلان السلوكي. تقدر تمنعه بتعطيل التتبع أو حذف معرّف الإعلانات من إعدادات جهازك، أو بشراء «بدون إعلانات».</p>
+  <h2 id="share">11. مع من نشارك البيانات</h2>
+  <p>لا نبيع بياناتك. نشاركها فقط مع مقدمي الخدمات الذين تعمل اللعبة عن طريقهم: Google (الإعلانات والإحصائيات والإشعارات وفقرات الجمهور)، وSupabase (الحسابات واللعب أونلاين والمحادثة والفيديوهات)، وSentry (تقارير الأخطاء)، وApple (الإشعارات والتعرف على الكلام في الآيفون). ويرى اللاعبون الآخرون ما تنشره وملفك ورسائلك العامة كما شرحنا. قد نكشف بيانات إذا ألزمنا القانون بذلك.</p>
+  <p><b>لسكان كاليفورنيا (CCPA/CPRA):</b> لا نبيع البيانات الشخصية مقابل مال. لكن عرض إعلانات مخصصة عبر Google قد يُعتبر «مشاركة» للإعلان السلوكي. تقدر تمنعه بتعطيل التتبع أو حذف معرّف الإعلانات من إعدادات جهازك.</p>
 
-  <h2 id="retention">9. مدة الاحتفاظ</h2>
+  <h2 id="retention">12. مدة الاحتفاظ</h2>
   <ul>
-    <li><b>بيانات اللعب على جهازك:</b> حتى تحذف التطبيق.</li>
+    <li><b>البيانات على جهازك:</b> حتى تحذف التطبيق.</li>
+    <li><b>الحساب والملف والأصدقاء:</b> حتى تحذف حسابك. حذف التطبيق وحده لا يحذف الحساب من الخادم.</li>
+    <li><b>رسائل المحادثة العامة والفقرات المنشورة:</b> حتى نحذفها أو تطلب حذفها.</li>
+    <li><b>الصوت:</b> لا نحفظه.</li>
     <li><b>بيانات الإعلانات:</b> تحتفظ بها Google حسب <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener">سياسة الاحتفاظ لديها</a>.</li>
-    <li><b>إحصائيات Firebase:</b> بحد أقصى 14 شهراً ثم تُحذف تلقائياً.</li>
-    <li><b>سجل الشراء لدى RevenueCat:</b> ما دام الشراء فعّالاً، ثم المدة التي تتطلبها الالتزامات المحاسبية والقانونية، أو حتى تطلب حذفه.</li>
+    <li><b>إحصائيات Firebase Analytics:</b> بحد أقصى 14 شهراً. الأعداد المجمّعة التي لا تدل على شخص قد نحتفظ بها مدة أطول.</li>
   </ul>
 
-  <h2 id="rights">10. حقوقك وكيف تحذف بياناتك</h2>
+  <h2 id="rights">13. حقوقك وكيف تحذف حسابك وبياناتك</h2>
   <p>لك الحق في الاطلاع على بياناتك، وتصحيحها، وحذفها، والاعتراض على معالجتها، وسحب موافقتك، ونقلها، وتقديم شكوى لجهة حماية البيانات في بلدك.</p>
   <ul>
-    <li><b>حذف بيانات اللعب:</b> احذف التطبيق من جهازك.</li>
-    <li><b>بيانات الإعلانات:</b> أعد ضبط معرّف الإعلانات أو احذفه من إعدادات الجهاز، أو غيّر اختيارك من «خيارات الإعلانات والخصوصية» داخل اللعبة.</li>
-    <li><b>سجل الشراء:</b> راسلنا على <b dir="ltr">lammagame.app@gmail.com</b> مع رقم الطلب من إيصال آبل أو جوجل، ونحذف سجلك من RevenueCat خلال 30 يوماً. حذف السجل قد يمنع استعادة الشراء لاحقاً على جهاز جديد.</li>
+    <li><b>حذف الحساب من داخل اللعبة:</b> حسابي ← الإعدادات واللغة ← «حذف حسابي». يُحذف ملفك وصورتك وقائمة أصدقائك نهائياً.</li>
+    <li><b>إذا حذفت التطبيق قبل حذف الحساب،</b> أو تريد حذف رسائلك في المحادثة العامة أو فقرة نشرتها أو ملاحظة أرسلتها: راسلنا على <b dir="ltr">lammagame.app@gmail.com</b> مع رقم ID أو اليوزرنيم، وننفّذ الطلب خلال 30 يوماً.</li>
+    <li><b>البيانات على جهازك:</b> احذف التطبيق.</li>
+    <li><b>بيانات الإعلانات:</b> أعد ضبط معرّف الإعلانات أو احذفه من إعدادات الجهاز، أو غيّر اختيارك من «خيارات الإعلانات والخصوصية».</li>
   </ul>
-  <p>التطبيق لا ينشئ حسابات، لذلك لا يوجد حساب لحذفه.</p>
 
-  <h2 id="security">11. حماية البيانات</h2>
-  <p>كل البيانات التي تُرسل من التطبيق إلى Google أو RevenueCat أو Sentry مشفّرة أثناء النقل (TLS). لا نخزّن أي بيانات على خوادم خاصة بنا. لا توجد طريقة نقل أو تخزين آمنة بنسبة 100%، لكننا نختار مقدمي خدمات معروفين بمعايير أمان عالية.</p>
+  <h2 id="security">14. حماية البيانات ونقلها</h2>
+  <p>تُرسل البيانات من التطبيق مشفّرة أثناء النقل. لا توجد طريقة نقل أو تخزين آمنة بنسبة 100%، لكننا نستخدم مقدمي خدمات معروفين ونقيّد الوصول إلى البيانات.</p>
+  <p>قد يعالج مقدمو الخدمات البيانات في الولايات المتحدة والاتحاد الأوروبي ودول أخرى خارج بلدك، بضمانات قانونية مثل البنود التعاقدية القياسية المعتمدة من المفوضية الأوروبية حيث يلزم.</p>
 
-  <h2 id="transfer">12. نقل البيانات خارج بلدك</h2>
-  <p>Google وRevenueCat قد تعالجان البيانات في الولايات المتحدة ودول أخرى. نقل البيانات من أوروبا يتم بضمانات قانونية مثل البنود التعاقدية القياسية المعتمدة من المفوضية الأوروبية.</p>
-
-  <h2 id="kids">13. الأطفال</h2>
+  <h2 id="kids">15. الأطفال</h2>
   <p>«لمّة» لعبة للجمعات العائلية ومع الأصدقاء، لكنها غير موجّهة للأطفال دون 13 سنة، ولا نجمع عن قصد بيانات شخصية منهم. إذا كنت ولي أمر وتعتقد أن طفلك قدّم لنا بيانات، راسلنا ونحذفها.</p>
 
-  <h2 id="changes">14. تغييرات هذه السياسة</h2>
-  <p>إذا غيّرنا هذه السياسة سنحدّث التاريخ في أعلى الصفحة. وإذا كان التغيير جوهرياً، مثل إضافة نوع جديد من البيانات، سننبّه عليه داخل التطبيق قبل تطبيقه.</p>
+  <h2 id="changes">16. تغييرات هذه السياسة</h2>
+  <p>إذا غيّرنا هذه السياسة سنحدّث التاريخ في أعلى الصفحة ونوضح ما الذي تغيّر. وإذا كان التغيير جوهرياً، مثل إضافة نوع جديد من البيانات، سننبّه عليه داخل التطبيق.</p>
+
+  <p><b>الموقع (lamma-game.com):</b> الموقع صفحة تعريف وروابط لتحميل التطبيق، ولا يطلب حساباً.</p>
 
   <hr>
 
   <section class="en" dir="ltr" lang="en" id="en">
     <h1>Lamma Privacy Policy</h1>
     <p class="meta">Effective and last updated: December 23, 2026</p>
-    <div class="box"><p><b>In short:</b> Lamma needs no account, name or email, and never accesses your contacts or precise location, or any photo except one you pick yourself for a question. All game data stays on your device, except a category you choose to publish, which becomes public. The game offers optional rewarded ads from Google AdMob, shown only when you tap to watch one; AdMob collects limited technical data to serve ads. After buying “No Ads” the ads service is not started at all. We collect anonymous usage statistics (which categories are played) via Firebase. Payments go through Apple or Google only; we never see your card details.</p></div>
+    <div class="box"><p><b>In short:</b> Lamma never asks for your email, phone number or a password. When you open the app, an anonymous player account is created automatically; the username, photo and bio are optional. Your public chat messages, your profile and any category you publish are visible to other players. Your voice in rooms goes straight to the players with you and we do not record it. Ads are optional rewarded ads from Google AdMob, shown only when you tap to watch one. We do not sell your data, and you can delete your account inside the app.</p></div>
+    <div class="box"><p><b>What changed in this update?</b> We explained accounts, online play, friends, public chat, the microphone and notifications, and updated the advertising section now that ads are rewarded only.</p></div>
 
     <h2>1. Who we are</h2>
     <p>Lamma is developed and published by the Lamma team, the data controller for this app. Privacy questions and requests: <b>lammagame.app@gmail.com</b>. We reply within 30 days.</p>
 
-    <h2>2. Data we never collect</h2>
-    <p>Real name, email, phone number or any account; contacts or files (photos, camera and microphone are used only when you choose to add a photo or video to a custom question, and the media stays on your device unless you publish that category); precise (GPS) location; payment card details; anything players say or answer. We operate no servers of our own that receive data from the app.</p>
+    <h2>2. Data we do not collect</h2>
+    <p>We do not ask for your email, phone number, real name or a password. We do not collect your contacts or precise (GPS) location, any photos or files other than the ones you pick yourself, payment card details (there are currently no in-app purchases), or recordings of players’ voices.</p>
 
     <h2>3. Data stored only on your device</h2>
-    <p>Team names, scores, chosen categories, custom categories you write (“Your categories”, with their questions, answers, photos and videos), timer settings and your “No Ads” purchase status are stored locally and never sent to anyone or shown to other users. They are deleted when you delete the app.</p>
+    <p>Game progress, settings, your dinar balance, penalties you write, and custom categories you have not published (with their questions, photos and videos). They are deleted when you delete the app. Team names and scores also stay on your device when you play on one device; in an online room, the game screen and what it shows are sent to the players in that room.</p>
+    <p><b>Charades category:</b> a QR code opens a page with the secret word on the acting player’s phone. The app sends no data about you in this step. If you open the word in Google Search, that search is covered by Google’s privacy policy.</p>
 
-    <p><b>Charades category:</b> a QR code opens a Google search for the secret word on the acting player’s phone. The app sends no data; the search is handled by Google under its own privacy policy.</p>
+    <h2>4. Account and online play</h2>
+    <p><b>Account:</b> when you open the app with an internet connection, an anonymous player account is created on <b>Supabase</b>, with no email or password. It holds an ID number, game language, time zone, last-seen time, level, games played and won, and gift codes you used.</p>
+    <p><b>Profile (optional):</b> username, photo and bio. <b>They are visible to other players</b> in rooms, friends lists and public chat, so do not put private information there. Photos are resized before upload.</p>
+    <p><b>Friends and rooms:</b> we store your friends list, invitations and players you block. Friends can see whether you are online or when you were last seen. Players in a room see your profile and the game screen.</p>
+    <p><b>Public chat:</b> <b>every message you write there is visible to all players</b>, with your username, photo and ID number. Do not post personal information. Links, phone numbers and abusive language are not allowed, and you can report or block any player or message. We review reports, hide violating content and suspend violating accounts.</p>
 
-    <h2>4. Advertising (Google AdMob)</h2>
-    <p>The game offers rewarded ads via Google AdMob. An ad appears only when you tap to watch it in exchange for in-game “dinars”, and never during play. Dinars can only be used to play Lamma, have no cash value, and the balance is stored on your device. Google automatically collects: IP address (which may indicate approximate location); device identifiers (advertising ID, Android App Set ID); app and ad interactions (app launches, ad views and taps); and diagnostic and performance data. It is used for ad delivery, measurement, analytics and fraud prevention, and is encrypted in transit. See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from partner apps</a>.</p>
-    <p><b>Your choices:</b> on iOS you are asked before any tracking (ATT) and the app works fully if you decline. In the EEA, UK and Switzerland a consent form appears before personalized ads. The in-game “Ad and privacy choices” button on the start screen reopens that form at any time. On Android you can reset or delete your advertising ID in device settings. Subscribers get no ads, and the ads SDK is not started.</p>
+    <h2>5. Microphone and voice</h2>
+    <p>The microphone works only after you allow it on your device and turn it on yourself. <b>In rooms</b>, your voice is sent encrypted from your device directly to the devices of the players with you; we do not record or store it. Because the connection is direct, IP addresses may be technically visible to those devices, and Google servers are used to set up the connection. <b>Spoken answers in the football challenge</b> are turned into text by your device’s speech recognition service (Apple or Google), which may send the audio to its own servers depending on your device settings. We use the text only to judge the answer and do not store the audio; you can type the answer instead. You can withdraw microphone permission in device settings at any time.</p>
 
-    <p><b>Published crowd categories:</b> if you choose to publish one of your categories, the game sends to Google Firebase the category name, the publisher name you type, its questions and answers, attached photos (resized), with videos uploaded to Supabase storage, and an anonymous device ID created by Firebase (no name, email or phone number). <b>All of this becomes public to every player.</b> Do not publish personal information or images of people without their permission. We also store reports (reason and anonymous device ID) to moderate content. Objectionable content is prohibited: a category with 3 reports is hidden automatically, and we review reports, remove violating content and ban the device that posted it. To request removal of any category, email lammagame.app@gmail.com.</p>
-    <p><b>Website (lamma-game.com):</b> the web version shows Google AdSense ads between questions. Google and its partners use cookies and similar identifiers to serve and measure ads, which may be personalized based on your visits to this and other sites. Visitors in the EEA, UK and Switzerland see a consent message first. Manage personalized ads at <a href="https://adssettings.google.com" target="_blank" rel="noopener">Google Ad Settings</a>; see <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data</a>. The website needs no account; game progress and custom categories stay in your browser.</p>
+    <h2>6. Published crowd categories</h2>
+    <p>If you choose to publish one of your categories, the game sends to Google Firebase the category name, the publisher name you type, its questions and answers and attached photos (resized), with videos uploaded to Supabase, and an anonymous device ID. <b>All of this becomes public to every player.</b> Do not publish personal information or images of people without their permission. We also store reports (reason and anonymous device ID) to moderate content. Objectionable content is prohibited: a category with 3 reports is hidden automatically, and we review reports, remove violating content and ban the device that posted it. To request removal of any category, email lammagame.app@gmail.com.</p>
 
-    <h2>5. Purchases and usage statistics</h2>
-    <p>“Lamma No Ads” is a one-time purchase that removes ads forever, with no subscription or auto-renewal. It is billed entirely by the App Store or Google Play; we never receive card details. We use <b>RevenueCat</b> to verify, unlock and restore the purchase. RevenueCat receives an anonymous app-generated user ID, purchase history, device model, OS and app version, and store country. This ID is not linked to your identity and is not used for advertising or tracking. See the <a href="https://www.revenuecat.com/privacy" target="_blank" rel="noopener">RevenueCat Privacy Policy</a>.</p>
-    <p><b>Restore and refunds:</b> on a new device tap “★ Remove ads” → “Restore purchases” with the same Apple or Google account. Refunds are handled by Apple or Google under their policies.</p>
-    <p><b>Usage statistics:</b> we use <b>Google Firebase Analytics</b> to learn which categories are played most and how many games are played, so we can add questions where players want them. Only built-in category names are sent; player-made categories are counted without their name or content. These statistics are not linked to your identity or advertising ID.</p>
+    <h2>7. Advertising (Google AdMob)</h2>
+    <p>The game offers rewarded ads via Google AdMob. An ad appears only when you tap to watch it in exchange for in-game “dinars”, and never during play. Dinars can only be used to play Lamma, have no cash value, and the balance is stored on your device. The ads service starts when you open the app, even if you do not watch an ad. Google automatically collects: IP address (which may indicate approximate location); device identifiers (advertising ID, Android App Set ID); app and ad interactions (app launches, ad views and taps); and diagnostic and performance data. It is used for ad delivery, measurement, analytics and fraud prevention, and is encrypted in transit. See the <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">Google Privacy Policy</a> and <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener">how Google uses data from partner apps</a>.</p>
+    <p><b>Your choices:</b> on iOS you are asked before any tracking (ATT) and the app works fully if you decline. In the EEA, UK and Switzerland a consent form appears before personalized ads. Inside the game, go to My account → Settings &amp; language → Ad &amp; privacy options. On Android you can reset or delete your advertising ID in device settings.</p>
+    <p><b>When an ad does not appear:</b> we count how often this happens and why (for example, no ad available or a weak connection), with the approximate country from the device time zone, via Google Firebase. A small sample of these reasons is sent to Sentry with the device type and screen name. We use this only to fix the problem.</p>
+
+    <h2>8. Statistics, notifications and errors</h2>
+    <p><b>Usage statistics:</b> we use <b>Google Firebase</b> to learn which categories are played most and how many games are played, with device model, OS and app version, approximate country and an anonymous installation ID. Only built-in category names are sent; player-made categories are counted without their name or content. These statistics are not linked to your name or advertising ID.</p>
+    <p><b>Feedback:</b> if you send a rating or suggestion or report a question, we store what you wrote with your platform and game version.</p>
+    <p><b>Notifications:</b> if you allow them, a device token is created in Google Firebase to deliver them. Turn them off in device settings at any time.</p>
     <p><b>Error reports:</b> when the game hits an error, we send a technical report to <b>Sentry</b> (stored in the EU) so we can fix it. It contains the error type and its place in the code, the screen name, device type, OS version and game language. We do not add team names or questions, and we do not store the IP address. See <a href="https://sentry.io/privacy/" target="_blank" rel="noopener">Sentry’s privacy policy</a>.</p>
+    <p><b>Purchases:</b> there are currently no in-app purchases. If we add them, Apple or Google will process payment and we will update this policy first.</p>
 
-    <p><b>When an ad does not appear:</b> we count how often this happens and why (for example, no ad available or a weak connection), with the approximate country from the device time zone, via Google Firebase. A small sample of these reasons is sent to Sentry with the device type and screen name. We use this only to fix the problem and do not link it to your identity.</p>
+    <h2>9. Legal bases (GDPR)</h2>
+    <p>Consent for personalized ads and the advertising ID, the microphone and notifications (withdrawable at any time); providing the service you asked for, covering the account, online play, friends, chat and publishing categories; and legitimate interests for non-personalized ads that fund the game, preventing fraud and abuse, fixing errors and usage statistics.</p>
 
-    <h2>6. Legal bases (GDPR)</h2>
-    <p>Consent for personalized ads and access to the advertising ID (withdrawable at any time); performance of a contract for purchases; legitimate interests for non-personalized ads that fund the free version, fraud prevention, security and anonymous usage statistics.</p>
+    <h2>10. Sharing</h2>
+    <p>We do not sell your data. We share it only with the providers that run the game: Google (ads, statistics, notifications and crowd categories), Supabase (accounts, online play, chat and videos), Sentry (error reports) and Apple (notifications and speech recognition on iPhone). Other players see what you publish, your profile and your public messages as described above. We may disclose data where required by law. <b>California residents:</b> we do not sell personal data for money, but personalized advertising via Google may be considered “sharing” for cross-context behavioral advertising; you can opt out by disabling tracking or deleting your advertising ID.</p>
 
-    <h2>7. Sharing</h2>
-    <p>We do not sell personal data. We share data only with the service providers above: Google (ads and analytics), RevenueCat (purchases), Sentry (error reports) and Apple or Google (payments), each bound to protect it at least as described here, or where required by law. <b>California residents:</b> personalized advertising via Google may be considered “sharing” for cross-context behavioral advertising; you can opt out by disabling tracking or deleting your advertising ID, or by buying “No Ads”.</p>
+    <h2>11. Retention</h2>
+    <p>On-device data: until you delete the app. Account, profile and friends: until you delete your account; deleting the app alone does not delete the account from the server. Public chat messages and published categories: until we remove them or you ask us to. Voice: not stored. Advertising data: per <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener">Google’s retention policy</a>. Firebase Analytics statistics: up to 14 months; aggregate counts that do not identify anyone may be kept longer.</p>
 
-    <h2>8. Retention</h2>
-    <p>On-device data: until you delete the app. Advertising data: per <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener">Google’s retention policy</a>. Firebase statistics: up to 14 months, then deleted automatically. Purchase records at RevenueCat: while the purchase is active and as required for accounting and legal obligations, or until you ask us to delete them.</p>
+    <h2>12. Your rights, and deleting your account and data</h2>
+    <p>You may access, correct, delete, object to processing, withdraw consent, port your data, and complain to your data protection authority.</p>
+    <ul>
+      <li><b>Delete your account in the game:</b> My account → Settings &amp; language → Delete my account. Your profile, photo and friends list are permanently deleted.</li>
+      <li><b>If you deleted the app before deleting the account,</b> or want your public chat messages, a published category or feedback removed, email <b>lammagame.app@gmail.com</b> with your ID number or username. We complete the request within 30 days.</li>
+      <li><b>Data on your device:</b> delete the app.</li>
+      <li><b>Advertising data:</b> use your device settings or the in-game ad and privacy options.</li>
+    </ul>
 
-    <h2>9. Your rights and data deletion</h2>
-    <p>You may access, correct, delete, object to processing, withdraw consent, port your data, and complain to your data protection authority. Delete game data by deleting the app. Manage ad data in device settings or via the in-game privacy choices. To delete your purchase record, email <b>lammagame.app@gmail.com</b> with the order ID from your Apple or Google receipt; we delete it from RevenueCat within 30 days. Deleting the record may prevent restoring the purchase on a new device. The app creates no accounts, so there is no account to delete.</p>
+    <h2>13. Security and international transfers</h2>
+    <p>Data sent from the app is encrypted in transit. No method of transmission or storage is 100% secure, but we use well-known providers and restrict access to data. Providers may process data in the United States, the European Union and other countries, with safeguards such as the European Commission’s Standard Contractual Clauses where required.</p>
 
-    <h2>10. Security</h2>
-    <p>All data sent from the app to Google, RevenueCat or Sentry is encrypted in transit (TLS). We store no data on servers of our own. No method of transmission or storage is 100% secure, but we use reputable providers with strong security standards.</p>
-
-    <h2>11. International transfers</h2>
-    <p>Google and RevenueCat may process data in the United States and other countries. Transfers from the EEA rely on safeguards such as the European Commission’s Standard Contractual Clauses.</p>
-
-    <h2>12. Children</h2>
+    <h2>14. Children</h2>
     <p>Lamma is a party game for families and friends, but it is not directed to children under 13, and we do not knowingly collect their personal data. If you are a parent and believe your child provided data, contact us and we will delete it.</p>
 
-    <h2>13. Changes</h2>
-    <p>We will update the date above when this policy changes, and notify you in the app before any material change, such as a new type of data, takes effect.</p>
+    <h2>15. Changes</h2>
+    <p>We will update the date above and explain what changed when this policy changes, and notify you in the app of any material change, such as a new type of data.</p>
+    <p><b>Website (lamma-game.com):</b> the website introduces the app and links to the stores; it needs no account.</p>
   </section>
 </main>
 
