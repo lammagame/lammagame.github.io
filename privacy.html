@@ -41,7 +41,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
     <p><b>باختصار:</b> لمّة لا تطلب منك بريداً ولا رقم هاتف ولا كلمة مرور. عند فتح التطبيق ينشأ لك حساب لعب مجهول تلقائياً، والاسم والصورة والنبذة اختيارية. ما تكتبه في المحادثة العامة، وملفك، والفقرات التي تنشرها، يراها لاعبون آخرون. صوتك في الغرف يصل للاعبين معك مباشرة ولا نسجّله. الإعلانات اختيارية بمكافأة من Google AdMob، ولا تظهر إلا إذا ضغطت لمشاهدتها. لا نبيع بياناتك، وتقدر تحذف حسابك من داخل التطبيق.</p>
   </div>
   <div class="box">
-    <p><b>ما الذي تغيّر في هذا التحديث؟</b> أوضحنا تفاصيل الحساب واللعب أونلاين والأصدقاء والمحادثة العامة والميكروفون والإشعارات، وحدّثنا قسم الإعلانات بعد أن صارت بمكافأة فقط.</p>
+    <p><b>ما الذي تغيّر في هذا التحديث؟</b> أوضحنا تفاصيل الحساب واللعب أونلاين والأصدقاء والمحادثة العامة والميكروفون والإشعارات، وحدّثنا قسم الإعلانات بعد أن صارت بمكافأة فقط، وأضفنا حفظ رصيد الدنانير برقم مجهول للجهاز حتى يرجع بعد مسح اللعبة.</p>
   </div>
 
   <nav aria-label="محتويات الصفحة"><ol>
@@ -71,7 +71,8 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
   <div class="tbl"><table>
     <thead><tr><th>البيانات</th><th>أين تُعالج</th><th>لماذا</th><th>اختيارك</th></tr></thead>
     <tbody>
-      <tr><td>تقدّم اللعبة، الإعدادات، رصيد الدنانير، وفقراتك غير المنشورة</td><td>على جهازك</td><td>تشغيل اللعبة وحفظ تقدّمك</td><td>تُحذف بحذف التطبيق</td></tr>
+      <tr><td>تقدّم اللعبة، الإعدادات، وفقراتك غير المنشورة</td><td>على جهازك</td><td>تشغيل اللعبة وحفظ تقدّمك</td><td>تُحذف بحذف التطبيق</td></tr>
+      <tr><td>رصيد الدنانير، ورقم مجهول للجهاز</td><td>على جهازك، وSupabase</td><td>إرجاع رصيدك إذا مسحت اللعبة ونزّلتها من جديد</td><td>يبقى بعد حذف التطبيق، ونحذفه بطلبك</td></tr>
       <tr><td>حساب اللعب: معرّف مجهول، ورقم ID، ولغة اللعبة، والمنطقة الزمنية، وآخر ظهور، والمستوى وعدد الألعاب والفوز، وأكواد الهدايا المستعملة</td><td>Supabase</td><td>تشغيل الحساب واللعب أونلاين</td><td>ينشأ تلقائياً عند الاتصال، وتقدر تحذفه</td></tr>
       <tr><td>اليوزرنيم والصورة والنبذة</td><td>Supabase</td><td>ليعرفك أصدقاؤك واللاعبون</td><td>اختيارية، وتظهر للاعبين الآخرين</td></tr>
       <tr><td>رسائل المحادثة العامة، والأصدقاء، والدعوات، والحظر، والبلاغات</td><td>Supabase</td><td>التواصل بين اللاعبين وحمايتهم</td><td>فقط إذا استعملتها</td></tr>
@@ -96,7 +97,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
   </ul>
 
   <h2 id="device">4. بيانات تبقى على جهازك</h2>
-  <p>تقدّم اللعبة، والإعدادات، ورصيد الدنانير، والعقوبات التي تكتبونها، و<b>«فقرات الجمهور» التي لم تنشروها</b> بأسئلتها وصورها وفيديوهاتها، تُحفظ داخل التطبيق على جهازك فقط. تُحذف عند حذف التطبيق، وتقدرون تحذفون أي فقرة من زر التعديل.</p>
+  <p>تقدّم اللعبة، والإعدادات، والعقوبات التي تكتبونها، و<b>«فقرات الجمهور» التي لم تنشروها</b> بأسئلتها وصورها وفيديوهاتها، تُحفظ داخل التطبيق على جهازك فقط. تُحذف عند حذف التطبيق، وتقدرون تحذفون أي فقرة من زر التعديل.</p>
   <p>أسماء الفرق والنقاط تبقى على جهازك أيضاً عند اللعب على جهاز واحد. أما في غرفة أونلاين، فتُرسل شاشة اللعبة وما فيها إلى اللاعبين الموجودين في الغرفة.</p>
   <h3>فقرة «ولا كلمة»</h3>
   <p>يظهر باركود يمسحه أحد اللاعبين بكاميرا هاتفه، فتفتح صفحة فيها الكلمة السرية. لا يرسل التطبيق أي بيانات عنك بهذه الخطوة. إذا فتحت الكلمة في بحث Google، يخضع البحث <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">لسياسة خصوصية Google</a>.</p>
@@ -163,6 +164,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
     <li><b>البيانات على جهازك:</b> حتى تحذف التطبيق.</li>
     <li><b>الحساب والملف والأصدقاء:</b> حتى تحذف حسابك. حذف التطبيق وحده لا يحذف الحساب من الخادم.</li>
     <li><b>رسائل المحادثة العامة والفقرات المنشورة:</b> حتى نحذفها أو تطلب حذفها.</li>
+    <li><b>رصيد الدنانير ورقم الجهاز المجهول:</b> حتى تطلب حذفهما.</li>
     <li><b>الصوت:</b> لا نحفظه.</li>
     <li><b>بيانات الإعلانات:</b> تحتفظ بها Google حسب <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener">سياسة الاحتفاظ لديها</a>.</li>
     <li><b>إحصائيات Firebase Analytics:</b> بحد أقصى 14 شهراً. الأعداد المجمّعة التي لا تدل على شخص قد نحتفظ بها مدة أطول.</li>
@@ -195,7 +197,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
     <h1>Lamma Privacy Policy</h1>
     <p class="meta">Effective and last updated: December 24, 2026</p>
     <div class="box"><p><b>In short:</b> Lamma never asks for your email, phone number or a password. When you open the app, an anonymous player account is created automatically; the username, photo and bio are optional. Your public chat messages, your profile and any category you publish are visible to other players. Your voice in rooms goes straight to the players with you and we do not record it. Ads are optional rewarded ads from Google AdMob, shown only when you tap to watch one. We do not sell your data, and you can delete your account inside the app.</p></div>
-    <div class="box"><p><b>What changed in this update?</b> We explained accounts, online play, friends, public chat, the microphone and notifications, and updated the advertising section now that ads are rewarded only.</p></div>
+    <div class="box"><p><b>What changed in this update?</b> We explained accounts, online play, friends, public chat, the microphone and notifications, and updated the advertising section now that ads are rewarded only, and added saving your dinar balance with an anonymous device ID so it can return after a reinstall.</p></div>
 
     <h2>1. Who we are</h2>
     <p>Lamma is developed and published by the Lamma team, the data controller for this app. Privacy questions and requests: <b>lammagame.app@gmail.com</b>. We reply within 30 days.</p>
@@ -204,7 +206,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
     <p>We do not ask for your email, phone number, real name or a password. We do not collect your contacts or precise (GPS) location, any photos or files other than the ones you pick yourself, payment card details (there are currently no in-app purchases), or recordings of players’ voices.</p>
 
     <h2>3. Data stored only on your device</h2>
-    <p>Game progress, settings, your dinar balance, penalties you write, and custom categories you have not published (with their questions, photos and videos). They are deleted when you delete the app. Team names and scores also stay on your device when you play on one device; in an online room, the game screen and what it shows are sent to the players in that room.</p>
+    <p>Game progress, settings, penalties you write, and custom categories you have not published (with their questions, photos and videos). They are deleted when you delete the app. Team names and scores also stay on your device when you play on one device; in an online room, the game screen and what it shows are sent to the players in that room.</p>
     <p><b>Charades category:</b> a QR code opens a page with the secret word on the acting player’s phone. The app sends no data about you in this step. If you open the word in Google Search, that search is covered by Google’s privacy policy.</p>
 
     <h2>4. Account and online play</h2>
@@ -238,7 +240,7 @@ hr{border:none;border-top:1px solid var(--line);margin:56px 0 32px}
     <p>We do not sell your data. We share it only with the providers that run the game: Google (ads, statistics, notifications and crowd categories), Supabase (accounts, online play, chat and videos), Sentry (error reports) and Apple (notifications and speech recognition on iPhone). Other players see what you publish, your profile and your public messages as described above. We may disclose data where required by law. <b>California residents:</b> we do not sell personal data for money, but personalized advertising via Google may be considered “sharing” for cross-context behavioral advertising; you can opt out by disabling tracking or deleting your advertising ID.</p>
 
     <h2>11. Retention</h2>
-    <p>On-device data: until you delete the app. Account, profile and friends: until you delete your account; deleting the app alone does not delete the account from the server. Public chat messages and published categories: until we remove them or you ask us to. Voice: not stored. Advertising data: per <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener">Google’s retention policy</a>. Firebase Analytics statistics: up to 14 months; aggregate counts that do not identify anyone may be kept longer.</p>
+    <p>On-device data: until you delete the app. Account, profile and friends: until you delete your account; deleting the app alone does not delete the account from the server. Public chat messages and published categories: until we remove them or you ask us to. Dinar balance and its anonymous device ID: until you ask us to delete them. Voice: not stored. Advertising data: per <a href="https://policies.google.com/technologies/retention" target="_blank" rel="noopener">Google’s retention policy</a>. Firebase Analytics statistics: up to 14 months; aggregate counts that do not identify anyone may be kept longer.</p>
 
     <h2>12. Your rights, and deleting your account and data</h2>
     <p>You may access, correct, delete, object to processing, withdraw consent, port your data, and complain to your data protection authority.</p>
