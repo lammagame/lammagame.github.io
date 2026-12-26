@@ -66,13 +66,15 @@ let D=fresh(),busy=false,urls=new Map();
 /* من التطبيق: #m=new|add&k=<رمز الجهاز للمكافأة>. بدون رمز ماكو مكافأة */
 const HP=new URLSearchParams(location.hash.slice(1)),UU=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
 let M=["new","add"].includes(HP.get("m"))?HP.get("m"):"",K=UU.test(HP.get("k")||"")?HP.get("k"):"",GN={};
+/* من رسالة المشرف: #e=<الفقرة المرسلة> يفتح أسئلتها للتعديل، والإرسال يبدّل القديمة. lamma-esent: القديمة ← الجديدة */
+let E=K&&M&&/^[A-Za-z0-9]{20}$/.test(HP.get("e")||"")?HP.get("e"):"";const ET=HP.get("t")||"",DK=()=>E?"e:"+E:M==="add"?"add":"x";
 /* تسجيل المكافأة بالسيرفر. إذا وكع النت ينحفظ ويتكرر */
 const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
-async function reg(){const q=ls("lamma-reg")||[],left=[];for(const b of q){let ok=false;for(let i=0;i<3&&!ok;i++){try{const r=await fetch("https://glszkrahkprxbwidhvxo.supabase.co/rest/v1/rpc/crowd_submit",{method:"POST",headers:{apikey:"sb_publishable_dUPcx8kxPk9n9rC_1sPDeA_LjTdlfRW","Content-Type":"application/json"},body:JSON.stringify(b)});ok=r.ok||r.status===400;}catch(e){}if(!ok)await new Promise(r=>setTimeout(r,1500))}if(!ok)left.push(b)}ls("lamma-reg",left);return!left.length}
+async function reg(){const q=ls("lamma-reg")||[],left=[];for(const w of q){const{_f,...b}=w;let ok=false;for(let i=0;i<3&&!ok;i++){try{const r=await fetch("https://glszkrahkprxbwidhvxo.supabase.co/rest/v1/rpc/"+(_f||"crowd_submit"),{method:"POST",headers:{apikey:"sb_publishable_dUPcx8kxPk9n9rC_1sPDeA_LjTdlfRW","Content-Type":"application/json"},body:JSON.stringify(b)});ok=r.ok||r.status===400;}catch(e){}if(!ok)await new Promise(r=>setTimeout(r,1500))}if(!ok)left.push(w)}ls("lamma-reg",left);return!left.length}
 /* المسودة تنحفظ بالجهاز (نص وملفات) حتى ما تضيع إذا انسدت الصفحة */
 const db=new Promise(r=>{try{const o=indexedDB.open("lamma-create",1);o.onupgradeneeded=()=>o.result.createObjectStore("d");o.onsuccess=()=>r(o.result);o.onerror=()=>r(null)}catch(e){r(null)}});
-const put=async v=>{const d=await db;if(d)try{d.transaction("d","readwrite").objectStore("d").put(v,M==="add"?"add":"x")}catch(e){}};
-const get=async()=>{const d=await db;return d?new Promise(r=>{const q=d.transaction("d").objectStore("d").get(M==="add"?"add":"x");q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}):null};
+const put=async v=>{const d=await db;if(d)try{d.transaction("d","readwrite").objectStore("d").put(v,DK())}catch(e){}};
+const get=async()=>{const d=await db;return d?new Promise(r=>{const q=d.transaction("d").objectStore("d").get(DK());q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}):null};
 let tm;const save=()=>{clearTimeout(tm);tm=setTimeout(()=>{tm=0;put(D)},400)};
 const url=b=>{if(!urls.has(b))urls.set(b,URL.createObjectURL(b));return urls.get(b)};
 const med=(x,i,k)=>x[k]?`<div class="md">${x[k].type.startsWith("video/")?`<video src="${url(x[k])}" controls muted playsinline preload="metadata"></video>`:`<img src="${url(x[k])}" alt="">`}<button type="button" data-rm="${i},${k}">إزالة</button></div>`:`<label class="add">+ صورة أو فيديو ${k==="m"?"للسؤال":"للجواب"}<input class="vh" type="file" data-f="${i},${k}" accept="image/*,video/*"></label>`;
@@ -114,30 +116,42 @@ $("go").onclick=async()=>{
   if(B.length){B.forEach(x=>x.classList.add("bad"));B[0].scrollIntoView({block:"center"});B[0].focus({preventScroll:true});say("باقي خانات فارغة، معلّمة بالأحمر.");return}
   const c=cnt(),m=P.map((p,l)=>c[l]<MINL?`${p[0]} ناقصها ${MINL-c[l]}`:"").filter(Boolean);if(m.length){say(`لازم ${MINL*3} سؤال على الأقل، ${MINL} من كل صعوبة. ${m.join("، ")}.`);return}
   if(!$("ag").checked){say("وافق على الشرط الأخير حتى نستلم الفقرة.");$("ag").closest("label").scrollIntoView({block:"center"});return}
-  if(sent()>=3){say("أرسلت 3 مرات اليوم، شكراً. أرسل الباقي باچر، والمسودة محفوظة.");return}
+  if(!E&&sent()>=3){say("أرسلت 3 مرات اليوم، شكراً. أرسل الباقي باچر، والمسودة محفوظة.");return}
   const C=window.LammaCloud;if(!C||!C.enabled||!navigator.onLine){say("ما اكو إنترنت. المسودة محفوظة، جرّب بعد شوية.");return}
   busy=true;$("go").disabled=true;$("go").textContent="جاري الإرسال…";$("pr").hidden=false;$("pr").value=0;$("ed").inert=true;
   try{
     const items=D.items.filter(full).map(x=>({q:x.q.trim(),a:x.a.trim(),l:x.l,blob:x.m,ablob:x.am}));
     const add=M==="add",nm=add?GN[D.tg]:D.name.trim();
     const r=await C.publish({name:add?"إضافة: "+nm:nm,author:D.author.trim()||"لاعب",items},v=>{$("pr").value=v});
-    try{localStorage.setItem("lamma-sent",JSON.stringify({d:today(),n:sent()+1}))}catch(e){}
-    let rg=true;if(K&&r&&r.id){ls("lamma-reg",(ls("lamma-reg")||[]).concat({p_cat:r.id,p_k:K,p_kind:M,p_target:add?D.tg:null,p_n:items.length}));rg=await reg()}
+    try{localStorage.setItem("lamma-sent",JSON.stringify({d:today(),n:sent()+(E?0:1)}))}catch(e){}
+    let rg=true;if(K&&r&&r.id){ls("lamma-reg",(ls("lamma-reg")||[]).concat({p_cat:r.id,p_k:K,p_kind:M,p_target:add?D.tg:null,p_n:items.length},E?[{_f:"crowd_replace",p_k:K,p_old:E,p_new:r.id}]:[]));rg=await reg()}
+    const was=E;if(E){await put(null);const s=ls("lamma-esent")||{};if(r&&r.id)s[E]=r.id;ls("lamma-esent",s);E=""}
     try{C.ev("make_sent");C.ev("make_sent_"+M);C.flush()}catch(e){}
     $("dh").textContent=add?"وصلتنا أسئلتك":"وصلتنا فقرتك";$("dt").textContent=`«${nm}» · عدد الأسئلة ${items.length}. `+(K?"ندققها، وإذا وافقنا عليها يوصلك 100 دينار من تفتح اللعبة بنفس هذا الموبايل.":"ندققها، وإذا تمام تلگوها باللعبة.")+(rg?"":" خلي النت شغال وافتح هاي الصفحة مرة ثانية حتى تتسجل مكافأتك.")+(r&&r.skipped?` ملاحظة: ${r.skipped} فيديو ما انرفع.`:"");
-    const a=D.author;D=fresh();D.author=a;await put(D);$("ag").checked=false;
+    const a=D.author;D=was?((await get())||fresh()):fresh();if(!was){D.author=a;await put(D)}$("ag").checked=false;
     $("ed").hidden=$("ft").hidden=true;$("done").hidden=false;scrollTo(0,0);
   }catch(e){const t=String(e&&(e.code||e.message)||e);
     say(t==="bad_words"?"بالفقرة كلمات غير مناسبة. عدّلها وأرسل مرة ثانية.":t==="offline"?"ما اكو إنترنت. المسودة محفوظة، جرّب بعد شوية.":"ما گدرنا نستلم الفقرة. المسودة محفوظة، جرّب بعد شوية. ["+t+"]")}
   busy=false;$("go").disabled=false;$("go").textContent=M==="add"?"أرسل الأسئلة للتدقيق":"أرسل الفقرة للتدقيق";$("pr").hidden=true;$("ed").inert=false;
 };
-async function open_(m){clearTimeout(tm);if(M&&tm)await put(D);tm=0;M=m;const add=m==="add";
+/* الفقرة المرسلة ترجع بصورها وفيديوهاتها. إذا ملف ما تحمّل نوگف، حتى ما تنرسل ناقصة */
+async function loadE(){for(let i=0;i<60&&!window.LammaCloud;i++)await new Promise(r=>setTimeout(r,250));
+  const C=window.LammaCloud,c=C&&await C.get(E);if(!c||!Array.isArray(c.q)||!c.q.length)throw 0;
+  const bl=async m=>{if(!m)return null;const u=m.t==="vid"?m.u:await C.media(m.r);if(!u)throw 0;const r=await fetch(u);if(!r.ok)throw 0;const b=await r.blob();if(m.t==="vid"&&!b.type.startsWith("video/"))throw 0;return b};
+  const items=[];for(const x of c.q)items.push({q:x.q||"",a:x.a||"",l:x.l|0,m:await bl(x.m),am:await bl(x.am)});
+  return{name:M==="add"?"":c.name||"",author:c.author==="لاعب"?"":c.author||"",tg:M==="add"?ET:"",items}}
+async function open_(m,e){clearTimeout(tm);if(M&&tm)await put(D);tm=0;M=m;if(!e)E="";const add=m==="add";
+  if(E){const s=ls("lamma-esent")||{};for(let i=0;i<20&&s[E];i++)E=s[E]}
   $("ch").hidden=$("done").hidden=true;$("ed").hidden=$("ft").hidden=false;$("fn").hidden=add;$("ft2").hidden=!add;say("");
   $("h1").textContent=add?"زيد أسئلة لفقرة موجودة":"أنشئ فقرتك";$("go").textContent=add?"أرسل الأسئلة للتدقيق":"أرسل الفقرة للتدقيق";
   $("how").textContent=add?"اختار الفقرة واكتب أسئلة جديدة مو موجودة بيها. ندققها، وإذا تمام نضيفها باللعبة لكل اللاعبين.":"اكتب أسئلتك وأرسلها إلنا. ندققها، وإذا تمام ننشرها باللعبة لكل اللاعبين.";
   $("sw").textContent=add?"أريد أنشئ فقرة جديدة":"أريد أضيف أسئلة لفقرة موجودة";
+  $("sw").hidden=!!E;if(E){$("h1").textContent=add?"أكمل أسئلتك":"أكمل فقرتك";$("how").textContent="هذه أسئلتك التي أرسلتها. أضف إليها أو عدّلها، ثم أرسلها من جديد لتحلّ محل القديمة."}
   $("win").hidden=false;$("win").innerHTML=K?"إذا وافقنا عليها يوصلك <b>100 دينار</b> داخل اللعبة. وكل ما ترسل أكثر تحصل أكثر.":"حتى تاخذ <b>100 دينار</b> داخل اللعبة، افتح هاي الصفحة من التطبيق: الفقرات، وبعدها مربع «أنشئ فقرة».";
-  const v=await get();if(M!==m)return;D=v&&Array.isArray(v.items)&&v.items.length?pad(v):fresh();draw();scrollTo(0,0)}
+  let v=await get();if(E&&!(v&&v.items)){D={name:"",author:"",items:[]};draw();$("ft").hidden=$("more").hidden=true;$("how").textContent="جارٍ تحميل أسئلتك…";$("how").setAttribute("role","status");$("ed").inert=true;
+    try{v=await loadE();D=v;await put(v)}catch(x){$("how").textContent="تعذّر تحميل أسئلتك. تأكد من الإنترنت ثم حدّث الصفحة.";return}
+    $("ed").inert=false;$("ft").hidden=$("more").hidden=false;$("how").textContent="هذه أسئلتك التي أرسلتها. أضف إليها أو عدّلها، ثم أرسلها من جديد لتحلّ محل القديمة."}
+  if(M!==m)return;D=v&&Array.isArray(v.items)&&v.items.length?pad(v):fresh();draw();scrollTo(0,0)}
 $("sw").onclick=()=>{if(!busy)open_(M==="add"?"new":"add")};
 document.querySelectorAll(".pick").forEach(b=>b.onclick=()=>open_(b.dataset.m));
 $("again").onclick=()=>open_(M);
@@ -145,7 +159,7 @@ $("again").onclick=()=>open_(M);
 (async()=>{try{const[q,n]=await Promise.all(["/qb2.json","/cat-names.json"].map(u=>fetch(u).then(r=>r.json()))),kd=Object.fromEntries(q.cats.map(c=>[c.id,c.k])),seen=new Set(),s=$("tg");
   (q.sec||[]).slice(2).concat(q.sec.slice(0,2)).forEach(g=>{const o=document.createElement("optgroup");o.label=g.t;g.ids.map(x=>x.id||x).forEach(id=>{if(kd[id]!==""||!n[id]||seen.has(id))return;seen.add(id);GN[id]=n[id];o.append(new Option(n[id],id))});if(o.children.length)s.append(o)});s.value=D.tg||""}catch(e){$("tg").options[0].textContent="ما گدرنا نجيب الفقرات. حدّث الصفحة"}})();
 if((ls("lamma-reg")||[]).length)reg();
-if(M)open_(M);else $("ch").hidden=false;
+if(M)open_(M,1);else $("ch").hidden=false;
 }
 </script>
 <script src="/cloud.js" async></script>
