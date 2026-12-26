@@ -41,10 +41,10 @@ progress{width:100%;height:10px;accent-color:var(--o);display:block;margin-botto
 </head>
 <body>
 <main id="ch" hidden><header><div class="logo">لمّ<i>ة</i></div><h1>شنو تريد تسوي؟</h1></header>
-  <button class="pick" type="button" data-m="new"><b>إنشاء فقرة جديدة</b>فقرة من فكرتك، تكفي 4 ألعاب على الأقل</button>
+  <button class="pick" type="button" data-m="new"><b>إنشاء فقرة جديدة</b>فقرة من فكرتك، 60 سؤال على الأقل</button>
   <button class="pick" type="button" data-m="add"><b>إضافة أسئلة لفقرة موجودة</b>اختار فقرة من اللعبة وزيد أسئلتها</button></main>
 <main id="ed" hidden>
-  <header><div class="logo">لمّ<i>ة</i></div><h1 id="h1">أنشئ فقرتك</h1><p class="win" id="win" hidden></p><p class="mu" id="how"></p><p class="mu"><b style="color:#FF9152">لازم 24 سؤال على الأقل (تكفي 4 ألعاب):</b> 8 سهلة، و8 وسط، و8 صعبة.</p><button class="sw" id="sw" type="button"></button></header>
+  <header><div class="logo">لمّ<i>ة</i></div><h1 id="h1">أنشئ فقرتك</h1><p class="win" id="win" hidden></p><p class="mu" id="how"></p><p class="mu"><b style="color:#FF9152">لازم 60 سؤال على الأقل (تكفي 10 ألعاب):</b> 20 سهلة، و20 وسط، و20 صعبة. المسودة تنحفظ، فتكدر تكملها على راحتك.</p><button class="sw" id="sw" type="button"></button></header>
   <div id="fn"><label class="f" for="nm">اسم الفقرة</label><input type="text" id="nm" maxlength="24" placeholder="مثلاً: مسلسلات تركية" autocomplete="off"></div>
   <div id="ft2" hidden><label class="f" for="tg">الفقرة اللي تزيد أسئلتها</label><select id="tg"><option value="">اختار الفقرة</option></select></div>
   <label class="f" for="au">اسمك <span class="mu">(اختياري)</span></label><input type="text" id="au" maxlength="24" placeholder="حتى نعرف منو سوّاها" autocomplete="off">
@@ -56,12 +56,12 @@ progress{width:100%;height:10px;accent-color:var(--o);display:block;margin-botto
 <main id="done" hidden><div class="logo" style="font-size:54px">لمّ<i>ة</i></div><h1 id="dh">وصلتنا فقرتك</h1><p id="dt" class="mu"></p><a class="big p" href="lamma://">ارجع للعبة</a><button class="big" id="again" type="button">أرسل غيرها</button></main>
 <script>
 {
-const $=i=>document.getElementById(i),P=[["200","سهل"],["400","وسط"],["600","صعب"]],MAXV=15,MAXQ=100,MINL=8; /* 8 من كل صعوبة = 24 سؤال = 4 لعبات */
+const $=i=>document.getElementById(i),P=[["200","سهل"],["400","وسط"],["600","صعب"]],MAXV=15,MAXQ=100,MINL=20,START=8; /* 20 من كل صعوبة = 60 سؤال = 10 لعبات. النموذج يبدي بـ START خانات من كل صعوبة، والباقي بزر «أضف سؤال» */
 const esc=s=>String(s).replace(/[&<>"']/g,c=>"&#"+c.charCodeAt(0)+";");
 const nw=l=>({q:"",a:"",l,m:null,am:null});
-const fresh=()=>({name:"",author:"",items:P.flatMap((_,l)=>Array(MINL).fill(l)).map(nw)});
+const fresh=()=>({name:"",author:"",items:P.flatMap((_,l)=>Array(START).fill(l)).map(nw)});
 /* المسودات القديمة (حد 18) تتكمل بخانات فارغة */
-const pad=d=>{P.forEach((_,l)=>{for(let n=d.items.filter(x=>x.l===l).length;n<MINL&&d.items.length<MAXQ;n++)d.items.push(nw(l))});return d};
+const pad=d=>{P.forEach((_,l)=>{for(let n=d.items.filter(x=>x.l===l).length;n<START&&d.items.length<MAXQ;n++)d.items.push(nw(l))});return d};
 let D=fresh(),busy=false,urls=new Map();
 /* من التطبيق: #m=new|add&k=<رمز الجهاز للمكافأة>. بدون رمز ماكو مكافأة */
 const HP=new URLSearchParams(location.hash.slice(1)),UU=/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/;
