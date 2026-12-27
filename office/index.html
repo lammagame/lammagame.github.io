@@ -62,7 +62,14 @@ dialog::backdrop{background:#000a}
 #mr{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;grid-template-rows:minmax(150px,36vh) auto minmax(0,1fr) auto}#mr[hidden]{display:none}
 #mr{grid-template-rows:minmax(0,1fr) auto auto}#lg{display:none!important}#mr.tx{grid-template-rows:minmax(130px,32vh) auto minmax(0,1fr) auto}#mr.tx #lg{display:flex!important}
 #cs{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:46px 16px 14px;text-align:center;background:linear-gradient(#0000,#000d);pointer-events:none}#cs b{display:block;font:400 30px/1.2 Lalezar,Cairo}#cs span{color:var(--dim)}
-#mb{grid-template-columns:1fr auto 1fr!important;justify-items:center;padding-block:16px max(20px,env(safe-area-inset-bottom))!important}#mb>*{grid-row:1}#mt,#ms,#mi{display:none!important}#who{order:0}
+#mb{grid-template-columns:1fr auto 1fr!important;justify-items:center;padding-block:16px max(20px,env(safe-area-inset-bottom))!important}#mb>*{grid-row:1}#mt,#ms,#mi{display:none!important}
+#gp{display:none}#mr.gm{grid-template-rows:minmax(96px,20vh) minmax(0,1fr) auto!important}#mr.gm #who,#mr.gm #lg{display:none!important}#mr.gm #gp{display:block;overflow:auto;padding:12px 14px}#mr.gm #cs{padding:20px 12px 8px}#mr.gm #cs b{font-size:24px}#mr.gm #lb{display:none}#mr.gm #mic{width:64px!important;height:64px!important}#mr.gm #mb{padding-block:10px max(12px,env(safe-area-inset-bottom))!important}
+#gp>*{max-width:760px;margin-inline:auto}#gp p{margin-block:10px}.gh{color:var(--dim);text-align:center}.g2,.gs{display:grid;grid-template-columns:1fr 1fr;gap:10px}.gt{border-radius:16px;padding:12px;display:grid;gap:8px;text-align:center}.gt b{font:400 24px/1.2 Lalezar,Cairo}.gt span{background:#0E0C0B;border-inline-start:6px solid;border-radius:10px;padding:6px 10px;font-weight:700}
+.gt.a,.gs .a.on,#gp button.a{background:#B84300}.gt.b,.gs .b.on,#gp button.b{background:#1F56B0}.gs>div{border-radius:14px;padding:8px 12px;background:var(--up);display:flex;flex-direction:column;align-items:center;font-size:13px;text-align:center;line-height:1.4}.gs b{font:400 30px/1.1 Lalezar,Cairo}
+.gc{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}.gr{display:flex;flex-wrap:wrap;gap:8px;margin-block:12px}.gr button{flex:1 1 90px;min-height:52px;font-weight:700}
+.gb{display:grid;gap:8px}.gl{display:grid;grid-template-columns:minmax(0,1fr) repeat(3,62px);gap:6px;align-items:center}.gl b{font-size:15px;line-height:1.35}.gl button{padding:0;background:var(--or);color:#160800;font:400 21px/1 Lalezar,Cairo}.gl button:disabled{background:var(--hi);color:var(--dim)}
+.gq{position:relative;background:#fff;color:#14100d;border-radius:18px;padding:16px;margin-top:12px!important;text-align:center}.gq p{font-size:21px;font-weight:700;line-height:1.55}.gk{position:absolute;top:10px;inset-inline-end:14px;font:400 26px/1 Lalezar,Cairo;color:#B84300}
+.ga{text-align:center;margin-top:12px!important}.ga b{display:block;font:400 30px/1.3 Lalezar,Cairo;color:var(--ort)}.gw{font:400 44px/1.2 Lalezar,Cairo;text-align:center}
 #mic{width:84px!important;height:84px!important}#mb .sd{min-width:92px;min-height:52px}#mic.on{background:var(--ok)!important;animation-name:pl!important}@keyframes pl{50%{box-shadow:0 0 0 14px #2BB67333}}#mic.mu{background:var(--hi)}#mic.mu svg{fill:var(--dim)}
 #mv{position:relative;overflow:hidden}#mv #sc{height:100%;min-height:0}#mx{position:absolute;top:max(10px,env(safe-area-inset-top));inset-inline-end:10px;z-index:3;background:#000a}
 #who{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line)}#who button{flex:none;padding:6px 14px;font-size:15px}#who button[aria-pressed=true]{background:#fff;color:#14100d;font-weight:700}
@@ -256,6 +263,7 @@ const mark=()=>{for(const k in wb)wb[k].setAttribute('aria-pressed',k===cur||(k=
 const line=(w,t)=>{const d=el('div',w==='owner'?'me':w==='er'?'er':'');if(E[w]){const b=el('b','',E[w].w+' · '+E[w].n);b.style.color=E[w].c;d.append(b)}d.append(t);$('lg').append(d);$('lg').scrollTop=1e9};
 const save=()=>{clearTimeout(saveT);if(log.length||ev.length)api({do:'log',meeting:mid,at:t0,log:[...log.slice(-170),...ev]}).catch(()=>{})};
 const flush=w=>{const t=(now_[w]||'').replace(/<[^>]*>?|\{[^}]*\}|no speech>?/gi,'').trim();now_[w]='';if(!/[\u0600-\u06FF]/.test(t))return;log.push({who:w,text:t,at:Date.now()});line(w,t);clearTimeout(saveT);saveT=setTimeout(save,5000)};
+{const b=el('button','go','نلعب 3 ضد 3');b.onclick=()=>gopen();$('who').prepend(b)}
 /* الصوت الطالع */
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
 function play(d){const r=atob(d),n=r.length>>1,b=AC.createBuffer(1,n,24000),c=b.getChannelData(0);for(let i=0;i<n;i++){let v=r.charCodeAt(2*i)|r.charCodeAt(2*i+1)<<8;c[i]=(v>32767?v-65536:v)/32768}
@@ -273,8 +281,10 @@ let loud=0,openT=0,voiceAt=0;const ev=[],note=t=>{ev.push({who:'sys',text:t,at:D
  loud=l>(sp?.05:.006)?loud+1:0;if(loud>=4)voiceAt=Date.now();if(!sp)return;if(loud>=4)openT=performance.now()+700;if(performance.now()>openT)a.fill(0)}
 const TOOLS=[{functionDeclarations:[
  {name:'handover',description:'يحوّل المكالمة لزميل ثاني لما رحمن يناديه أو يسأل عن شغله. لا تحچي شي قبله ولا بعده.',parameters:{type:'OBJECT',properties:{to:{type:'STRING',enum:[...TEAM.map(e=>e.id),'all']},said:{type:'STRING',description:'كلام رحمن بالضبط'}},required:['to','said']}},
- {name:'task',description:'يسجل شغل طلبه رحمن حتى المدير كلود يوزعه بالدوام الجاي',parameters:{type:'OBJECT',properties:{title:{type:'STRING'},details:{type:'STRING'}},required:['title','details']}}]}];
-const RULE='التحويل: أنت ترد بس عن نفسك وما تمثل كلام زميل. إذا رحمن نادى زميل باسمه أو سأل عن شغل قسم ثاني استعمل الأداة handover. إذا سلّم أو سأل الكل (شباب، كلكم) استعمل handover ويا to=all. لما توصلك رسالة بين قوسين مربعين معناها الدور صار إلك: رد بصوتك مباشرة وممنوع handover. إذا الصوت ضوضاء أو مو مفهوم، گول بس: ما سمعتك زين.';
+ {name:'task',description:'يسجل شغل طلبه رحمن حتى المدير كلود يوزعه بالدوام الجاي',parameters:{type:'OBJECT',properties:{title:{type:'STRING'},details:{type:'STRING'}},required:['title','details']}},
+ {name:'start_game',description:'يفتح لعبة لمّة 3 ضد 3 على شاشة رحمن. استعملها لما يطلب نلعب أو نختار الفقرات أو نقسم الفرق.',parameters:{type:'OBJECT',properties:{go:{type:'BOOLEAN'}}}},
+ {name:'reveal',description:'يكشف جواب السؤال الحالي لما رحمن يگول اكشف الجواب',parameters:{type:'OBJECT',properties:{go:{type:'BOOLEAN'}}}}]}];
+const RULE='التحويل: أنت ترد بس عن نفسك وما تمثل كلام زميل. إذا رحمن نادى زميل باسمه أو سأل عن شغل قسم ثاني استعمل الأداة handover. إذا سلّم أو سأل الكل (شباب، كلكم) استعمل handover ويا to=all. لما توصلك رسالة بين قوسين مربعين معناها الدور صار إلك: رد بصوتك مباشرة وممنوع handover. إذا رحمن يريد يلعب استعمل start_game، ولا تسوي نفسك تلعب بدون شاشة اللعبة. إذا الصوت ضوضاء أو مو مفهوم، گول بس: ما سمعتك زين.';
 /* جلسة موظف */
 function join(id,handle){const old=S[id];if(old&&!handle&&old.ws.readyState<2)return old.wait;
  const e=cfg.emps[id],g=gen,s=S[id]={ok:false,busy:false,drop:false,h:handle,tries:old?old.tries:0};
@@ -295,14 +305,44 @@ function got(id,s,j){
   if(c.turnComplete){if(!s.told||s.heard)s.busy=s.told=false;s.heard=s.drop=false;flush(id)}}
  if(j.toolCall)for(const f of j.toolCall.functionCalls||[]){const a=f.args||{};let r='تم';const no=f.name==='handover'&&(s.told||id!==cur||queue.length>0||voiceAt<s.toldAt||a.to===id);note('tool '+f.name+' '+id+'>'+(a.to||'')+(no?' refused':''));if(no)r='لا تحوّل. الدور إلك، رد عن نفسك هسه بجملة';
   if(f.name==='task'){const t=String(a.title||'').slice(0,120);add({emp:'claude',title:t,brief:'من المكالمة ويا '+NM[id]+': '+String(a.details||'')}).catch(()=>{});line('er','انسجل للمدير: '+t)}
+  if(f.name==='start_game'){if(gOn())r='اللعبة شغالة أصلاً';else{r='انفتحت شاشة اللعبة وتقسمت الفرق والفقرات. گله بجملة يضغط نبدي';gopen()}}if(f.name==='reveal'){if(gOn()&&G.q){greveal();r='انكشف الجواب على الشاشة'}else r='ماكو سؤال مفتوح'}
   s.ws.send(JSON.stringify({toolResponse:{functionResponses:[{id:f.id,name:f.name,response:{result:r,...(f.name==='handover'&&!no?{scheduling:'SILENT'}:{})}}]}}));
   if(f.name==='handover'&&!no){flush('owner');now_[id]='';const said=String(a.said||'');hush();if(a.to==='all')all(said);else if(E[a.to]&&a.to!==id)to_(a.to,'رحمن گال: '+said)}}}
 async function to_(id,why){cur=id;mark();const g=gen;ui(E[id].w,'قسم '+E[id].n);
- try{const s=await join(id);if(g!==gen||cur!==id)return;const ctx=log.slice(-8).map(m=>(m.who==='owner'?'رحمن':NM[m.who])+': '+m.text).join('\n');tell(s,(ctx?'[آخر كلام بالمكالمة]\n'+ctx+'\n':'')+'['+why+'. دورك هسه، رد عليه مباشرة بصوتك.]')}
+ try{const s=await join(id);if(g!==gen||cur!==id)return;const ctx=log.filter(m=>m.who!=='sys').slice(-8).map(m=>(m.who==='owner'?'رحمن':NM[m.who])+': '+m.text).join('\n');tell(s,gctx(id)+(ctx?'[آخر كلام بالمكالمة]\n'+ctx+'\n':'')+'['+why+'. دورك هسه، رد عليه مباشرة بصوتك.]')}
  catch(e){if(g===gen){ui(E[id].w+' ما رد',why2(e));line('er',E[id].w+' ما رد: '+e.message);queue=[]}}}
 function all(said){queue=TEAM.map(e=>e.id);const f=queue.shift();queue.said='رحمن يحچي ويا الكل وگال: «'+said+'». رد إنت عن نفسك بجملة وحدة قصيرة';to_(f,queue.said)}
 function ready_(){api({do:'live'}).then(c=>{cfg=c;cfgAt=Date.now()}).catch(()=>{})}
 const why2=e=>/NOKEY/.test(e.message)?'مفتاح Google بعده ما انحفظ.':/NotAllowed|Permission/.test(e.name+e.message)?'اسمح للمايك من إعدادات المتصفح لهذا الموقع.':/quota|429|1011/i.test(e.message)?'خلص حد Google المجاني، جرّب بعد شوية.':'جرّب مرة ثانية.';
+/* ---------- لعبة 3 ضد 3: أسئلة لمّة الحقيقية. الموظفين ما يوصلهم الجواب أبداً ---------- */
+let G=null,used=new Set();try{used=new Set(JSON.parse(localStorage.lmUsed||'[]'))}catch(e){}
+const gp=el('div');gp.id='gp';$('mb').before(gp);const LVN=[200,400,600],mix=a=>{a=a.slice();for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const gbt=(t,c,f)=>{const b=el('button',c,t);b.onclick=f;return b};let CAT=null;const QB={};
+async function bank1(id){if(QB[id])return QB[id];const d=await(await fetch('/qb-'+id+'.json')).json(),n=d.q.length,L=[[],[],[]];d.q.forEach((x,i)=>{if(!x[2]&&typeof x[0]==='string'&&typeof x[1]==='string'&&x[0].length<230)L[d.lv?x[3]:Math.floor(i*3/n)].push({q:x[0],a:x[1]})});return QB[id]={id,name:d.name,L}}
+async function draw6(n,skip=[]){if(!CAT)CAT=(await(await fetch('/qb2.json')).json()).cats.filter(c=>!c.k).map(c=>c.id);const out=[];for(const id of mix(CAT)){if(out.length>=n)break;if(skip.includes(id))continue;const c=await bank1(id).catch(()=>null);if(c&&c.L.every(l=>l.filter(x=>!used.has(x.q)).length>1))out.push(c)}return out}
+const names=l=>l.map(k=>NM[k]).join(' و'),gOn=()=>G&&G.on;
+function gctx(id){if(!gOn())return'';const a=G.A.includes(id),h=`[لعبة لمّة شغالة: ${a?'إنت بفريق رحمن ويا '+names(G.A.filter(k=>k!==id)):'إنت بالفريق المنافس لرحمن ويا '+names(G.B.filter(k=>k!==id))}. النتيجة: فريق رحمن ${G.s[0]}، الفريق الثاني ${G.s[1]}.`;
+ if(!G.q)return h+']';return h+` السؤال الحالي على ${G.t?'الفريق الثاني':'فريق رحمن'}: «${G.q.q}».`+(G.open?` الجواب انكشف: ${G.q.a}.`:!G.t?(a?' إذا سألك گله جوابك بصراحة، وإذا مو متأكد گول مو متأكد.':' هذا مو سؤالكم، لا تگول الجواب، بس تمازح.'):'')+']'}
+async function gopen(){if(!live)return;hush();$('mr').classList.add('gm');G={on:false,s:[0,0],t:0,c:[],q:null,n:0};teams();gp.replaceChildren(el('p','gh','نختار الفقرات…'));try{G.c=await draw6(6);gsetup()}catch(e){gp.replaceChildren(el('p','gh','ما انفتحت الأسئلة، تأكد من النت.'),gbt('أعد','go',gopen))}}
+function teams(){const m=mix(TEAM.map(e=>e.id));G.A=m.slice(0,2);G.B=m.slice(2)}
+function gclose(){G=null;$('mr').classList.remove('gm');gp.replaceChildren()}
+const side=(t,l,c)=>{const d=el('div','gt '+c);d.append(el('b','',t));for(const k of l){const p=el('span','',k==='me'?'رحمن':NM[k]);p.style.borderColor=k==='me'?'#fff':E[k].c;d.append(p)}return d};
+function gsetup(){const T2=el('div','g2');T2.append(side('فريقك',['me',...G.A],'a'),side('ضدكم',G.B,'b'));const cs=el('div','gc');G.c.forEach((c,i)=>cs.append(gbt(c.name,'',async e=>{e.target.disabled=true;const n=(await draw6(1,G.c.map(x=>x.id)))[0];if(n&&G&&!G.on)G.c[i]=n;if(G&&!G.on)gsetup()})));
+ const r=el('div','gr');r.append(gbt('بدّل الفرق','',()=>{teams();gsetup()}),gbt('نبدي','go',gstart),gbt('رجوع','',gclose));gp.replaceChildren(T2,el('p','gh','6 فقرات و18 سؤال. اضغط أي فقرة حتى تتبدل.'),cs,r)}
+function gstart(){G.on=true;G.b=G.c.map(c=>c.L.map(l=>{const f=l.filter(x=>!used.has(x.q));return f[Math.random()*f.length|0]}));G.done=new Set();note('game start');gboard();const k=G.A[0];to_(k,`بدت اللعبة. ${G.B.map(x=>NM[x]).join(' و')} ضدنا. حمّس رحمن بجملة قصيرة وگله يختار أول فقرة`)}
+const sb=()=>{const d=el('div','gs');for(const i of[0,1]){const x=el('div',(i?'b':'a')+(G.t===i?' on':''));x.append(el('span','',i?names(G.B):'رحمن و'+names(G.A)),el('b','',G.s[i]));d.append(x)}return d};
+function gboard(){G.q=null;clearInterval(G.tm);if(G.done.size===18)return gend();const g=el('div','gb');G.c.forEach((c,i)=>{const r=el('div','gl');r.append(el('b','',c.name));LVN.forEach((v,l)=>{const b=gbt(v,'',()=>gask(i,l));b.disabled=G.done.has(i*3+l)||G.t===1;r.append(b)});g.append(r)});
+ gp.replaceChildren(sb(),el('p','gh',G.t?'الدور على فريق '+names(G.B)+'، ديختارون…':'دوركم: اختار فقرة ومستوى'),g);
+ if(G.t===1){const g0=G,m=G.n,o=[];for(let k=0;k<18;k++)if(!G.done.has(k))o.push(k);const k=o[Math.random()*o.length|0];setTimeout(()=>{if(G===g0&&G.n===m&&!G.q)gask(k/3|0,k%3)},1800)}}
+function gask(i,l){const q=G.q=G.b[i][l];G.k=i*3+l;G.open=false;G.i=i;G.l=l;G.n++;used.add(q.q);try{localStorage.lmUsed=JSON.stringify([...used].slice(-1500))}catch(e){}
+ const t=el('b','gk','45');let n=45;clearInterval(G.tm);G.tm=setInterval(()=>{t.textContent=Math.max(0,--n);if(n<=0)clearInterval(G.tm)},1000);
+ const h=el('div','gq');h.append(t,el('small','',G.c[i].name+' · '+LVN[l]+' · '+(G.t?'السؤال عليهم':'السؤال عليكم')),el('p','',q.q));G.ans=el('div','ga');
+ const r=el('div','gr');if(!G.t)for(const k of G.A)r.append(gbt('اسأل '+NM[k],'',()=>{hush();to_(k,'رحمن يسألك شنو الجواب. گله رأيك بجملة، وإذا مو متأكد گول')}));r.append(gbt('اكشف الجواب','go',greveal));gp.replaceChildren(sb(),h,G.ans,r);
+ if(G.t){const k=G.B[(G.n>>1)%3];G.cap=k;to_(k,`السؤال على فريقكم، فقرة ${G.c[i].name} بـ${LVN[l]}. فكّر وگول جوابك النهائي بجملة قصيرة، وإذا ما تعرف خمّن`)}
+ else to_(G.A[G.n%2],'رحمن ديقرا السؤال هسه. گله بس جملة تشجيع قصيرة جداً، ولا تگول الجواب إلا إذا سألك')}
+function greveal(){if(!G||!G.q||G.open)return;G.open=true;clearInterval(G.tm);const r=el('div','gr');r.append(gbt('فريقنا','a',()=>gscore(0)),gbt('فريقهم','b',()=>gscore(1)),gbt('ولا واحد','',()=>gscore(-1)));G.ans.replaceChildren(el('small','','الجواب'),el('b','',G.q.a));gp.lastChild.replaceWith(r);r.before(el('p','gh','منو جاوب صح؟'))}
+function gscore(w){if(!G||!G.open)return;hush();if(w>=0)G.s[w]+=LVN[G.l];G.done.add(G.k);G.t=1-G.t;log.push({who:'sys',text:`سؤال: ${G.q.q} | الجواب: ${G.q.a} | ${w<0?'ولا واحد':w?'فريقهم':'فريقنا'}`,at:Date.now()});gboard()}
+function gend(){const w=G.s[0]===G.s[1]?-1:G.s[0]>G.s[1]?0:1,s=[...G.s],k=(w===1?G.B:G.A)[0];G.on=false;const r=el('div','gr');r.append(gbt('لعبة ثانية','go',gopen),gbt('رجوع للمكالمة','',gclose));gp.replaceChildren(sb(),el('p','gw',w<0?'تعادل!':w?'فازوا عليكم!':'فزتوا!'),r);log.push({who:'sys',text:`نتيجة اللعبة: فريق رحمن ${s[0]}، فريق ${names(G.B)} ${s[1]}`,at:Date.now()});to_(k,`خلصت اللعبة. فريق رحمن ${s[0]} والفريق الثاني ${s[1]}. ${w<0?'علّق على التعادل':'احتفل ويا فريقك'} بجملة`)}
 /* دورة الشاشة: منو يحچي هسه، ومنو بعده بالدور */
 setInterval(()=>{if(!live||!AC)return;const sp=speaking(),s=S[cur];if(s&&s.busy&&!sp&&Date.now()-s.at>7000){note('timeout '+cur);s.busy=s.told=false}talk=sp?cur:'';$('mic').classList.toggle('on',!mute&&!sp&&!!(s&&s.ok));
  if(s&&s.ok)ui(E[cur].w,mute?'المايك مكتوم':'قسم '+E[cur].n+' · '+clock());
@@ -316,6 +356,6 @@ $('mo').onclick=async()=>{const g=++gen;meeting=true;live=true;mute=false;queue=
  if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{});
  try{const m=openMic();m.catch(()=>{});if(!cfg||Date.now()-cfgAt>25*6e4){cfg=await api({do:'live'});cfgAt=Date.now()}await m;if(g!==gen){return}t0=Date.now();to_('yasmin','رحمن فتح المكالمة هسه ويا الفريق. رحبي بيه بجملة قصيرة')}
  catch(e){if(g===gen){cfg=null;ui('ما اتصلنا',why2(e));line('er',e.message)}}};
-$('mx').onclick=()=>{gen++;meeting=live=false;talk='';hush();for(const k in S)try{S[k].ws.close()}catch(e){}S={};flush('owner');save();if(mic)mic.getTracks().forEach(t=>t.stop());mic=node=null;if(AC)AC.close().catch(()=>{});AC=null;if(wake){wake.release().catch(()=>{});wake=null}$('mr').hidden=true;$('sh').append($('sc'));document.body.style.overflow='';draw();load()};
+$('mx').onclick=()=>{gclose();gen++;meeting=live=false;talk='';hush();for(const k in S)try{S[k].ws.close()}catch(e){}S={};flush('owner');save();if(mic)mic.getTracks().forEach(t=>t.stop());mic=node=null;if(AC)AC.close().catch(()=>{});AC=null;if(wake){wake.release().catch(()=>{});wake=null}$('mr').hidden=true;$('sh').append($('sc'));document.body.style.overflow='';draw();load()};
 }
 </script></body></html>
