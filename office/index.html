@@ -247,12 +247,12 @@ au.onAuthStateChanged(u=>{if(u&&!u.isAnonymous&&u.email===OWN){$('gate').hidden=
 $('gin').onclick=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({login_hint:OWN});au.signInWithPopup(p).catch(e=>$('gm').textContent='ما كمل الدخول: '+(e.code||''))};
 setInterval(()=>{if(!document.hidden&&au.currentUser&&!meeting)load()},30000);
 /* ---------- الاجتماع ---------- */
-const VO={yasmin:[1.25,1],karam:[.7,.95],rand:[1.45,1.08],laith:[.95,1.05],saif:[.55,1.02]},TEAM=T.slice(1);
+const VO={yasmin:[1.45,1.25],karam:[.75,1.2],rand:[1.8,1.35],laith:[1.05,1.3],saif:[.5,1.25]},TEAM=T.slice(1);
 let mid='',to='all',rec=null,sound=true,turn=0;const say=t=>$('mm').textContent=t;
 const wb={};for(const[k,n]of[['all','الكل'],...TEAM.map(e=>[e.id,e.n+' · '+e.w])]){const b=el('button','',n);b.setAttribute('aria-pressed',k==='all');b.onclick=()=>{to=k;for(const z in wb)wb[z].setAttribute('aria-pressed',z===k)};$('who').append(b);wb[k]=b}
 const line=(w,t)=>{const d=el('div',w==='owner'?'me':w==='er'?'er':'');if(E[w]){const b=el('b','',E[w].w+' · '+E[w].n);b.style.color=E[w].c;d.append(b)}d.append(t);$('lg').append(d);$('lg').scrollTop=1e9;return d};
 const voices=()=>speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));if(window.speechSynthesis)speechSynthesis.onvoiceschanged=voices;
-function speak(id,t){return new Promise(ok=>{if(!sound||!window.speechSynthesis)return ok();const parts=t.match(/[^.!؟?،\n]+[.!؟?،\n]*/g)||[t],V=voices(),i=TEAM.findIndex(e=>e.id===id);let n=0;const my=turn,next=()=>{if(n>=parts.length||my!==turn||!meeting)return ok();const u=new SpeechSynthesisUtterance(parts[n++]);u.lang='ar-SA';if(V.length)u.voice=V[i%V.length];[u.pitch,u.rate]=VO[id];let d=0;const go=()=>{if(!d){d=1;clearTimeout(w);next()}};u.onend=u.onerror=go;const w=setTimeout(go,3000+u.text.length*160);speechSynthesis.speak(u)};next()})}
+function speak(id,t){return new Promise(ok=>{if(!sound||!window.speechSynthesis)return ok();const parts=t.match(/[^.!؟?\n]+[.!؟?\n]*/g)||[t],V=voices(),i=TEAM.findIndex(e=>e.id===id);let n=0;const my=turn,next=()=>{if(n>=parts.length||my!==turn||!meeting)return ok();const u=new SpeechSynthesisUtterance(parts[n++]);u.lang='ar-SA';if(V.length)u.voice=V[i%V.length];[u.pitch,u.rate]=VO[id];let d=0;const go=()=>{if(!d){d=1;clearTimeout(w);next()}};u.onend=u.onerror=go;const w=setTimeout(go,3000+u.text.length*160);speechSynthesis.speak(u)};next()})}
 /* مكالمة: نسمع ← يجاوبون ← نرجع نسمع وحدنا. اللي تناديه باسمه يرد، و«شباب» يردون كلهم، وإذا ما ناديت يكمل آخر واحد حچى */
 let live=false,mute=false,state='',lastWho='',t0=0,cut=0;
 const NM={yasmin:/ياسمين|قسم البحث/,karam:/كرم|التدقيق|المدقق/,rand:/رند|التسويق/,laith:/ليث|التطوير/,saif:/سيف|الاضافات|الإضافات/},ALL=/شباب|كلكم|الكل|جميعا|كل واحد/;
@@ -270,7 +270,7 @@ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
 function listen(){if(!live||mute||rec||busy)return;let fin='',mid_='',tm=0;const R=rec=new SR();R.lang='ar-IQ';R.interimResults=true;R.continuous=true;
  const done=()=>{clearTimeout(tm);try{R.stop()}catch(e){}};
  R.onstart=()=>{state='hear';$('mic').classList.add('on');ui('أسمعك',clock())};
- R.onresult=e=>{fin='';mid_='';for(const x of e.results)(x.isFinal?fin+=x[0].transcript+' ':mid_+=x[0].transcript);clearTimeout(tm);tm=setTimeout(done,mid_?1500:900)};
+ R.onresult=e=>{fin='';mid_='';for(const x of e.results)(x.isFinal?fin+=x[0].transcript+' ':mid_+=x[0].transcript);clearTimeout(tm);tm=setTimeout(done,mid_?1000:500)};
  R.onerror=e=>{if(/not-allowed|service-not-allowed/.test(e.error)){live=false;ui('المايك ممنوع','اسمح به من إعدادات المتصفح لهذا الموقع، وارجع اتصل.')}};
  R.onend=()=>{clearTimeout(tm);$('mic').classList.remove('on');if(rec===R)rec=null;const t=(fin+mid_).trim();if(!live||mute)return;if(t)send(t);else setTimeout(listen,350)};
  try{R.start()}catch(e){rec=null;live=false;ui('المايك وگف','اضغط المايك حتى نكمل.')}}
