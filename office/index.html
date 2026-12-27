@@ -62,7 +62,7 @@ dialog::backdrop{background:#000a}
 #mr{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;grid-template-rows:minmax(150px,36vh) auto minmax(0,1fr) auto}#mr[hidden]{display:none}
 #mr{grid-template-rows:minmax(0,1fr) auto auto}#lg{display:none!important}#mr.tx{grid-template-rows:minmax(130px,32vh) auto minmax(0,1fr) auto}#mr.tx #lg{display:flex!important}
 #cs{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:46px 16px 14px;text-align:center;background:linear-gradient(#0000,#000d);pointer-events:none}#cs b{display:block;font:400 30px/1.2 Lalezar,Cairo}#cs span{color:var(--dim)}
-#mb{grid-template-columns:1fr auto 1fr!important;justify-items:center;padding-block:16px max(20px,env(safe-area-inset-bottom))!important}#mb>*{grid-row:1}#mt,#ms,#mi{display:none!important}
+#mb{grid-template-columns:1fr auto 1fr!important;justify-items:center;padding-block:16px max(20px,env(safe-area-inset-bottom))!important}#mb>*{grid-row:1}#mt,#ms,#mi{display:none!important}#who{order:0}
 #mic{width:84px!important;height:84px!important}#mb .sd{min-width:92px;min-height:52px}#mic.on{background:var(--ok)!important;animation-name:pl!important}@keyframes pl{50%{box-shadow:0 0 0 14px #2BB67333}}#mic.mu{background:var(--hi)}#mic.mu svg{fill:var(--dim)}
 #mv{position:relative;overflow:hidden}#mv #sc{height:100%;min-height:0}#mx{position:absolute;top:max(10px,env(safe-area-inset-top));inset-inline-end:10px;z-index:3;background:#000a}
 #who{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line)}#who button{flex:none;padding:6px 14px;font-size:15px}#who button[aria-pressed=true]{background:#fff;color:#14100d;font-weight:700}
@@ -246,45 +246,71 @@ db={doc:p=>({set:d=>api({do:'put',path:p,data:d}).then(load),update:d=>api({do:'
 au.onAuthStateChanged(u=>{if(u&&!u.isAnonymous&&u.email===OWN){$('gate').hidden=true;load()}else{$('gate').hidden=false;$('gin').hidden=false;$('gm').textContent=u&&u.email?'هذا الحساب مو حساب المشرف.':'هذي الصفحة لصاحب لمّة بس.'}});
 $('gin').onclick=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({login_hint:OWN});au.signInWithPopup(p).catch(e=>$('gm').textContent='ما كمل الدخول: '+(e.code||''))};
 setInterval(()=>{if(!document.hidden&&au.currentUser&&!meeting)load()},30000);
-/* ---------- الاجتماع ---------- */
-const VO={yasmin:[1.45,1.25],karam:[.75,1.2],rand:[1.8,1.35],laith:[1.05,1.3],saif:[.5,1.25]},TEAM=T.slice(1);
-let mid='',to='all',rec=null,sound=true,turn=0;const say=t=>$('mm').textContent=t;
-const wb={};for(const[k,n]of[['all','الكل'],...TEAM.map(e=>[e.id,e.n+' · '+e.w])]){const b=el('button','',n);b.setAttribute('aria-pressed',k==='all');b.onclick=()=>{to=k;for(const z in wb)wb[z].setAttribute('aria-pressed',z===k)};$('who').append(b);wb[k]=b}
-const line=(w,t)=>{const d=el('div',w==='owner'?'me':w==='er'?'er':'');if(E[w]){const b=el('b','',E[w].w+' · '+E[w].n);b.style.color=E[w].c;d.append(b)}d.append(t);$('lg').append(d);$('lg').scrollTop=1e9;return d};
-const voices=()=>speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));if(window.speechSynthesis)speechSynthesis.onvoiceschanged=voices;
-function speak(id,t){return new Promise(ok=>{if(!sound||!window.speechSynthesis)return ok();const parts=t.match(/[^.!؟?\n]+[.!؟?\n]*/g)||[t],V=voices(),i=TEAM.findIndex(e=>e.id===id);let n=0;const my=turn,next=()=>{if(n>=parts.length||my!==turn||!meeting)return ok();const u=new SpeechSynthesisUtterance(parts[n++]);u.lang='ar-SA';if(V.length)u.voice=V[i%V.length];[u.pitch,u.rate]=VO[id];let d=0;const go=()=>{if(!d){d=1;clearTimeout(w);next()}};u.onend=u.onerror=go;const w=setTimeout(go,3000+u.text.length*160);speechSynthesis.speak(u)};next()})}
-/* مكالمة: نسمع ← يجاوبون ← نرجع نسمع وحدنا. اللي تناديه باسمه يرد، و«شباب» يردون كلهم، وإذا ما ناديت يكمل آخر واحد حچى */
-let live=false,mute=false,state='',lastWho='',t0=0,cut=0;
-const NM={yasmin:/ياسمين|قسم البحث/,karam:/كرم|التدقيق|المدقق/,rand:/رند|التسويق/,laith:/ليث|التطوير/,saif:/سيف|الاضافات|الإضافات/},ALL=/شباب|كلكم|الكل|جميعا|كل واحد/;
+/* ---------- المكالمة الحية: صوت مباشر ويا Gemini Live، جلسة لكل موظف بصوته ---------- */
+const TEAM=T.slice(1),NM={yasmin:'ياسمين',karam:'كرم',rand:'رند',laith:'ليث',saif:'سيف'};
+let mid='',live=false,mute=false,t0=0,cur='yasmin',S={},cfg=null,cfgAt=0,queue=[],AC=null,mic=null,node=null,outT=0,srcs=[],log=[],now_={},wake=null,saveT=0,gen=0;
 const ui=(a,b)=>{$('c1').textContent=a;$('c2').textContent=b||''};
-const clock=()=>{const n=Math.floor((Date.now()-t0)/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};setInterval(()=>{if(live&&state!=='talk')$('c2').textContent=clock()},1000);
-const pick=t=>{if(to!=='all')return[to];if(ALL.test(t))return TEAM.map(e=>e.id);const m=TEAM.filter(e=>NM[e.id].test(t)).map(e=>e.id);return m.length?m:[lastWho||'yasmin']};
-async function send(text){text=text.trim();if(!text||busy)return;busy=true;state='think';const my=++turn;line('owner',text);
- try{let first=text,talking=Promise.resolve(),bad=0;
-  for(const id of pick(text)){if(!live||my!==turn)break;if(state!=='talk')ui(E[id].w,'لحظة…');let r;
-   try{r=await api({do:'say',meeting:mid,emp:id,text:first})}catch(e){first='';const m=/API key|401/.test(e.message)?'المفتاح بعده ما ملصوق بـ Supabase.':/حد الاجتماعات/.test(e.message)?'خلص حد المكالمات لليوم.':E[id].w+' ما گدر يرد، جرّب مرة ثانية.';line('er',m);ui('ماكو رد',m);bad=1;if(/المفتاح|حد/.test(m)){live=false;$('mic').classList.remove('on');state='';return}continue}
-   first='';bad=0;await talking;if(!live||my!==turn)break;line(id,r.text);lastWho=id;talk=id;state='talk';ui(E[id].w,'قسم '+E[id].n+(r.left<6?'، باقي '+r.left+' رد لليوم':''));talking=speak(id,r.text)}
-  await talking;if(bad)await new Promise(z=>setTimeout(z,1800))}
- finally{busy=false;talk='';if(live&&my===turn){state='';listen()}}}
-const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-function listen(){if(!live||mute||rec||busy)return;let fin='',mid_='',tm=0;const R=rec=new SR();R.lang='ar-IQ';R.interimResults=true;R.continuous=true;
- const done=()=>{clearTimeout(tm);try{R.stop()}catch(e){}};
- R.onstart=()=>{state='hear';$('mic').classList.add('on');ui('أسمعك',clock())};
- R.onresult=e=>{fin='';mid_='';for(const x of e.results)(x.isFinal?fin+=x[0].transcript+' ':mid_+=x[0].transcript);clearTimeout(tm);tm=setTimeout(done,mid_?1000:500)};
- R.onerror=e=>{if(/not-allowed|service-not-allowed/.test(e.error)){live=false;ui('المايك ممنوع','اسمح به من إعدادات المتصفح لهذا الموقع، وارجع اتصل.')}};
- R.onend=()=>{clearTimeout(tm);$('mic').classList.remove('on');if(rec===R)rec=null;const t=(fin+mid_).trim();if(!live||mute)return;if(t)send(t);else setTimeout(listen,350)};
- try{R.start()}catch(e){rec=null;live=false;ui('المايك وگف','اضغط المايك حتى نكمل.')}}
-const unlock=()=>{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}};
-/* زر المايك: وهم يحچون = قاطعهم، وغير وقت = كتم */
-$('mic').onclick=()=>{if(!live){unlock();live=true;mute=false;$('mic').classList.remove('mu');listen();return}
- if(state==='talk'){turn++;speechSynthesis.cancel();talk='';busy=false;state='';setTimeout(listen,250);return}
- mute=!mute;$('mic').classList.toggle('mu',mute);if(mute){if(rec)rec.abort();ui('المايك مكتوم','اضغط حتى ترجع تحچي')}else{ui('أسمعك',clock());setTimeout(listen,200)}};
+const clock=()=>{const n=Math.floor((Date.now()-t0)/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};
+const wb={};for(const[k,n]of[['all','الكل'],...TEAM.map(e=>[e.id,e.w+' · '+e.n])]){const b=el('button','',n);b.setAttribute('aria-pressed','false');b.onclick=()=>{if(!live)return;hush();if(k==='all')all('رحمن يريد يسمع منكم كلكم');else to_(k,'رحمن اختارك تحچي وياه')};$('who').append(b);wb[k]=b}
+const mark=()=>{for(const k in wb)wb[k].setAttribute('aria-pressed',queue.length?k==='all':k===cur)};
+const line=(w,t)=>{const d=el('div',w==='owner'?'me':w==='er'?'er':'');if(E[w]){const b=el('b','',E[w].w+' · '+E[w].n);b.style.color=E[w].c;d.append(b)}d.append(t);$('lg').append(d);$('lg').scrollTop=1e9};
+const save=()=>{clearTimeout(saveT);if(log.length)api({do:'log',meeting:mid,at:t0,log}).catch(()=>{})};
+const flush=w=>{const t=(now_[w]||'').trim();now_[w]='';if(!t)return;log.push({who:w,text:t,at:Date.now()});line(w,t);clearTimeout(saveT);saveT=setTimeout(save,5000)};
+/* الصوت الطالع */
+const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+function play(d){const r=atob(d),n=r.length>>1,b=AC.createBuffer(1,n,24000),c=b.getChannelData(0);for(let i=0;i<n;i++){let v=r.charCodeAt(2*i)|r.charCodeAt(2*i+1)<<8;c[i]=(v>32767?v-65536:v)/32768}
+ const s=AC.createBufferSource();s.buffer=b;s.connect(AC.destination);outT=Math.max(outT,AC.currentTime+.04);s.start(outT);outT+=b.duration;srcs.push(s);s.onended=()=>{srcs=srcs.filter(x=>x!==s)}}
+const hush=()=>{for(const s of srcs){s.onended=null;try{s.stop()}catch(e){}}srcs=[];outT=0;queue=[];const s=S[cur];if(s&&s.busy)s.drop=true};
+const speaking=()=>AC&&srcs.length>0&&outT>AC.currentTime;
+/* الصوت الداخل: 16 ألف عينة بالثانية */
+const WK=`registerProcessor('m',class extends AudioWorkletProcessor{constructor(){super();this.r=sampleRate/16000;this.p=0;this.a=0;this.c=0;this.o=new Int16Array(640);this.n=0}process(i){const x=i[0][0];if(x)for(const v of x){this.a+=v;this.c++;this.p++;if(this.p>=this.r){this.p-=this.r;const s=Math.max(-1,Math.min(1,this.a/this.c));this.a=this.c=0;this.o[this.n++]=s*32767;if(this.n===640){this.port.postMessage(this.o.slice().buffer);this.n=0}}}return true}})`;
+async function openMic(){mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
+ const u=URL.createObjectURL(new Blob([WK],{type:'text/javascript'}));await AC.audioWorklet.addModule(u);URL.revokeObjectURL(u);
+ node=new AudioWorkletNode(AC,'m',{numberOfOutputs:0});AC.createMediaStreamSource(mic).connect(node);
+ node.port.onmessage=e=>{const s=S[cur];if(live&&!mute&&s&&s.ok&&s.ws.readyState===1)s.ws.send(JSON.stringify({realtimeInput:{audio:{data:b64(new Uint8Array(e.data)),mimeType:'audio/pcm;rate=16000'}}}))}}
+const TOOLS=[{functionDeclarations:[
+ {name:'handover',description:'يحوّل المكالمة لزميل ثاني لما رحمن يناديه أو يسأل عن شغله. لا تحچي شي قبله ولا بعده.',parameters:{type:'OBJECT',properties:{to:{type:'STRING',enum:[...TEAM.map(e=>e.id),'all']},said:{type:'STRING',description:'كلام رحمن بالضبط'}},required:['to','said']}},
+ {name:'task',description:'يسجل شغل طلبه رحمن حتى المدير كلود يوزعه بالدوام الجاي',parameters:{type:'OBJECT',properties:{title:{type:'STRING'},details:{type:'STRING'}},required:['title','details']}}]}];
+/* جلسة موظف */
+function join(id,handle){const old=S[id];if(old&&!handle&&old.ws.readyState<2)return old.wait;
+ const e=cfg.emps[id],g=gen,s=S[id]={ok:false,busy:false,drop:false,h:handle,tries:old?old.tries:0};
+ s.wait=new Promise((ok,no)=>{const ws=s.ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token='+encodeURIComponent(cfg.token));
+  const tm=setTimeout(()=>{no(Error('الاتصال تأخر'));ws.close()},12000);
+  ws.onopen=()=>ws.send(JSON.stringify({setup:{model:cfg.model,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:e.voice}}}},systemInstruction:{parts:[{text:e.system}]},tools:TOOLS,realtimeInputConfig:{automaticActivityDetection:{silenceDurationMs:500}},inputAudioTranscription:{},outputAudioTranscription:{},contextWindowCompression:{slidingWindow:{}},sessionResumption:handle?{handle}:{}}}));
+  let ch=Promise.resolve();ws.onmessage=m=>{ch=ch.then(async()=>{const j=JSON.parse(typeof m.data==='string'?m.data:await m.data.text());if(j.setupComplete){clearTimeout(tm);s.ok=true;s.tries=0;ok(s)}if(g===gen)got(id,s,j)}).catch(x=>console.log('live',x))};
+  ws.onclose=c=>{clearTimeout(tm);const was=s.ok;s.ok=false;console.log('live close',id,c.code,c.reason);no(Error(c.code+' '+c.reason));if(g!==gen||!live||S[id]!==s||!was)return;delete S[id];if(id===cur&&s.tries<3){const n=s.tries+1;join(id,s.h).then(z=>z.tries=n).catch(()=>ui('انقطع الخط','اضغط على اسم أي موظف حتى نرجع.'))}}});
+ s.wait.catch(()=>{});return s.wait}
+const tell=(s,text)=>{s.drop=false;s.busy=true;s.ws.send(JSON.stringify({realtimeInput:{text}}))};
+function got(id,s,j){
+ if(j.sessionResumptionUpdate&&j.sessionResumptionUpdate.resumable)s.h=j.sessionResumptionUpdate.newHandle;
+ const c=j.serverContent;if(c){
+  if(c.inputTranscription&&id===cur&&c.inputTranscription.text){now_.owner=(now_.owner||'')+c.inputTranscription.text}
+  if(c.interrupted){if(id===cur)hush();s.drop=false;flush(id)}
+  if(c.modelTurn)for(const p of c.modelTurn.parts||[])if(p.inlineData&&id===cur&&!s.drop){if(!s.busy||now_.owner)flush('owner');s.busy=true;play(p.inlineData.data)}
+  if(c.outputTranscription&&id===cur&&!s.drop&&c.outputTranscription.text)now_[id]=(now_[id]||'')+c.outputTranscription.text;
+  if(c.turnComplete){s.busy=false;s.drop=false;flush(id)}}
+ if(j.toolCall)for(const f of j.toolCall.functionCalls||[]){const a=f.args||{};let r='تم';
+  if(f.name==='task'){const t=String(a.title||'').slice(0,120);add({emp:'claude',title:t,brief:'من المكالمة ويا '+NM[id]+': '+String(a.details||'')}).catch(()=>{});line('er','انسجل للمدير: '+t)}
+  s.ws.send(JSON.stringify({toolResponse:{functionResponses:[{id:f.id,name:f.name,response:{result:r,...(f.name==='handover'?{scheduling:'SILENT'}:{})}}]}}));
+  if(f.name==='handover'&&id===cur){flush('owner');now_[id]='';const said=String(a.said||'');hush();if(a.to==='all')all(said);else if(E[a.to]&&a.to!==id)to_(a.to,'رحمن گال: '+said)}}}
+async function to_(id,why){cur=id;mark();const g=gen;ui(E[id].w,'قسم '+E[id].n);
+ try{const s=await join(id);if(g!==gen||cur!==id)return;const ctx=log.slice(-8).map(m=>(m.who==='owner'?'رحمن':NM[m.who])+': '+m.text).join('\n');tell(s,(ctx?'[آخر كلام بالمكالمة]\n'+ctx+'\n':'')+'['+why+'. دورك هسه، رد عليه مباشرة بصوتك.]')}
+ catch(e){if(g===gen){ui(E[id].w+' ما رد',why2(e));line('er',E[id].w+' ما رد: '+e.message);queue=[]}}}
+function all(said){queue=TEAM.map(e=>e.id);const f=queue.shift();queue.said='رحمن گال للكل: '+said+'. رد عن نفسك بس وبجملة وحدة';to_(f,queue.said)}
+const why2=e=>/NOKEY/.test(e.message)?'مفتاح Google بعده ما انحفظ.':/NotAllowed|Permission/.test(e.name+e.message)?'اسمح للمايك من إعدادات المتصفح لهذا الموقع.':/quota|429|1011/i.test(e.message)?'خلص حد Google المجاني، جرّب بعد شوية.':'جرّب مرة ثانية.';
+/* دورة الشاشة: منو يحچي هسه، ومنو بعده بالدور */
+setInterval(()=>{if(!live||!AC)return;const sp=speaking(),s=S[cur];talk=sp?cur:'';$('mic').classList.toggle('on',!mute&&!sp&&!!(s&&s.ok));
+ if(s&&s.ok)ui(E[cur].w,mute?'المايك مكتوم':'قسم '+E[cur].n+' · '+clock());
+ if(!sp&&queue.length&&s&&s.ok&&!s.busy){const w=queue.said,n=queue.shift(),q=queue;q.said=w;to_(n,w)}else mark()},250);
+$('mic').onclick=()=>{if(!live)return;if(speaking()){hush();return}mute=!mute;$('mic').classList.toggle('mu',mute);$('mic').setAttribute('aria-pressed',mute);const s=S[cur];if(mute&&s&&s.ok)s.ws.send(JSON.stringify({realtimeInput:{audioStreamEnd:true}}))};
 $('txb').onclick=()=>{const o=$('mr').classList.toggle('tx');$('txb').setAttribute('aria-pressed',o);$('txb').textContent=o?'إخفاء الكلام':'اعرض الكلام'};
 $('hang').onclick=()=>$('mx').onclick();
-let wake=null;
-$('mo').onclick=()=>{meeting=true;live=true;mute=false;state='';lastWho='';t0=Date.now();mid='m'+t0.toString(36);$('lg').replaceChildren();$('mic').classList.remove('mu');$('mr').hidden=false;$('mv').prepend($('sc'));document.body.style.overflow='hidden';draw();
- if(!SR){live=false;ui('المتصفح ما يدعم المكالمة','افتحها من Safari أو Chrome.');return}
- unlock();ui('نتصل…','');listen();if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})};
-$('mx').onclick=()=>{meeting=live=false;busy=false;state='';if(wake){wake.release().catch(()=>{});wake=null}turn++;talk='';if(rec)rec.abort();if(window.speechSynthesis)speechSynthesis.cancel();$('mr').hidden=true;$('sh').append($('sc'));document.body.style.overflow='';draw();load()};
+$('mo').onclick=async()=>{const g=++gen;meeting=true;live=true;mute=false;queue=[];log=[];now_={};S={};cur='yasmin';t0=Date.now();mid='m'+t0.toString(36);$('lg').replaceChildren();$('mic').classList.remove('mu');$('mr').hidden=false;$('mv').prepend($('sc'));document.body.style.overflow='hidden';draw();mark();ui('يرن…','');
+ try{if(navigator.audioSession)navigator.audioSession.type='play-and-record'}catch(e){}
+ AC=new(window.AudioContext||window.webkitAudioContext)();AC.resume();
+ if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{});
+ try{const m=openMic();m.catch(()=>{});if(!cfg||Date.now()-cfgAt>25*6e4){cfg=await api({do:'live'});cfgAt=Date.now()}await m;if(g!==gen){return}t0=Date.now();to_('yasmin','رحمن فتح المكالمة هسه ويا الفريق. رحبي بيه بجملة قصيرة')}
+ catch(e){if(g===gen){cfg=null;ui('ما اتصلنا',why2(e));line('er',e.message)}}};
+$('mx').onclick=()=>{gen++;meeting=live=false;talk='';hush();for(const k in S)try{S[k].ws.close()}catch(e){}S={};flush('owner');save();if(mic)mic.getTracks().forEach(t=>t.stop());mic=node=null;if(AC)AC.close().catch(()=>{});AC=null;if(wake){wake.release().catch(()=>{});wake=null}$('mr').hidden=true;$('sh').append($('sc'));document.body.style.overflow='';draw();load()};
 }
 </script></body></html>
