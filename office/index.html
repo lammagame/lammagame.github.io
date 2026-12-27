@@ -255,7 +255,7 @@ const wb={};for(const[k,n]of[['all','الكل'],...TEAM.map(e=>[e.id,e.w+' · '+
 const mark=()=>{for(const k in wb)wb[k].setAttribute('aria-pressed',queue.length?k==='all':k===cur)};
 const line=(w,t)=>{const d=el('div',w==='owner'?'me':w==='er'?'er':'');if(E[w]){const b=el('b','',E[w].w+' · '+E[w].n);b.style.color=E[w].c;d.append(b)}d.append(t);$('lg').append(d);$('lg').scrollTop=1e9};
 const save=()=>{clearTimeout(saveT);if(log.length)api({do:'log',meeting:mid,at:t0,log}).catch(()=>{})};
-const flush=w=>{const t=(now_[w]||'').trim();now_[w]='';if(!t)return;log.push({who:w,text:t,at:Date.now()});line(w,t);clearTimeout(saveT);saveT=setTimeout(save,5000)};
+const flush=w=>{const t=(now_[w]||'').replace(/<[^>]*>?|\{[^}]*\}|no speech>?/gi,'').trim();now_[w]='';if(!/[\u0600-\u06FF]/.test(t))return;log.push({who:w,text:t,at:Date.now()});line(w,t);clearTimeout(saveT);saveT=setTimeout(save,5000)};
 /* الصوت الطالع */
 const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
 function play(d){const r=atob(d),n=r.length>>1,b=AC.createBuffer(1,n,24000),c=b.getChannelData(0);for(let i=0;i<n;i++){let v=r.charCodeAt(2*i)|r.charCodeAt(2*i+1)<<8;c[i]=(v>32767?v-65536:v)/32768}
@@ -267,40 +267,44 @@ const WK=`registerProcessor('m',class extends AudioWorkletProcessor{constructor(
 async function openMic(){mic=await navigator.mediaDevices.getUserMedia({audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:true,channelCount:1}});
  const u=URL.createObjectURL(new Blob([WK],{type:'text/javascript'}));await AC.audioWorklet.addModule(u);URL.revokeObjectURL(u);
  node=new AudioWorkletNode(AC,'m',{numberOfOutputs:0});AC.createMediaStreamSource(mic).connect(node);
- node.port.onmessage=e=>{const s=S[cur];if(live&&!mute&&s&&s.ok&&s.ws.readyState===1)s.ws.send(JSON.stringify({realtimeInput:{audio:{data:b64(new Uint8Array(e.data)),mimeType:'audio/pcm;rate=16000'}}}))}}
+ node.port.onmessage=e=>{gate(e.data);const s=S[cur];if(live&&!mute&&s&&s.ok&&s.ws.readyState===1)s.ws.send(JSON.stringify({realtimeInput:{audio:{data:b64(new Uint8Array(e.data)),mimeType:'audio/pcm;rate=16000'}}}))}}
+/* وهم يحچون ما ندز إلا إذا رحمن حچى بصوت واضح، حتى ما يسمعون نفسهم ولا الضوضاء */
+let loud=0,openT=0;function gate(buf){const a=new Int16Array(buf);let p=0;for(const v of a)p+=v*v;const l=Math.sqrt(p/a.length)/32768,sp=AC&&(speaking()||AC.currentTime<outT+.25);
+ if(!sp){loud=0;return}loud=l>.05?loud+1:0;if(loud>=4)openT=performance.now()+700;if(performance.now()>openT)a.fill(0)}
 const TOOLS=[{functionDeclarations:[
  {name:'handover',description:'يحوّل المكالمة لزميل ثاني لما رحمن يناديه أو يسأل عن شغله. لا تحچي شي قبله ولا بعده.',parameters:{type:'OBJECT',properties:{to:{type:'STRING',enum:[...TEAM.map(e=>e.id),'all']},said:{type:'STRING',description:'كلام رحمن بالضبط'}},required:['to','said']}},
  {name:'task',description:'يسجل شغل طلبه رحمن حتى المدير كلود يوزعه بالدوام الجاي',parameters:{type:'OBJECT',properties:{title:{type:'STRING'},details:{type:'STRING'}},required:['title','details']}}]}];
+const RULE='التحويل: أنت ترد بس عن نفسك وما تمثل كلام زميل. إذا رحمن نادى زميل باسمه أو سأل عن شغل قسم ثاني استعمل الأداة handover. إذا سلّم أو سأل الكل (شباب، كلكم) استعمل handover ويا to=all. لما توصلك رسالة بين قوسين مربعين معناها الدور صار إلك: رد بصوتك مباشرة وممنوع handover. إذا الصوت ضوضاء أو مو مفهوم، گول بس: ما سمعتك زين.';
 /* جلسة موظف */
 function join(id,handle){const old=S[id];if(old&&!handle&&old.ws.readyState<2)return old.wait;
  const e=cfg.emps[id],g=gen,s=S[id]={ok:false,busy:false,drop:false,h:handle,tries:old?old.tries:0};
  s.wait=new Promise((ok,no)=>{const ws=s.ws=new WebSocket('wss://generativelanguage.googleapis.com/ws/google.ai.generativelanguage.v1beta.GenerativeService.BidiGenerateContentConstrained?access_token='+encodeURIComponent(cfg.token));
   const tm=setTimeout(()=>{no(Error('الاتصال تأخر'));ws.close()},12000);
-  ws.onopen=()=>ws.send(JSON.stringify({setup:{model:cfg.model,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:e.voice}}}},systemInstruction:{parts:[{text:e.system}]},tools:TOOLS,realtimeInputConfig:{automaticActivityDetection:{silenceDurationMs:500}},inputAudioTranscription:{},outputAudioTranscription:{},contextWindowCompression:{slidingWindow:{}},sessionResumption:handle?{handle}:{}}}));
+  ws.onopen=()=>ws.send(JSON.stringify({setup:{model:cfg.model,generationConfig:{responseModalities:['AUDIO'],speechConfig:{voiceConfig:{prebuiltVoiceConfig:{voiceName:e.voice}}}},systemInstruction:{parts:[{text:e.system.replace(/^التحويل:.*$/m,RULE)}]},tools:TOOLS,realtimeInputConfig:{automaticActivityDetection:{startOfSpeechSensitivity:'START_SENSITIVITY_LOW',prefixPaddingMs:200,silenceDurationMs:600}},inputAudioTranscription:{},outputAudioTranscription:{},contextWindowCompression:{slidingWindow:{}},sessionResumption:handle?{handle}:{}}}));
   let ch=Promise.resolve();ws.onmessage=m=>{ch=ch.then(async()=>{const j=JSON.parse(typeof m.data==='string'?m.data:await m.data.text());if(j.setupComplete){clearTimeout(tm);s.ok=true;s.tries=0;ok(s)}if(g===gen)got(id,s,j)}).catch(x=>console.log('live',x))};
   ws.onclose=c=>{clearTimeout(tm);const was=s.ok;s.ok=false;console.log('live close',id,c.code,c.reason);no(Error(c.code+' '+c.reason));if(g!==gen||!live||S[id]!==s||!was)return;delete S[id];if(id===cur&&s.tries<3){const n=s.tries+1;join(id,s.h).then(z=>z.tries=n).catch(()=>ui('انقطع الخط','اضغط على اسم أي موظف حتى نرجع.'))}}});
  s.wait.catch(()=>{});return s.wait}
-const tell=(s,text)=>{s.drop=false;s.busy=true;s.ws.send(JSON.stringify({realtimeInput:{text}}))};
+const tell=(s,text)=>{s.drop=false;s.busy=s.told=true;s.at=Date.now();s.ws.send(JSON.stringify({realtimeInput:{text}}))};
 function got(id,s,j){
  if(j.sessionResumptionUpdate&&j.sessionResumptionUpdate.resumable)s.h=j.sessionResumptionUpdate.newHandle;
  const c=j.serverContent;if(c){
   if(c.inputTranscription&&id===cur&&c.inputTranscription.text){now_.owner=(now_.owner||'')+c.inputTranscription.text}
   if(c.interrupted){if(id===cur)hush();s.drop=false;flush(id)}
-  if(c.modelTurn)for(const p of c.modelTurn.parts||[])if(p.inlineData&&id===cur&&!s.drop){if(!s.busy||now_.owner)flush('owner');s.busy=true;play(p.inlineData.data)}
+  if(c.modelTurn)for(const p of c.modelTurn.parts||[])if(p.inlineData&&id===cur&&!s.drop){if(!s.busy||now_.owner)flush('owner');s.busy=true;s.heard=true;s.at=Date.now();play(p.inlineData.data)}
   if(c.outputTranscription&&id===cur&&!s.drop&&c.outputTranscription.text)now_[id]=(now_[id]||'')+c.outputTranscription.text;
-  if(c.turnComplete){s.busy=false;s.drop=false;flush(id)}}
- if(j.toolCall)for(const f of j.toolCall.functionCalls||[]){const a=f.args||{};let r='تم';
+  if(c.turnComplete){if(!s.told||s.heard)s.busy=s.told=false;s.heard=s.drop=false;flush(id)}}
+ if(j.toolCall)for(const f of j.toolCall.functionCalls||[]){const a=f.args||{};let r='تم';const no=f.name==='handover'&&(s.told||id!==cur);if(no)r='لا تحوّل. الدور إلك، رد عن نفسك هسه بجملة';
   if(f.name==='task'){const t=String(a.title||'').slice(0,120);add({emp:'claude',title:t,brief:'من المكالمة ويا '+NM[id]+': '+String(a.details||'')}).catch(()=>{});line('er','انسجل للمدير: '+t)}
-  s.ws.send(JSON.stringify({toolResponse:{functionResponses:[{id:f.id,name:f.name,response:{result:r,...(f.name==='handover'?{scheduling:'SILENT'}:{})}}]}}));
-  if(f.name==='handover'&&id===cur){flush('owner');now_[id]='';const said=String(a.said||'');hush();if(a.to==='all')all(said);else if(E[a.to]&&a.to!==id)to_(a.to,'رحمن گال: '+said)}}}
+  s.ws.send(JSON.stringify({toolResponse:{functionResponses:[{id:f.id,name:f.name,response:{result:r,...(f.name==='handover'&&!no?{scheduling:'SILENT'}:{})}}]}}));
+  if(f.name==='handover'&&!no){flush('owner');now_[id]='';const said=String(a.said||'');hush();if(a.to==='all')all(said);else if(E[a.to]&&a.to!==id)to_(a.to,'رحمن گال: '+said)}}}
 async function to_(id,why){cur=id;mark();const g=gen;ui(E[id].w,'قسم '+E[id].n);
  try{const s=await join(id);if(g!==gen||cur!==id)return;const ctx=log.slice(-8).map(m=>(m.who==='owner'?'رحمن':NM[m.who])+': '+m.text).join('\n');tell(s,(ctx?'[آخر كلام بالمكالمة]\n'+ctx+'\n':'')+'['+why+'. دورك هسه، رد عليه مباشرة بصوتك.]')}
  catch(e){if(g===gen){ui(E[id].w+' ما رد',why2(e));line('er',E[id].w+' ما رد: '+e.message);queue=[]}}}
-function all(said){queue=TEAM.map(e=>e.id);const f=queue.shift();queue.said='رحمن گال للكل: '+said+'. رد عن نفسك بس وبجملة وحدة';to_(f,queue.said)}
+function all(said){queue=TEAM.map(e=>e.id);const f=queue.shift();queue.said='رحمن يحچي ويا الكل وگال: «'+said+'». رد إنت عن نفسك بجملة وحدة قصيرة';to_(f,queue.said)}
 function ready_(){api({do:'live'}).then(c=>{cfg=c;cfgAt=Date.now()}).catch(()=>{})}
 const why2=e=>/NOKEY/.test(e.message)?'مفتاح Google بعده ما انحفظ.':/NotAllowed|Permission/.test(e.name+e.message)?'اسمح للمايك من إعدادات المتصفح لهذا الموقع.':/quota|429|1011/i.test(e.message)?'خلص حد Google المجاني، جرّب بعد شوية.':'جرّب مرة ثانية.';
 /* دورة الشاشة: منو يحچي هسه، ومنو بعده بالدور */
-setInterval(()=>{if(!live||!AC)return;const sp=speaking(),s=S[cur];talk=sp?cur:'';$('mic').classList.toggle('on',!mute&&!sp&&!!(s&&s.ok));
+setInterval(()=>{if(!live||!AC)return;const sp=speaking(),s=S[cur];if(s&&s.busy&&!sp&&Date.now()-s.at>7000)s.busy=s.told=false;talk=sp?cur:'';$('mic').classList.toggle('on',!mute&&!sp&&!!(s&&s.ok));
  if(s&&s.ok)ui(E[cur].w,mute?'المايك مكتوم':'قسم '+E[cur].n+' · '+clock());
  if(!sp&&queue.length&&s&&s.ok&&!s.busy){const w=queue.said,n=queue.shift(),q=queue;q.said=w;to_(n,w)}else mark()},250);
 $('mic').onclick=()=>{if(!live)return;if(speaking()){hush();return}mute=!mute;$('mic').classList.toggle('mu',mute);$('mic').setAttribute('aria-pressed',mute);const s=S[cur];if(mute&&s&&s.ok)s.ws.send(JSON.stringify({realtimeInput:{audioStreamEnd:true}}))};
