@@ -243,7 +243,7 @@ function show(d){tasks=Object.entries(d).filter(([p])=>p.startsWith('tasks/')).m
  if(g){const f=+g.followers||0,t=+g.target||1,n=Math.max(1,Math.ceil((new Date(g.deadline+'T23:59')-Date.now())/864e5)),N=x=>x.toLocaleString('en');$('goal').hidden=false;$('g1').textContent=N(f)+' من '+N(t);$('g2').textContent='متابع إنستغرام';$('gb').firstChild.style.width=Math.min(100,f/t*100)+'%';$('gt').textContent=f>=t?'وصلنا الهدف':`آخر رقم مسجل بتاريخ ${g.date}. الباقي ${N(t-f)} خلال ${n} يوم، يعني ${N(Math.ceil((t-f)/n))} باليوم.`}}
 let last='';const load=async()=>{try{const d=(await api({do:'list'})).docs,k=JSON.stringify(d);if(k!==last){last=k;show(d)}}catch(e){$('st').textContent=e.message}};
 db={doc:p=>({set:d=>api({do:'put',path:p,data:d}).then(load),update:d=>api({do:'put',path:p,data:d}).then(load)})};
-au.onAuthStateChanged(u=>{if(u&&!u.isAnonymous&&u.email===OWN){$('gate').hidden=true;load()}else{$('gate').hidden=false;$('gin').hidden=false;$('gm').textContent=u&&u.email?'هذا الحساب مو حساب المشرف.':'هذي الصفحة لصاحب لمّة بس.'}});
+au.onAuthStateChanged(u=>{if(u&&!u.isAnonymous&&u.email===OWN){$('gate').hidden=true;load();ready_()}else{$('gate').hidden=false;$('gin').hidden=false;$('gm').textContent=u&&u.email?'هذا الحساب مو حساب المشرف.':'هذي الصفحة لصاحب لمّة بس.'}});
 $('gin').onclick=()=>{const p=new firebase.auth.GoogleAuthProvider();p.setCustomParameters({login_hint:OWN});au.signInWithPopup(p).catch(e=>$('gm').textContent='ما كمل الدخول: '+(e.code||''))};
 setInterval(()=>{if(!document.hidden&&au.currentUser&&!meeting)load()},30000);
 /* ---------- المكالمة الحية: صوت مباشر ويا Gemini Live، جلسة لكل موظف بصوته ---------- */
@@ -297,6 +297,7 @@ async function to_(id,why){cur=id;mark();const g=gen;ui(E[id].w,'قسم '+E[id].
  try{const s=await join(id);if(g!==gen||cur!==id)return;const ctx=log.slice(-8).map(m=>(m.who==='owner'?'رحمن':NM[m.who])+': '+m.text).join('\n');tell(s,(ctx?'[آخر كلام بالمكالمة]\n'+ctx+'\n':'')+'['+why+'. دورك هسه، رد عليه مباشرة بصوتك.]')}
  catch(e){if(g===gen){ui(E[id].w+' ما رد',why2(e));line('er',E[id].w+' ما رد: '+e.message);queue=[]}}}
 function all(said){queue=TEAM.map(e=>e.id);const f=queue.shift();queue.said='رحمن گال للكل: '+said+'. رد عن نفسك بس وبجملة وحدة';to_(f,queue.said)}
+function ready_(){api({do:'live'}).then(c=>{cfg=c;cfgAt=Date.now()}).catch(()=>{})}
 const why2=e=>/NOKEY/.test(e.message)?'مفتاح Google بعده ما انحفظ.':/NotAllowed|Permission/.test(e.name+e.message)?'اسمح للمايك من إعدادات المتصفح لهذا الموقع.':/quota|429|1011/i.test(e.message)?'خلص حد Google المجاني، جرّب بعد شوية.':'جرّب مرة ثانية.';
 /* دورة الشاشة: منو يحچي هسه، ومنو بعده بالدور */
 setInterval(()=>{if(!live||!AC)return;const sp=speaking(),s=S[cur];talk=sp?cur:'';$('mic').classList.toggle('on',!mute&&!sp&&!!(s&&s.ok));
