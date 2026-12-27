@@ -60,6 +60,10 @@ dialog::backdrop{background:#000a}
 <style>
 #meet{background:var(--or);color:#160800}#meet .w{padding-block:22px;display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;justify-content:space-between}#meet h2{font-size:28px}#meet p{margin:0}#meet button{background:#160800;color:#fff;font-weight:700;min-height:52px;padding-inline:26px}
 #mr{position:fixed;inset:0;z-index:30;background:var(--bg);display:grid;grid-template-rows:minmax(150px,36vh) auto minmax(0,1fr) auto}#mr[hidden]{display:none}
+#mr{grid-template-rows:minmax(0,1fr) auto auto}#lg{display:none!important}#mr.tx{grid-template-rows:minmax(130px,32vh) auto minmax(0,1fr) auto}#mr.tx #lg{display:flex!important}
+#cs{position:absolute;inset-inline:0;bottom:0;z-index:2;padding:46px 16px 14px;text-align:center;background:linear-gradient(#0000,#000d);pointer-events:none}#cs b{display:block;font:400 30px/1.2 Lalezar,Cairo}#cs span{color:var(--dim)}
+#mb{grid-template-columns:1fr auto 1fr!important;justify-items:center;padding-block:16px max(20px,env(safe-area-inset-bottom))!important}#mb>*{grid-row:1}#mt,#ms,#mi{display:none!important}
+#mic{width:84px!important;height:84px!important}#mb .sd{min-width:92px;min-height:52px}#mic.on{background:var(--ok)!important;animation-name:pl!important}@keyframes pl{50%{box-shadow:0 0 0 14px #2BB67333}}#mic.mu{background:var(--hi)}#mic.mu svg{fill:var(--dim)}
 #mv{position:relative;overflow:hidden}#mv #sc{height:100%;min-height:0}#mx{position:absolute;top:max(10px,env(safe-area-inset-top));inset-inline-end:10px;z-index:3;background:#000a}
 #who{display:flex;gap:8px;overflow-x:auto;padding:10px 12px;border-bottom:1px solid var(--line)}#who button{flex:none;padding:6px 14px;font-size:15px}#who button[aria-pressed=true]{background:#fff;color:#14100d;font-weight:700}
 #lg{overflow:auto;padding:14px 16px;display:flex;flex-direction:column;gap:10px}#lg div{max-width:86%;border-radius:16px;padding:9px 14px;background:var(--up);align-self:flex-end;overflow-wrap:anywhere;white-space:pre-wrap}#lg div.me{align-self:flex-start;background:var(--hi)}#lg b{display:block;font-size:14px}#lg .er{color:var(--dim);background:none}
@@ -67,13 +71,13 @@ dialog::backdrop{background:#000a}
 #mic{width:64px;height:64px;border-radius:50%;padding:0;background:var(--or);display:grid;place-items:center}#mic svg{width:28px;fill:#160800}#mic.on{background:#E5232D;animation:pu 1.1s infinite}#mic.on svg{fill:#fff}@keyframes pu{50%{box-shadow:0 0 0 12px #E5232D33}}
 #mi{grid-column:1/4;color:var(--dim);font-size:14px;display:flex;justify-content:space-between;gap:10px;align-items:center}#mi button{min-height:36px;padding:4px 12px;font-size:14px}
 </style>
-<div id="meet"><div class="w"><div><h2>غرفة الاجتماعات</h2><p>احچي بالمايك، ويجاوبك الموظفين بصوتهم.</p></div><button id="mo">ابدأ اجتماع</button></div></div>
+<div id="meet"><div class="w"><div><h2>غرفة الاجتماعات</h2><p>مكالمة مباشرة ويا الموظفين.</p></div><button id="mo">اتصل بيهم</button></div></div>
 <section id="cmd" class="w"><label for="ord">انطي أمر للمدير</label>
 <textarea id="ord" placeholder="مثلاً: جهّزوا فقرة جديدة عن الأهرامات، ووياها سكربت ريل"></textarea>
 <div class="row"><button class="go" id="send">دزه للمدير</button><span id="msg">يوصل لكلود، ويوزّعه على الأقسام بمراجعته الجاية.</span></div></section>
 <section id="team"><div class="w"><h2>الأقسام</h2><div id="ls"></div></div></section>
-<div id="mr" hidden role="dialog" aria-label="غرفة الاجتماعات"><div id="mv"><button id="mx">إنهاء الاجتماع</button></div><div id="who"></div><div id="lg" aria-live="polite"></div>
-<div id="mb"><button id="mic" aria-label="المايك"><svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6.5-3.5a6.5 6.5 0 0 1-13 0h-2a8.5 8.5 0 0 0 7.5 8.4V23h2v-3.1a8.5 8.5 0 0 0 7.5-8.4Z"/></svg></button><textarea id="mt" aria-label="اكتب كلامك" placeholder="أو اكتب هنا"></textarea><button class="go" id="ms">إرسال</button><div id="mi"><span id="mm">اضغط المايك واحچي</span><button id="vo" aria-pressed="true">الصوت شغّال</button></div></div></div>
+<div id="mr" hidden role="dialog" aria-label="غرفة الاجتماعات"><div id="mv"><button id="mx" hidden></button><div id="cs" aria-live="polite"><b id="c1"></b><span id="c2"></span></div></div><div id="who"></div><div id="lg" aria-live="polite"></div>
+<div id="mb"><button class="sd" id="txb" aria-pressed="false">اعرض الكلام</button><button id="mic" aria-label="المايك"><svg viewBox="0 0 24 24"><path d="M12 15a3.5 3.5 0 0 0 3.5-3.5v-6a3.5 3.5 0 0 0-7 0v6A3.5 3.5 0 0 0 12 15Zm6.5-3.5a6.5 6.5 0 0 1-13 0h-2a8.5 8.5 0 0 0 7.5 8.4V23h2v-3.1a8.5 8.5 0 0 0 7.5-8.4Z"/></svg></button><textarea id="mt" aria-label="اكتب كلامك" placeholder="أو اكتب هنا"></textarea><button class="sd" id="hang" style="background:#E5232D;font-weight:700">إنهاء</button><button class="go" id="ms">إرسال</button><div id="mi"><span id="mm">اضغط المايك واحچي</span><button id="vo" aria-pressed="true">الصوت شغّال</button></div></div></div>
 <dialog id="dg" aria-labelledby="dn"><div class="in"><div class="top"><div><h2 id="dn"></h2><p id="dr"></p></div><button id="cl">إغلاق</button></div>
 <div id="one"><textarea id="ot" aria-label="مهمة لهذا القسم" placeholder="اكتب مهمة لهذا القسم"></textarea><div class="row"><button class="go" id="os">كلّفه بيها</button><span id="om"></span></div></div>
 <div id="tk"></div></div></dialog>
@@ -249,21 +253,38 @@ const wb={};for(const[k,n]of[['all','الكل'],...TEAM.map(e=>[e.id,e.n+' · '+
 const line=(w,t)=>{const d=el('div',w==='owner'?'me':w==='er'?'er':'');if(E[w]){const b=el('b','',E[w].w+' · '+E[w].n);b.style.color=E[w].c;d.append(b)}d.append(t);$('lg').append(d);$('lg').scrollTop=1e9;return d};
 const voices=()=>speechSynthesis.getVoices().filter(v=>/^ar/i.test(v.lang));if(window.speechSynthesis)speechSynthesis.onvoiceschanged=voices;
 function speak(id,t){return new Promise(ok=>{if(!sound||!window.speechSynthesis)return ok();const parts=t.match(/[^.!؟?،\n]+[.!؟?،\n]*/g)||[t],V=voices(),i=TEAM.findIndex(e=>e.id===id);let n=0;const my=turn,next=()=>{if(n>=parts.length||my!==turn||!meeting)return ok();const u=new SpeechSynthesisUtterance(parts[n++]);u.lang='ar-SA';if(V.length)u.voice=V[i%V.length];[u.pitch,u.rate]=VO[id];let d=0;const go=()=>{if(!d){d=1;clearTimeout(w);next()}};u.onend=u.onerror=go;const w=setTimeout(go,3000+u.text.length*160);speechSynthesis.speak(u)};next()})}
-async function send(text){text=text.trim();if(!text||busy)return;busy=true;const my=++turn;$('ms').disabled=$('mic').disabled=true;$('mt').value='';line('owner',text);
- try{const L=to==='all'?TEAM.map(e=>e.id):[to];let first=text,talking=Promise.resolve();
-  for(const id of L){if(!meeting||my!==turn)break;say(E[id].w+' يفكر…');let r;try{r=await api({do:'say',meeting:mid,emp:id,text:first})}catch(e){line('er',E[id].w+': '+e.message);if(/حد الاجتماعات/.test(e.message))break;first='';continue}first='';
-   await talking;if(!meeting||my!==turn)break;line(id,r.text);talk=id;say(E[id].w+' يحچي. باقي '+r.left+' رد لليوم');talking=speak(id,r.text)}
-  await talking}finally{busy=false;talk='';$('ms').disabled=$('mic').disabled=false;if(meeting)say('اضغط المايك واحچي')}}
-$('ms').onclick=()=>send($('mt').value);$('mt').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();send($('mt').value)}};
+/* مكالمة: نسمع ← يجاوبون ← نرجع نسمع وحدنا. اللي تناديه باسمه يرد، و«شباب» يردون كلهم، وإذا ما ناديت يكمل آخر واحد حچى */
+let live=false,mute=false,state='',lastWho='',t0=0,cut=0;
+const NM={yasmin:/ياسمين|قسم البحث/,karam:/كرم|التدقيق|المدقق/,rand:/رند|التسويق/,laith:/ليث|التطوير/,saif:/سيف|الاضافات|الإضافات/},ALL=/شباب|كلكم|الكل|جميعا|كل واحد/;
+const ui=(a,b)=>{$('c1').textContent=a;$('c2').textContent=b||''};
+const clock=()=>{const n=Math.floor((Date.now()-t0)/1000);return Math.floor(n/60)+':'+String(n%60).padStart(2,'0')};setInterval(()=>{if(live&&state!=='talk')$('c2').textContent=clock()},1000);
+const pick=t=>{if(to!=='all')return[to];if(ALL.test(t))return TEAM.map(e=>e.id);const m=TEAM.filter(e=>NM[e.id].test(t)).map(e=>e.id);return m.length?m:[lastWho||'yasmin']};
+async function send(text){text=text.trim();if(!text||busy)return;busy=true;state='think';const my=++turn;line('owner',text);
+ try{let first=text,talking=Promise.resolve(),bad=0;
+  for(const id of pick(text)){if(!live||my!==turn)break;if(state!=='talk')ui(E[id].w,'لحظة…');let r;
+   try{r=await api({do:'say',meeting:mid,emp:id,text:first})}catch(e){first='';const m=/API key|401/.test(e.message)?'المفتاح بعده ما ملصوق بـ Supabase.':/حد الاجتماعات/.test(e.message)?'خلص حد المكالمات لليوم.':E[id].w+' ما گدر يرد، جرّب مرة ثانية.';line('er',m);ui('ماكو رد',m);bad=1;if(/المفتاح|حد/.test(m)){live=false;$('mic').classList.remove('on');state='';return}continue}
+   first='';bad=0;await talking;if(!live||my!==turn)break;line(id,r.text);lastWho=id;talk=id;state='talk';ui(E[id].w,'قسم '+E[id].n+(r.left<6?'، باقي '+r.left+' رد لليوم':''));talking=speak(id,r.text)}
+  await talking;if(bad)await new Promise(z=>setTimeout(z,1800))}
+ finally{busy=false;talk='';if(live&&my===turn){state='';listen()}}}
 const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-$('mic').onclick=()=>{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}
- if(rec){rec.stop();return}if(!SR){say('هذا المتصفح ما يدعم المايك. افتحها من Safari أو Chrome، أو اكتب.');return}
- let txt='';rec=new SR();rec.lang='ar-IQ';rec.interimResults=true;rec.continuous=false;rec.onstart=()=>{$('mic').classList.add('on');say('أسمعك… اضغط مرة ثانية من تخلص')};
- rec.onresult=e=>{txt=[...e.results].map(x=>x[0].transcript).join(' ');$('mt').value=txt};
- rec.onerror=e=>say(e.error==='not-allowed'||e.error==='service-not-allowed'?'المايك ممنوع. اسمح به من إعدادات المتصفح لهذا الموقع.':e.error==='no-speech'?'ما سمعت شي، جرّب مرة ثانية.':'المايك وگف: '+e.error);
- rec.onend=()=>{$('mic').classList.remove('on');rec=null;if(txt.trim()&&meeting)send(txt)};try{rec.start()}catch(e){rec=null;say('المايك ما اشتغل، جرّب مرة ثانية.')}};
-$('vo').onclick=()=>{sound=!sound;$('vo').setAttribute('aria-pressed',sound);$('vo').textContent=sound?'الصوت شغّال':'الصوت مطفي';if(!sound&&window.speechSynthesis)speechSynthesis.cancel()};
-$('mo').onclick=()=>{meeting=true;mid='m'+Date.now().toString(36);$('lg').replaceChildren();$('mr').hidden=false;$('mv').prepend($('sc'));document.body.style.overflow='hidden';line('er','الموظفين يتجمعون على الطاولة. احچي ويا الكل، أو اختار قسم واحد.');say('اضغط المايك واحچي');draw()};
-$('mx').onclick=()=>{meeting=false;turn++;talk='';if(rec)rec.abort();if(window.speechSynthesis)speechSynthesis.cancel();$('mr').hidden=true;$('sh').append($('sc'));document.body.style.overflow='';draw();load()};
+function listen(){if(!live||mute||rec||busy)return;let fin='',mid_='',tm=0;const R=rec=new SR();R.lang='ar-IQ';R.interimResults=true;R.continuous=true;
+ const done=()=>{clearTimeout(tm);try{R.stop()}catch(e){}};
+ R.onstart=()=>{state='hear';$('mic').classList.add('on');ui('أسمعك',clock())};
+ R.onresult=e=>{fin='';mid_='';for(const x of e.results)(x.isFinal?fin+=x[0].transcript+' ':mid_+=x[0].transcript);clearTimeout(tm);tm=setTimeout(done,mid_?1500:900)};
+ R.onerror=e=>{if(/not-allowed|service-not-allowed/.test(e.error)){live=false;ui('المايك ممنوع','اسمح به من إعدادات المتصفح لهذا الموقع، وارجع اتصل.')}};
+ R.onend=()=>{clearTimeout(tm);$('mic').classList.remove('on');if(rec===R)rec=null;const t=(fin+mid_).trim();if(!live||mute)return;if(t)send(t);else setTimeout(listen,350)};
+ try{R.start()}catch(e){rec=null;live=false;ui('المايك وگف','اضغط المايك حتى نكمل.')}}
+const unlock=()=>{if(window.speechSynthesis){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(' ');u.volume=0;speechSynthesis.speak(u)}};
+/* زر المايك: وهم يحچون = قاطعهم، وغير وقت = كتم */
+$('mic').onclick=()=>{if(!live){unlock();live=true;mute=false;$('mic').classList.remove('mu');listen();return}
+ if(state==='talk'){turn++;speechSynthesis.cancel();talk='';busy=false;state='';setTimeout(listen,250);return}
+ mute=!mute;$('mic').classList.toggle('mu',mute);if(mute){if(rec)rec.abort();ui('المايك مكتوم','اضغط حتى ترجع تحچي')}else{ui('أسمعك',clock());setTimeout(listen,200)}};
+$('txb').onclick=()=>{const o=$('mr').classList.toggle('tx');$('txb').setAttribute('aria-pressed',o);$('txb').textContent=o?'إخفاء الكلام':'اعرض الكلام'};
+$('hang').onclick=()=>$('mx').onclick();
+let wake=null;
+$('mo').onclick=()=>{meeting=true;live=true;mute=false;state='';lastWho='';t0=Date.now();mid='m'+t0.toString(36);$('lg').replaceChildren();$('mic').classList.remove('mu');$('mr').hidden=false;$('mv').prepend($('sc'));document.body.style.overflow='hidden';draw();
+ if(!SR){live=false;ui('المتصفح ما يدعم المكالمة','افتحها من Safari أو Chrome.');return}
+ unlock();ui('نتصل…','');listen();if(navigator.wakeLock)navigator.wakeLock.request('screen').then(w=>wake=w).catch(()=>{})};
+$('mx').onclick=()=>{meeting=live=false;busy=false;state='';if(wake){wake.release().catch(()=>{});wake=null}turn++;talk='';if(rec)rec.abort();if(window.speechSynthesis)speechSynthesis.cancel();$('mr').hidden=true;$('sh').append($('sc'));document.body.style.overflow='';draw();load()};
 }
 </script></body></html>
