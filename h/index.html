@@ -14,6 +14,7 @@
 /* رابط حساب «حكايات لمة»: يعدّ الضغطة بـ stats/d_<اليوم> (hk_*) وبعدها يودّي للمتجر. أقصى انتظار 1.5 ثانية حتى لو العدّاد ما اشتغل */
 (function(){var D=document.documentElement,u=navigator.userAgent||"",IOS="https://apps.apple.com/app/id6838073936",AND="https://play.google.com/store/apps/details?id=com.lammagame.app&referrer=utm_source%3Dhikayat%26utm_medium%3Dbio";
 var ios=/iPhone|iPad|iPod/i.test(u)||(/Macintosh/.test(u)&&navigator.maxTouchPoints>1),os=/Android/i.test(u)?"and":ios?"ios":"pc",to=os==="and"?AND:ios?IOS:"",gone=0;
+function S(x){if(/[?&]test/.test(location.search))document.title="count: "+x}
 function go(){if(to&&!gone){gone=1;location.replace(to)}}
 if(to)setTimeout(go,1500);
 var K="AIzaSyDmAV2cTx-pQosmU0DggTjbDEUloxGPX0g",P="projects/lamma-dca65/databases/(default)/documents",f=["hk_v","hk_"+os],day,rt="";
@@ -22,7 +23,7 @@ try{day=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Baghdad"}).format(new Da
 function J(r){if(!r.ok)throw r.status;return r.json()}
 function fresh(){return fetch("https://identitytoolkit.googleapis.com/v1/accounts:signUp?key="+K,{method:"POST",headers:{"Content-Type":"application/json"},body:'{"returnSecureToken":true}'}).then(J).then(function(j){try{localStorage.setItem("hk_rt",j.refreshToken)}catch(e){}return j.idToken})}
 function tok(){return rt?fetch("https://securetoken.googleapis.com/v1/token?key="+K,{method:"POST",headers:{"Content-Type":"application/x-www-form-urlencoded"},body:"grant_type=refresh_token&refresh_token="+encodeURIComponent(rt)}).then(J).then(function(j){return j.id_token}).catch(fresh):fresh()}
-tok().then(function(t){return fetch("https://firestore.googleapis.com/v1/"+P+":commit",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:JSON.stringify({writes:[{update:{name:P+"/stats/d_"+day,fields:{}},updateMask:{fieldPaths:[]},updateTransforms:f.map(function(k){return{fieldPath:k,increment:{integerValue:"1"}}})}]})})}).then(function(r){D.setAttribute("data-hk",r.status);go()}).catch(function(e){D.setAttribute("data-hk","x"+e);go()});
+tok().then(function(t){return fetch("https://firestore.googleapis.com/v1/"+P+":commit",{method:"POST",keepalive:true,headers:{"Content-Type":"application/json",Authorization:"Bearer "+t},body:JSON.stringify({writes:[{update:{name:P+"/stats/d_"+day,fields:{}},updateMask:{fieldPaths:[]},updateTransforms:f.map(function(k){return{fieldPath:k,increment:{integerValue:"1"}}})}]})})}).then(function(r){S(r.status);go()}).catch(function(e){S("x"+e);go()});
 })();
 </script>
 <style>
