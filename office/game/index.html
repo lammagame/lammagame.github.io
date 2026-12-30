@@ -57,7 +57,7 @@ window.LammaGuard=(function(){
   function digits(s){return String(s==null?"":s).replace(/[\u0660-\u0669\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)&15})}
   return {clean:clean,photo:photo,player:player,snap:snap,dom:dom,img:img,digits:digits}})();
 </script>
-<script>window.LAMMA_SENTRY={"dsn": "https://096c8b2a127b584178194d1580cfa8df@o4512648326283264.ingest.de.sentry.io/4512648330608720", "env": "production", "release": "lamma@1798595035000"}</script><script src="sentry.js"></script><script src="native.js"></script><script>(()=>{const o=window.LammaNative,f=async()=>{},x={isNative:true,platform:"web",rewardAvailable:true,rewardAd:async()=>true,prepareReward:async()=>true,rewardReady:()=>true,deviceId:async()=>"office-test",ready:Promise.resolve(),enableAds:f,updateCheck:async()=>null,updateGet:async()=>null,updateApply:f,updateBg:f,appReady:f,track:()=>{},showBanner:f,hideBanner:f,isPremium:async()=>false,pushInit:f,pushAsk:f,pushState:async()=>"denied",trackAsk:f,trackPending:async()=>false};window.LammaNative=new Proxy(o,{get:(a,k)=>k in x?x[k]:a[k]})})()</script>
+<script>window.LAMMA_SENTRY={"dsn": "https://096c8b2a127b584178194d1580cfa8df@o4512648326283264.ingest.de.sentry.io/4512648330608720", "env": "production", "release": "lamma@1798627358000"}</script><script src="sentry.js"></script><script src="native.js"></script><script>(()=>{const o=window.LammaNative,f=async()=>{},x={isNative:true,platform:"web",rewardAvailable:true,rewardAd:async()=>true,prepareReward:async()=>true,rewardReady:()=>true,deviceId:async()=>"office-test",ready:Promise.resolve(),enableAds:f,updateCheck:async()=>null,updateGet:async()=>null,updateApply:f,updateBg:f,appReady:f,track:()=>{},showBanner:f,hideBanner:f,isPremium:async()=>false,pushInit:f,pushAsk:f,pushState:async()=>"denied",trackAsk:f,trackPending:async()=>false};window.LammaNative=new Proxy(o,{get:(a,k)=>k in x?x[k]:a[k]})})()</script>
 <script src="sig.js"></script><script src="online.js"></script>
 <style id="week-css">.game.wkc{flex-direction:column;align-items:stretch;justify-content:center;gap:4px;padding:9px 10px 8px}
 .wkh{display:flex;justify-content:space-between;align-items:center;gap:8px}.game.wkc .wkh b{font-size:20px;line-height:1.15}.game.wkc .wkh small{font-size:12px;white-space:nowrap}
@@ -1169,6 +1169,7 @@ function qbUpdate(){if(!(window.LammaNative&&window.LammaNative.isNative)||!wind
   (async()=>{try{
     const idx=await get((EN?"qb2-en.json":"qb2.json")+"?t="+Date.now());if(!idx||!Array.isArray(idx.cats)||(+idx.v||0)<BANK_V)return;
     if(Array.isArray(idx.sec))try{localStorage.setItem(EN?"lamma-sec-en":"lamma-sec",JSON.stringify(idx.sec))}catch(e){}
+    if(!EN)try{localStorage.setItem("lamma-nq",JSON.stringify(idx.nq||{}))}catch(e){}
     if(!EN&&Array.isArray(idx.flt))try{localStorage.setItem("lamma-flt",JSON.stringify(idx.flt))}catch(e){}
     let old={};try{old=(JSON.parse(localStorage.getItem(QB_KEY)||"null")||{}).cats||{}}catch(e){}
     const out={};let ch=false;
@@ -1703,6 +1704,9 @@ function srFind(q){const T=srW(q);if(!T.length)return [];const got=new Set(),out
     catSecs().forEach(s=>{if(all(srW(s.t),st))add(s.ids.map(id=>BANK.find(c=>c.id===id)))})}
   if(!out.length)add(L.filter(x=>all(x.w,srNear)).map(x=>x.c));
   return out}
+/* 30 ديسمبر: شارة «+N سؤال جديد». تطلع بس إذا الأسئلة وصلت للجهاز فعلاً (len) وقبل ما ينتهي تاريخها */
+let NQ=null;function newQ(c){if(!NQ)try{NQ=JSON.parse(localStorage.getItem("lamma-nq")||"{}")||{}}catch(e){NQ={}}
+  const x=NQ[c.id];return x&&x.n>0&&Date.now()<x.exp&&c.q&&c.q.length>=(x.len||0)?`<span class="cnew">+${x.n|0} سؤال جديد</span>`:""}
 function CatsApp(){
   /* 22 ديسمبر: مربع «أنشئ فقرة» (المكان من sections: "_create") يفتح lamma-game.com/create */
   const mkCard=`<button class="chip ccard mkcard" data-make type="button"><span class="cimg"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></span><span class="cnm">${dnOn()?`أنشئ فقرة +${MK.amt} دينار`:"أنشئ فقرة"}</span></button>`;
@@ -1712,7 +1716,7 @@ function CatsApp(){
   const fltBar=FL.length?`<div class="cflt" style="--fn:${FL.length+1}" role="group" aria-label="فقرات حسب الدولة"><button type="button" data-flt="" class="all" aria-pressed="${!cf}">الكل</button>${FL.map(f=>`<button type="button" data-flt="${f.f}" aria-label="${esc(f.n)}" aria-pressed="${f===cf}">${flagImg(f.f)}<i>${fltCnt(f)}</i></button>`).join("")}</div>`:"";
   const chip=c=>{const i=S.cats.indexOf(c.id),on=i>-1;
     const st=c.kind==="story"&&!on&&n>=6;
-    return `<button class="chip ccard${st?" dis":""}" data-id="${c.id}" aria-pressed="${on}" ${!on&&n>=6&&!st?"disabled":""}${st?' aria-disabled="true"':""}><span class="cimg"><img src="${catImg(c.id)}" alt="" loading="lazy" decoding="async" onerror="catImgErr(this)"></span><span class="n">${on?i+1:""}</span><span class="cnm">${esc(c.name)}</span>${c.kind==="story"?`<span class="cinfo" data-cinfo="${c.id}" role="button" aria-label="شرح الفقرة">i</span>`:""}</button>`};
+    return `<button class="chip ccard${st?" dis":""}" data-id="${c.id}" aria-pressed="${on}" ${!on&&n>=6&&!st?"disabled":""}${st?' aria-disabled="true"':""}><span class="cimg"><img src="${catImg(c.id)}" alt="" loading="lazy" decoding="async" onerror="catImgErr(this)">${newQ(c)}</span><span class="n">${on?i+1:""}</span><span class="cnm">${esc(c.name)}</span>${c.kind==="story"?`<span class="cinfo" data-cinfo="${c.id}" role="button" aria-label="شرح الفقرة">i</span>`:""}</button>`};
   const mine=c=>`<div class="mychip">${chip(c)}<button class="edit" data-edit="${c.id}" type="button" aria-label="تعديل ${esc(c.name)}" title="تعديل">✎</button>${CLOUD()?`<button class="edit pubbtn ${c.pubId?"on":""}" data-pub="${c.id}" type="button" title="${c.pubId?"منشورة للجميع":"انشرها للجميع"}" aria-label="${c.pubId?"منشورة للجميع":"انشرها للجميع"}">${c.pubId?"✓":"⇪"}</button>`:""}</div>`;
   if(tab==="crowd"&&CLOUD()&&!PUBLIST&&!PUBERR)setTimeout(()=>loadPub(),0);
   app.innerHTML=`${topBar("",`<button class="link" id="back" type="button">رجوع</button>`,true)}
@@ -4530,7 +4534,7 @@ function kOnEnd(){if(!S.kc.left)try{reportResult(-1,"k"+S.kc.id)}catch(e){}const
 
 safeRender();
 /* النسخة شغالة: نخبر أداة التحديث (إذا ما وصلها هذا خلال 15 ثانية، ترجع للنسخة اللي قبلها) */
-window.LAMMA_WEB_V=1798595035000;/* رقم النسخة المنشورة (مو رقم بنك الأسئلة) */
+window.LAMMA_WEB_V=1798627358000;/* رقم النسخة المنشورة (مو رقم بنك الأسئلة) */
 if(NATIVE)setTimeout(()=>{try{if(app.children.length&&window.LammaNative.appReady)window.LammaNative.appReady()}catch(e){}},2500);
 /* ---------- التحديث الداخلي (23 ديسمبر 2026) ----------
    خط التحميل تحت أنميشن لمّة. إذا أكو نسخة أجدد بالموقع تتحمّل خلال الأنميشن وتشتغل فوراً، بدون أزرار وبدون ما اللاعب يطلع ويرجع.
@@ -4635,6 +4639,7 @@ try{const d=window.claude?.hot?.data;if(d&&d.screen){S=d;safeRender()}}catch(e){
 .hfit .hinfo{top:auto!important;bottom:4px!important;inset-inline-end:4px!important;background:rgba(255,255,255,.08)!important}
 @media (orientation:portrait){.hfit .hteam{grid-template-columns:1fr}.hfit .hname{flex-direction:row;align-items:center!important}.hfit .hname small{margin-inline-start:auto!important}.hfit .hopts{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
+<style id="cnew-css">.ccard .cimg{position:relative}.cnew{position:absolute;inset-inline:0;bottom:0;padding:.2em 2px;background:#E5232D;color:#fff;font-weight:900;font-size:clamp(9.5px,10.5cqi,17px);line-height:1.35;text-align:center;white-space:nowrap}</style>
 <style id="qside-css">
 /* 30 ديسمبر: شاشة السؤال: عمود يمين بعرض خانة الفريقين باللوحة (الوقت، المساعدات، الزر)، والسؤال ياخذ الباقي */
 .media:has(>img){position:relative}
