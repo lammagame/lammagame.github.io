@@ -57,7 +57,7 @@ window.LammaGuard=(function(){
   function digits(s){return String(s==null?"":s).replace(/[\u0660-\u0669\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)&15})}
   return {clean:clean,photo:photo,player:player,snap:snap,dom:dom,img:img,digits:digits}})();
 </script>
-<script>window.LAMMA_SENTRY={"dsn": "https://096c8b2a127b584178194d1580cfa8df@o4512648326283264.ingest.de.sentry.io/4512648330608720", "env": "production", "release": "lamma@1798594447000"}</script><script src="sentry.js"></script><script src="native.js"></script><script>(()=>{const o=window.LammaNative,f=async()=>{},x={isNative:true,platform:"web",rewardAvailable:true,rewardAd:async()=>true,prepareReward:async()=>true,rewardReady:()=>true,deviceId:async()=>"office-test",ready:Promise.resolve(),enableAds:f,updateCheck:async()=>null,updateGet:async()=>null,updateApply:f,updateBg:f,appReady:f,track:()=>{},showBanner:f,hideBanner:f,isPremium:async()=>false,pushInit:f,pushAsk:f,pushState:async()=>"denied",trackAsk:f,trackPending:async()=>false};window.LammaNative=new Proxy(o,{get:(a,k)=>k in x?x[k]:a[k]})})()</script>
+<script>window.LAMMA_SENTRY={"dsn": "https://096c8b2a127b584178194d1580cfa8df@o4512648326283264.ingest.de.sentry.io/4512648330608720", "env": "production", "release": "lamma@1798595035000"}</script><script src="sentry.js"></script><script src="native.js"></script><script>(()=>{const o=window.LammaNative,f=async()=>{},x={isNative:true,platform:"web",rewardAvailable:true,rewardAd:async()=>true,prepareReward:async()=>true,rewardReady:()=>true,deviceId:async()=>"office-test",ready:Promise.resolve(),enableAds:f,updateCheck:async()=>null,updateGet:async()=>null,updateApply:f,updateBg:f,appReady:f,track:()=>{},showBanner:f,hideBanner:f,isPremium:async()=>false,pushInit:f,pushAsk:f,pushState:async()=>"denied",trackAsk:f,trackPending:async()=>false};window.LammaNative=new Proxy(o,{get:(a,k)=>k in x?x[k]:a[k]})})()</script>
 <script src="sig.js"></script><script src="online.js"></script>
 <style id="week-css">.game.wkc{flex-direction:column;align-items:stretch;justify-content:center;gap:4px;padding:9px 10px 8px}
 .wkh{display:flex;justify-content:space-between;align-items:center;gap:8px}.game.wkc .wkh b{font-size:20px;line-height:1.15}.game.wkc .wkh small{font-size:12px;white-space:nowrap}
@@ -4530,7 +4530,7 @@ function kOnEnd(){if(!S.kc.left)try{reportResult(-1,"k"+S.kc.id)}catch(e){}const
 
 safeRender();
 /* النسخة شغالة: نخبر أداة التحديث (إذا ما وصلها هذا خلال 15 ثانية، ترجع للنسخة اللي قبلها) */
-window.LAMMA_WEB_V=1798594447000;/* رقم النسخة المنشورة (مو رقم بنك الأسئلة) */
+window.LAMMA_WEB_V=1798595035000;/* رقم النسخة المنشورة (مو رقم بنك الأسئلة) */
 if(NATIVE)setTimeout(()=>{try{if(app.children.length&&window.LammaNative.appReady)window.LammaNative.appReady()}catch(e){}},2500);
 /* ---------- التحديث الداخلي (23 ديسمبر 2026) ----------
    خط التحميل تحت أنميشن لمّة. إذا أكو نسخة أجدد بالموقع تتحمّل خلال الأنميشن وتشتغل فوراً، بدون أزرار وبدون ما اللاعب يطلع ويرجع.
