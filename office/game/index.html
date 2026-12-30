@@ -57,7 +57,7 @@ window.LammaGuard=(function(){
   function digits(s){return String(s==null?"":s).replace(/[\u0660-\u0669\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)&15})}
   return {clean:clean,photo:photo,player:player,snap:snap,dom:dom,img:img,digits:digits}})();
 </script>
-<script>window.LAMMA_SENTRY={"dsn": "https://096c8b2a127b584178194d1580cfa8df@o4512648326283264.ingest.de.sentry.io/4512648330608720", "env": "production", "release": "lamma@1798374282000"}</script><script src="sentry.js"></script><script src="native.js"></script><script>(()=>{const o=window.LammaNative,f=async()=>{},x={isNative:true,platform:"web",rewardAvailable:true,rewardAd:async()=>true,prepareReward:async()=>true,rewardReady:()=>true,deviceId:async()=>"office-test",ready:Promise.resolve(),enableAds:f,updateCheck:async()=>null,updateGet:async()=>null,updateApply:f,updateBg:f,appReady:f,track:()=>{},showBanner:f,hideBanner:f,isPremium:async()=>false,pushInit:f,pushAsk:f,pushState:async()=>"denied",trackAsk:f,trackPending:async()=>false};window.LammaNative=new Proxy(o,{get:(a,k)=>k in x?x[k]:a[k]})})()</script>
+<script>window.LAMMA_SENTRY={"dsn": "https://096c8b2a127b584178194d1580cfa8df@o4512648326283264.ingest.de.sentry.io/4512648330608720", "env": "production", "release": "lamma@1798592667000"}</script><script src="sentry.js"></script><script src="native.js"></script><script>(()=>{const o=window.LammaNative,f=async()=>{},x={isNative:true,platform:"web",rewardAvailable:true,rewardAd:async()=>true,prepareReward:async()=>true,rewardReady:()=>true,deviceId:async()=>"office-test",ready:Promise.resolve(),enableAds:f,updateCheck:async()=>null,updateGet:async()=>null,updateApply:f,updateBg:f,appReady:f,track:()=>{},showBanner:f,hideBanner:f,isPremium:async()=>false,pushInit:f,pushAsk:f,pushState:async()=>"denied",trackAsk:f,trackPending:async()=>false};window.LammaNative=new Proxy(o,{get:(a,k)=>k in x?x[k]:a[k]})})()</script>
 <script src="sig.js"></script><script src="online.js"></script>
 <style id="week-css">.game.wkc{flex-direction:column;align-items:stretch;justify-content:center;gap:4px;padding:9px 10px 8px}
 .wkh{display:flex;justify-content:space-between;align-items:center;gap:8px}.game.wkc .wkh b{font-size:20px;line-height:1.15}.game.wkc .wkh small{font-size:12px;white-space:nowrap}
@@ -1360,9 +1360,9 @@ function fitText(el,maxPx,minPx){
 function fitAll(){
   /* بالطول: نحسب على عرض الشاشة حتى الخط ما يتضخم */
   const H=matchMedia("(orientation:portrait)").matches?Math.min(innerHeight,innerWidth*1.1):innerHeight;
-  app.querySelectorAll(".ans-val").forEach(el=>fitText(el,Math.min(H*.2,130),14));
-  app.querySelectorAll(".qtext.solo").forEach(el=>fitText(el,Math.min(H*.12,96),14));
-  app.querySelectorAll(".qtext:not(.solo)").forEach(el=>fitText(el,Math.min(H*.06,48),12));
+  app.querySelectorAll(".ans-val").forEach(el=>fitText(el,Math.min(H*.066,46),14));
+  app.querySelectorAll(".qtext.solo").forEach(el=>fitText(el,Math.min(H*.066,46),13));
+  app.querySelectorAll(".qtext:not(.solo)").forEach(el=>fitText(el,Math.min(H*.052,38),11));
   {const hs=app.querySelectorAll(".head");
     if(hs.length&&matchMedia("(orientation:landscape)").matches){/* التطبيق: حجم واحد لكل الأسماء، بسطر واحد */
       let s=Math.min(H*.034,22);hs.forEach(el=>{fitText(el,s,9);s=Math.min(s,parseFloat(el.style.fontSize)||s)});hs.forEach(el=>el.style.fontSize=s+"px")}
@@ -2599,8 +2599,8 @@ function Question(){
         <circle class="prog" id="prog" cx="75" cy="75" r="64" stroke-dasharray="${C.toFixed(1)}" stroke-dashoffset="${(C*(1-q.left/total)).toFixed(1)}"/></svg>
         <div class="num" id="num">${q.left}</div></div>
       <div class="tctl">
-        <button class="tbtn" id="pause" type="button" ${tOver?"disabled":""}>${q.paused?"▶ متابعة":"❚❚ إيقاف"}</button>
-        <button class="tbtn" id="reset" type="button">↻ إعادة</button>
+        <button class="tbtn${q.paused?" play":""}" id="pause" aria-label="إيقاف أو متابعة" type="button" ${tOver?"disabled":""}>${q.paused?"▶ متابعة":"❚❚ إيقاف"}</button>
+        <button class="tbtn" id="reset" aria-label="إعادة الوقت" type="button">↻ إعادة</button>
       </div></div>`;
     rail=`<div class="lifes">${HELPERS.filter(h=>h.k in L&&!h.pre&&h.k!=="steal"&&!(["letter","double"].includes(h.k)&&["size","geo","num","order"].includes((findCat(q.id)||{}).kind)))/* 25 ديسمبر: أول حرف وجوابين ما إلهم معنى بالحجم والخريطة والرقم والترتيب */.map(h=>{
         const used={letter:q.letter[team],double:q.double[team],call:q.call[team],time:q.extra[team]}[h.k];
@@ -2609,11 +2609,11 @@ function Question(){
         return `<button class="life ${used?"on":""}" data-l="${h.k}" ${can?"":"disabled"}><b>${h.i}</b>${name}</button>`}).join("")}</div>
       ${q.phase===0&&!q.stolen&&!story&&!(q.x2||q.threat||q.hu)&&S.life[second]&&S.life[second].steal?`<button class="stealb ${cls[second]}" id="steal" type="button"><b>✋</b>${esc(S.teams[second])}: سرقة السؤال</button>`:""}
       ${story?`<button class="btn btn-ok btn-wide" id="done">ثبّت جواب · ${v}<small>${q.phase===0?"دور الفريق الثاني":EN?"Show the answer":"إلى الجواب"}</small></button>${q.clue<Math.max(1,clues.length)-1?`<button class="btn btn-more btn-wide" id="more">المعلومة التالية<small>وتصبح ${v-200} نقطة</small></button>`:""}`
-      :`<button class="btn ${q.phase===0?"btn-p":"btn-s"} btn-wide" id="done">${q.phase===0?"أجبنا، دور الفريق الثاني":EN?"We answered, show the answer":"أجبنا، إلى الجواب"}</button>`}`;
+      :`<button class="btn ${q.phase===0?"btn-p":"btn-s"} btn-wide" id="done">${q.phase===0?"دور الفريق الثاني":EN?"Show the answer":"عرض الإجابة"}</button>`}`;
   }else if(!q.shown){
     rail=`<p class="phase">انتهى وقت الفريقين ⏱️</p>
       <p class="readyq">جاهزون لعرض الإجابة؟</p>
-      <button class="btn btn-p btn-wide" id="showAns">إلى الجواب</button>`;
+      <button class="btn btn-p btn-wide" id="showAns">عرض الإجابة</button>`;
   }else{
     rail=`<p class="phase">هذا السؤال، ثم عودوا إلى الإجابة</p>
       <button class="btn btn-p btn-wide" id="toAns">العودة إلى الإجابة</button>`;
@@ -2621,7 +2621,7 @@ function Question(){
   const hints=[0,1].filter(t=>q.letter[t]).map(t=>`<span class="hintchip ${cls[t]}">أول حرف لـ${esc(S.teams[t])}: <b>${esc(firstLetter(ans))}</b></span>`).join("");
   const activeTeam=q.phase===0?first:q.phase===1?second:-1;
   app.innerHTML=`${topBar(teamChips(activeTeam),`<button class="link" id="back" type="button">العودة إلى اللوحة</button>`)}
-  <div class="qstage qfull">${railTop?`<div class="qtop">${railTop}</div>`:""}
+  <div class="qstage qfull${activeTeam<0?"":" qt-"+cls[activeTeam]}${railTop?"":" qt-end"}">${railTop?`<div class="qtop">${railTop}</div>`:""}
     <div class="qmain">
       <div class="qmeta"><span class="qcat">${swapped?(charades?"كلمة بديلة · ":"سؤال بديل · "):""}${esc(c.name)}</span><span class="qpills">${story?`<span class="cinfo" id="sinfo" role="button" style="position:static">i</span>`:""}${q.x2?`<span class="qflag">x2 ضاعف</span>`:""}${q.threat?`<span class="qflag th">⚠ تهديد</span>`:""}${q.stolen?`<span class="qflag">✋ مسروق</span>`:""}<span class="pill ${pillCls}">${v}</span></span></div>
       ${closeK?closeQ(q,c,entry,first,second):order?`<p class="ordq">${esc(entry[0])}</p><div class="ordg">${ordShown.map(n=>{const k=ordPick.indexOf(n);return `<button type="button" class="ordo${k>-1?" on":""}" data-o="${esc(n)}" ${q.phase>=2?"disabled":""}>${k>-1?`<span class="rk">${k+1}</span>`:""}${esc(n)}</button>`}).join("")}</div>${q.phase<2?`<p class="ordhint">اضغطوا على الخيارات بالترتيب · اضغطوا مرة أخرى للإلغاء</p>`:""}`
@@ -4530,7 +4530,7 @@ function kOnEnd(){if(!S.kc.left)try{reportResult(-1,"k"+S.kc.id)}catch(e){}const
 
 safeRender();
 /* النسخة شغالة: نخبر أداة التحديث (إذا ما وصلها هذا خلال 15 ثانية، ترجع للنسخة اللي قبلها) */
-window.LAMMA_WEB_V=1798374282000;/* رقم النسخة المنشورة (مو رقم بنك الأسئلة) */
+window.LAMMA_WEB_V=1798592667000;/* رقم النسخة المنشورة (مو رقم بنك الأسئلة) */
 if(NATIVE)setTimeout(()=>{try{if(app.children.length&&window.LammaNative.appReady)window.LammaNative.appReady()}catch(e){}},2500);
 /* ---------- التحديث الداخلي (23 ديسمبر 2026) ----------
    خط التحميل تحت أنميشن لمّة. إذا أكو نسخة أجدد بالموقع تتحمّل خلال الأنميشن وتشتغل فوراً، بدون أزرار وبدون ما اللاعب يطلع ويرجع.
@@ -4635,6 +4635,46 @@ try{const d=window.claude?.hot?.data;if(d&&d.screen){S=d;safeRender()}}catch(e){
 .hfit .hinfo{top:auto!important;bottom:4px!important;inset-inline-end:4px!important;background:rgba(255,255,255,.08)!important}
 @media (orientation:portrait){.hfit .hteam{grid-template-columns:1fr}.hfit .hname{flex-direction:row;align-items:center!important}.hfit .hname small{margin-inline-start:auto!important}.hfit .hopts{grid-template-columns:repeat(4,minmax(0,1fr))!important}}
 </style>
+<style id="qside-css">
+/* 30 ديسمبر: شاشة السؤال: عمود يمين بعرض خانة الفريقين باللوحة (الوقت، المساعدات، الزر)، والسؤال ياخذ الباقي */
+.media:has(>img){position:relative}
+.media:has(>img)::after{content:"";position:absolute;bottom:8px;inset-inline-end:8px;width:clamp(28px,8vmin,40px);aspect-ratio:1;border-radius:50%;border:1.5px solid rgba(255,255,255,.35);cursor:zoom-in;background:rgba(0,0,0,.62) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='2.2' stroke-linecap='round'%3E%3Ccircle cx='10.5' cy='10.5' r='6.5'/%3E%3Cpath d='M15.5 15.5 21 21M10.5 7.7v5.6M7.7 10.5h5.6'/%3E%3C/svg%3E") center/58% no-repeat}
+/* MEDIA2: السؤال فوگ والصورة جوه بدون مربع أسود */
+.media:not(.qrbox){background:none!important}
+.media:not(.qrbox):has(>img){width:fit-content!important;max-width:100%;align-self:center}
+.media:not(.qrbox)>img{height:100%!important;width:auto!important;max-width:100%!important;object-fit:contain;border-radius:12px}
+.qfull .qmain .qtext:not(.solo){order:1;height:17%!important;flex:none!important;margin-top:clamp(22px,6.4vh,54px)}
+.qfull .qmain{gap:clamp(4px,1.4vh,12px)}
+.qfull .qmain .hints{order:2}.qfull .qmain .media{order:3;flex:1 1 0!important;min-height:0!important;margin-top:0!important;padding:0!important}
+.qfull .qmain .media.qrbox{width:fit-content;align-self:center;padding:8px!important;aspect-ratio:1}
+.ansbox .media:has(>img)::after{bottom:auto;top:6px}
+.ans-main.has-am{flex:0 0 auto!important;height:clamp(54px,15vh,120px)!important;min-height:0;overflow:visible}
+.ans-main.has-am .ans-val{overflow:visible!important}
+@media (orientation:portrait){html .qfull .qmain .qtext:not(.solo){height:clamp(56px,11vh,130px)!important}}
+@media (orientation:landscape){
+.qstage.qfull{--qw:clamp(128px,calc(var(--vw,1vw)*17),280px);display:grid!important;grid-template-columns:var(--qw) minmax(0,1fr)!important;grid-template-rows:auto minmax(0,1fr)!important;gap:0 var(--gap)!important}
+.qfull::before{content:"";grid-area:1/1/3/2;background:var(--surface);border:3px solid transparent;border-radius:var(--r-lg)}
+.qfull.qt-a::before{border-color:var(--orange)}.qfull.qt-b::before{border-color:var(--red)}
+html .qfull .qmain{grid-area:1/2/3/3;height:auto!important;flex:none}
+.qfull .qtop{grid-area:1/1;flex-direction:column;gap:clamp(3px,1vh,10px);padding:clamp(8px,2.4vh,20px) 8px 0;min-width:0}
+.qfull .qtop .phase{font-size:clamp(11px,2.9vmin,19px);max-width:100%;white-space:normal;flex-wrap:wrap;justify-content:center;text-align:center;line-height:1.3;gap:4px}
+.qfull .qtop .trow{gap:clamp(4px,.7vw,10px);width:100%;justify-content:center}
+.qfull .qtop .tctl{display:contents!important}
+.qfull .qtop .tbtn{order:1;font-size:0!important;width:clamp(26px,min(7.4vmin,3.3vw),44px);height:clamp(26px,min(7.4vmin,3.3vw),44px);padding:0!important;display:grid;place-items:center;flex:none}
+.qfull .qtop #reset{order:-1}
+.qfull .qtop .tbtn::before{font-size:clamp(11px,3vmin,18px);line-height:1}
+.qfull .qtop #pause::before{content:"❚❚"}.qfull .qtop #pause.play::before{content:"▶"}.qfull .qtop #reset::before{content:"↻";font-size:clamp(15px,4vmin,24px)}
+.qfull .qtop .ring{width:clamp(46px,min(13vmin,6.4vw),92px)!important;height:clamp(46px,min(13vmin,6.4vw),92px)!important}
+.qfull .qtop .ring .num{font-size:clamp(17px,5vmin,34px)!important}
+.qfull .qbot{grid-area:2/1;flex-direction:column;flex-wrap:nowrap;justify-content:flex-end;gap:clamp(4px,1.5vh,12px);padding:clamp(6px,1.6vh,14px) 9px clamp(9px,2.4vh,18px);min-width:0;min-height:0}
+.qfull.qt-end .qbot{grid-area:1/1/3/2;justify-content:center;text-align:center}
+.qfull .qbot .lifes{flex-direction:column;width:100%;gap:clamp(4px,1.3vh,10px);margin-block:auto!important}
+.qfull .qbot .life{width:100%!important;justify-content:center;padding:0 6px!important;height:clamp(27px,8vh,54px);font-size:clamp(11px,3vmin,19px)!important}
+.qfull .qbot .stealb{width:100%!important;padding:4px 6px!important;font-size:clamp(10px,2.7vmin,17px)!important;white-space:normal;line-height:1.25;border-radius:12px!important}
+.qfull .qbot .btn-wide{width:100%!important;min-width:0!important;padding:clamp(8px,2.4vh,18px) 4px!important;font-size:clamp(12px,3.4vmin,22px)!important;line-height:1.25}
+.qfull.qt-b .qbot #done{background:var(--red);color:var(--on-red);border-color:transparent}.qfull.qt-a .qbot #done{background:var(--orange);color:var(--on-orange);border-color:transparent}
+}
+</style>
 <script id="imgzoom-js">
 /* تكبير صور الأسئلة: ضغطة على الصورة تفتحها فول سكرين، وتكدر تكبّر بإصبعين أو ضغطتين وتسحب */
 (function(){
@@ -4666,7 +4706,7 @@ try{const d=window.claude?.hot?.data;if(d&&d.screen){S=d;safeRender()}}catch(e){
     v.addEventListener('pointerup',up);v.addEventListener('pointercancel',up);
     v.addEventListener('wheel',function(e){e.preventDefault();zoomAt(e.clientX,e.clientY,e.deltaY<0?1.15:1/1.15)},{passive:false});
   }
-  document.addEventListener('click',function(e){var im=e.target&&e.target.closest&&e.target.closest('.media img');if(!im||im.closest('.ccard'))return;if(!im.naturalWidth)return;e.preventDefault();e.stopPropagation();open(im.currentSrc||im.src)},true);
+  document.addEventListener('click',function(e){var im=e.target&&e.target.closest&&e.target.closest('.media img');if(!im&&e.target&&e.target.classList&&e.target.classList.contains('media'))im=e.target.querySelector(':scope>img');if(!im||im.closest('.ccard'))return;if(!im.naturalWidth)return;e.preventDefault();e.stopPropagation();open(im.currentSrc||im.src)},true);
 })();
 </script>
 <style id="lmx-css">
